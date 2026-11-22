@@ -94,7 +94,7 @@ public class StaminaController : MonoBehaviour
 
     void SetMaxState(MaxState newState)
     {
-        Debug.Log($"maxState: {maxState} -> {newState}");
+        // Debug.Log($"maxState: {maxState} -> {newState}");
         maxState = newState;
     }
 
@@ -105,7 +105,7 @@ public class StaminaController : MonoBehaviour
 
     void SetStaminaState(StaminaState newState)
     {
-        Debug.Log($"staminaState: {staminaState} -> {newState}");
+        // Debug.Log($"staminaState: {staminaState} -> {newState}");
         staminaState = newState;
     }
 
@@ -175,7 +175,6 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void DegradeMaximum_Start(float amount, float intervals)
     {
-        Debug.Log("Called!");
         if (GetMaxState() != MaxState.Degrade)
         {
             SetMaxState(MaxState.Degrade);
