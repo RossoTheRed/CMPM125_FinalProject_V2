@@ -93,7 +93,7 @@ public class StaminaController : MonoBehaviour
 
     void SetMaxState(MaxState newState)
     {
-        Debug.Log($"maxState: {maxState} -> {newState}");
+        // Debug.Log($"maxState: {maxState} -> {newState}");
         maxState = newState;
     }
 
@@ -104,7 +104,7 @@ public class StaminaController : MonoBehaviour
 
     void SetStaminaState(StaminaState newState)
     {
-        Debug.Log($"staminaState: {staminaState} -> {newState}");
+        // Debug.Log($"staminaState: {staminaState} -> {newState}");
         staminaState = newState;
     }
 
@@ -167,7 +167,7 @@ public class StaminaController : MonoBehaviour
             StartCoroutine("DrainStaminaOverTime", param);
         } else
         {
-            Debug.Log("Not enough stamina to drain. Coroutine cancelled");
+            // Debug.Log("Not enough stamina to drain. Coroutine cancelled");
             Drain_Stop();
         }
     }
@@ -179,7 +179,6 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void DegradeMaximum_Start(float amount, float intervals)
     {
-        Debug.Log("Called!");
         if (GetMaxState() != "Degrade")
         {
             SetMaxState(MaxState.Degrade);
@@ -212,7 +211,7 @@ public class StaminaController : MonoBehaviour
             StartCoroutine("DegradeOverTime", param);
         } else
         {
-            Debug.Log("Stamina cap has reached minimum levels. Coroutine cancelled");
+            // Debug.Log("Stamina cap has reached minimum levels. Coroutine cancelled");
             DegradeMaximum_Stop();
         }
     }
@@ -257,7 +256,7 @@ public class StaminaController : MonoBehaviour
             StartCoroutine("RegenOverTime", param);
         } else
         {
-            Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
+            // Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
             Regen_Stop();
         }
     }

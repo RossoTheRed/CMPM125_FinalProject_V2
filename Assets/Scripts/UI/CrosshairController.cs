@@ -1,3 +1,5 @@
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
@@ -16,7 +18,7 @@ public class CrosshairController : MonoBehaviour
         Hide
     }
 
-    CrosshairState state;
+    [SerializeField] CrosshairState state;
 
     [SerializeField] Color[] colors = {Color.white, Color.yellow, Color.red, new Color(1, 1, 1, 1)};
     [SerializeField] Vector3[] sizes = {Vector3.one, Vector3.one, Vector3.one, Vector3.one};
@@ -25,6 +27,15 @@ public class CrosshairController : MonoBehaviour
     void Start()
     {
         image = this.GetComponent<Image>();
+    }
+
+    // Temporary. Delete before building
+    void OnValidate()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            ChangeState(state);
+        }
     }
 
     void ChangeColor(Color newColor)
@@ -50,7 +61,7 @@ public class CrosshairController : MonoBehaviour
 
     public void ChangeState(CrosshairState newState)
     {
-        // Debug.Log($"Crosshair state: {state.ToString()} -> {newState.ToString()}");
+        Debug.Log($"Crosshair state: {state.ToString()} ({(int) state}) -> {newState.ToString()} ({(int) newState})");
         switch(newState) 
         {
             case(CrosshairState.Idle):
