@@ -108,7 +108,12 @@ public class StaminaController : MonoBehaviour
         staminaState = newState;
     }
 
-    public float MaxStamina()
+    public float BaseMaxStamina()
+    {
+        return (baseMaxStamina);
+    }
+
+    public float CurrentMaxStamina()
     {
         return (currMaxStamina);
     }
@@ -245,7 +250,7 @@ public class StaminaController : MonoBehaviour
 
     IEnumerator RegenOverTime(TimedStaminaParams param)
     {
-        if (CurrentStamina() < MaxStamina())
+        if (CurrentStamina() < CurrentMaxStamina())
         {
             yield return new WaitForSeconds(param.interval);
             Replenish(param.amount);
