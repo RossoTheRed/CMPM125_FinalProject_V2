@@ -53,6 +53,12 @@ public class GameManager
         SceneManager.LoadScene(name);
     }
 
+    public void QuitGame()
+    {
+        Debug.Log("Quiting the game!");
+        Application.Quit();
+    }
+
     public GameState state;
 
     // Note switch this initialization to be based on saved data

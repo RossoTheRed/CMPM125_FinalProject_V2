@@ -51,7 +51,6 @@ public class UIManager : MonoBehaviour
     {
         if (!localMenus.TryGetValue(name, out GameObject menu)) return;
         if (!menu.TryGetComponent(out Canvas canvas)) return;
-        currentMenu = name;
         menu.SetActive(true);
         canvas.enabled = true;
     }
@@ -60,16 +59,21 @@ public class UIManager : MonoBehaviour
     {
         if (!localMenus.TryGetValue(name, out GameObject menu)) return;
         if (!menu.TryGetComponent(out Canvas canvas)) return;
-
         canvas.enabled = false;
         menu.SetActive(false);
     }
 
-    public void SwitchMenu(string from, string to)
+    public void SwitchMenu(string to)
     {
-        // Checks if both exist
-        if (!localMenus.ContainsKey(from) || !localMenus.ContainsKey(to)) return;
+        // Checks if it exists
+        if (!localMenus.ContainsKey(to))
+        {
+            Debug.Log($"{to} doesn't exist");
+            return;
+        }
+
+        DisableMenu(currentMenu);
         EnableMenu(to);
-        DisableMenu(from);
+        currentMenu = to;
     }
 }
