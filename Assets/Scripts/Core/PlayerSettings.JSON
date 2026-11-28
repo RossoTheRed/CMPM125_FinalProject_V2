@@ -1,0 +1,20 @@
+{ 
+    "Settings": {
+        "MasterVolume": 1,
+        "SFXVolume": 1,
+        "MusicVolume": 1,
+
+        "CameraSensitivityX": 1,
+        "InvertCameraX": 0,
+        "CameraSensitivityY": 1,
+        "InvertCameraY": 0,
+        "ToggleCrouch": 0,
+        "ToggleSprint": 0,
+
+        "DoScreenShake": 1,
+        "CrosshairSize": "Normal",
+
+        "GameBrightness": 1,
+        "VignetteStrength": 1
+    }
+}

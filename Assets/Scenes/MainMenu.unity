@@ -220,6 +220,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+--- !u!1 &15126498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 15126500}
+  - component: {fileID: 15126499}
+  m_Layer: 0
+  m_Name: SettingsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &15126499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15126498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beab7025a3242544aa06ea3d534ad0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
+  settingsJson: {fileID: 4900000, guid: 88ca01db5f9af784ead41e151be5fc71, type: 3}
+--- !u!4 &15126500
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15126498}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 869.83276, y: 522.8308, z: 3.68761}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &23186550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315,6 +360,26 @@ PrefabInstance:
     - target: {fileID: 4533943862888835984, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_text
       value: Return
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MenuButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1636,6 +1701,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 924943063}
     m_Modifications:
+    - target: {fileID: 797849169887057368, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: m_Value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 797849169887057368, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: m_MaxValue
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 797849169887057368, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: m_WholeNumbers
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3527516132249730205, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1720,9 +1797,13 @@ PrefabInstance:
       propertyPath: m_text
       value: Crosshair Opacity
       objectReference: {fileID: 0}
+    - target: {fileID: 4929025041093500498, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: settingKey
+      value: CrosshairSize
+      objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.6666667
       objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1734,7 +1815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.6666667
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1742,7 +1823,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.854
+      value: 0.6666667
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1765,6 +1846,10 @@ PrefabInstance:
     - target: {fileID: 1212163187517620870, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_Name
       value: Controls
+      objectReference: {fileID: 0}
+    - target: {fileID: 1212163187517620870, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2840904498798701379, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_Pivot.x
@@ -2113,14 +2198,14 @@ PrefabInstance:
     - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 656884052}
+      objectReference: {fileID: 11500000, guid: 5b0fd2852d740ac4eba47c6b45067ed1, type: 3}
     - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ChangeMenu
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4976039010100698786, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -2139,17 +2224,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
---- !u!114 &656884052 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4315470053384252661, guid: b6ced8662070ac144bd78746d4f87c10, type: 3}
-  m_PrefabInstance: {fileID: 656884051}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98002357ee71fbf439a6395f4a666f49, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
 --- !u!1001 &732112847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2254,9 +2328,13 @@ PrefabInstance:
       propertyPath: m_text
       value: Vertical Sensitivity
       objectReference: {fileID: 0}
+    - target: {fileID: 4929025041093500498, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: settingKey
+      value: CameraSensitivityY
+      objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2268,7 +2346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2276,7 +2354,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2767,6 +2845,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ToggleSprint
       objectReference: {fileID: 0}
+    - target: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: settingKey
+      value: ToggleSprint
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3116,9 +3198,13 @@ PrefabInstance:
       propertyPath: m_text
       value: Horizontal Sensitivity
       objectReference: {fileID: 0}
+    - target: {fileID: 4929025041093500498, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
+      propertyPath: settingKey
+      value: CameraSensitivityX
+      objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 5122591265477999846, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3130,7 +3216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3138,7 +3224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7393735064887055229, guid: 0cfbabb0efb1c6944a5855c5f022b384, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.854
+      value: 0.85
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4066,6 +4152,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: InvertY
       objectReference: {fileID: 0}
+    - target: {fileID: 6167041680747183227, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1149153489}
+    - target: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: settingKey
+      value: InvertCameraY
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4076,6 +4170,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5296294692588819446, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
   m_PrefabInstance: {fileID: 1149153487}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1149153489 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+  m_PrefabInstance: {fileID: 1149153487}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951651df17996d044b967fccf07e8600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsToggle
 --- !u!1001 &1184800423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5329,6 +5434,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ToggleCrouch
       objectReference: {fileID: 0}
+    - target: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: settingKey
+      value: ToggleCrouch
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5435,6 +5544,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: InvertX
       objectReference: {fileID: 0}
+    - target: {fileID: 6167041680747183227, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1700747035}
+    - target: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+      propertyPath: settingKey
+      value: InvertCameraX
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5445,6 +5562,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5296294692588819446, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
   m_PrefabInstance: {fileID: 1700747033}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1700747035 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6195616927136216174, guid: b6d7e192fe5888f4399a04383fc39ca2, type: 3}
+  m_PrefabInstance: {fileID: 1700747033}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951651df17996d044b967fccf07e8600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsToggle
 --- !u!1 &1765746515
 GameObject:
   m_ObjectHideFlags: 0
@@ -6423,7 +6551,7 @@ GameObject:
   - component: {fileID: 2088017002}
   - component: {fileID: 2088017005}
   m_Layer: 5
-  m_Name: Settings
+  m_Name: SettingsGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7172,3 +7300,4 @@ SceneRoots:
   - {fileID: 871547279}
   - {fileID: 2043869651}
   - {fileID: 1798400886}
+  - {fileID: 15126500}

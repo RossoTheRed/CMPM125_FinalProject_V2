@@ -21,6 +21,4 @@ public class MenuButton : MonoBehaviour
     }
 
     public void ChangeControlBind() {}
-
-    public void ChangePlayerPref() {}
 }

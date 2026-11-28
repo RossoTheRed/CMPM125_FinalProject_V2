@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SettingsManager : MonoBehaviour
+{
+    /* To do:
+     * Find a way to make the settings type flexible
+     *  I.e. Make the dictionary preserve type when reading from the JSON so that GetSetting() and SetSetting()
+     *  can return usefully typed values instead of just strings.
+     */
+    private static SettingsManager _instance;
+
+    public static SettingsManager Instance { get { return _instance; } }
+
+    [SerializeField] TextAsset settingsJson;
+    Dictionary<string, string> settingsData;
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            _instance = this;
+            DontDestroyOnLoad(this);
+            TryInitializePrefs();
+        }
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Debug.Log("Test!");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    void TryInitializePrefs()
+    {
+        settingsData = JsonUtility.FromJson<Dictionary<string, string>>(settingsJson.text);
+        foreach (string key in settingsData.Keys)
+        {
+            if (PlayerPrefs.HasKey(key) == false)
+            {
+                PlayerPrefs.SetString(key, settingsData[key]);
+            }
+        }
+
+        PlayerPrefs.Save();
+    }
+
+    /// <summary>
+    /// Sets the PlayerPrefs value and changes the settings JSON.
+    /// Only accepts strings so cast your value as such.
+    /// </summary>
+    public void ChangeSetting(string prefName, string newValue) {
+        if (settingsData.ContainsKey(prefName) == false)
+        {
+            Debug.LogError($"\"{prefName}\" is not a valid player setting!");
+            return;
+        }
+
+        PlayerPrefs.SetString(prefName, newValue);
+        settingsData[prefName] = newValue;
+        JsonUtility.ToJson(settingsData, true);
+    }
+
+    /// <summary>
+    /// Gets the value associated with this player preference.
+    /// Will always return a string so you will have to cast it to the type you want.
+    /// </summary>
+    public string GetSetting(string prefName)
+    {
+        if (settingsData.ContainsKey(prefName))
+        {
+            return(PlayerPrefs.GetString(prefName));
+        } else
+        {
+            return(null);
+        }
+    }
+
+}
