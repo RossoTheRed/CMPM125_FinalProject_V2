@@ -34,8 +34,8 @@ public class StaminaController : MonoBehaviour
 
     [Header("Stamina Regeneration", order= 1)]
 
-    [Tooltip("How fast stamina regenerates, in seconds")]
-    [SerializeField] float defaultRegenInterval = 5f;
+    [Tooltip("How long it should wait before stamina regenerates, in seconds")]
+    [SerializeField] float defaultRegenDelay = 5f;
 
         [Tooltip("How much stamina regenerates per cycle")]
     [SerializeField] float defaultRegenAmount = 1f;
@@ -54,7 +54,10 @@ public class StaminaController : MonoBehaviour
 
     void Update()
     {
-        
+        if (staminaState == StaminaState.Idle && CurrentStamina() < MaxStamina())
+        {
+            Regen_Start();
+        }
     }
     public void ReduceMaximum(float amount)
     {
@@ -239,7 +242,7 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void Regen_Start()
     {
-        Regen_Start(defaultRegenAmount, defaultRegenInterval);
+        Regen_Start(defaultRegenAmount, defaultRegenDelay);
     }
 
     public void Regen_Stop()

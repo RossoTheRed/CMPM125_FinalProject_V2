@@ -123,7 +123,7 @@ public class PlayerController : MonoBehaviour
         Ray ray = new Ray(camera.position, camera.forward);
         RaycastHit hit;
         Debug.DrawRay(ray.origin, ray.direction * interactReach, Color.skyBlue);
-        if (Physics.Raycast(ray, out hit, interactReach, LayerMask.NameToLayer("Interactables")))
+        if (Physics.Raycast(ray, out hit, interactReach) && hit.transform.tag == "Interactable")
         {
             highlightedObj = hit.collider.gameObject;
         } else

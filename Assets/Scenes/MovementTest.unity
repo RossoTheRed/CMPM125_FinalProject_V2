@@ -343,7 +343,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a496d113120096f4e9f465bf6a35dfd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  layerToCheck: Ground
+  layersToCheck:
+  - Ground
 --- !u!65 &168175550
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3174,7 +3175,7 @@ GameObject:
   - component: {fileID: 858348488}
   m_Layer: 0
   m_Name: Bed
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3191,7 +3192,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91bf33579a6890a4197c7c5fafcade21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
-  interactionType: 1
+  interactionMode: 1
+  infiniteUses: 1
+  uses: 1
   holdDuration: 3
   currHold: 0
   onInteract:
@@ -3437,7 +3440,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 63
+    m_Bits: 191
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -3943,7 +3946,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaminaController
   baseMaxStamina: 100
   minMaxStamina: 5
-  defaultDegradationInterval: 1
+  defaultDegradationInterval: 30
   defaultDegradationAmount: 5
   defaultRegenInterval: 5
   defaultRegenAmount: 1
@@ -5314,7 +5317,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a496d113120096f4e9f465bf6a35dfd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  layerToCheck: Ground
+  layersToCheck:
+  - Ground
 --- !u!65 &1538327438
 BoxCollider:
   m_ObjectHideFlags: 0
