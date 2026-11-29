@@ -67,6 +67,11 @@ public class StaminaController : MonoBehaviour
         currMaxStamina = Mathf.Clamp(currMaxStamina + amount, currMaxStamina + amount, baseMaxStamina);
     }
 
+    public void ResetMaximum()
+    {
+        RestoreMaximum(baseMaxStamina);
+    }
+
     /// <summary>
     ///     Regenerate [amount] stamina back to this character's current stamina
     /// </summary>

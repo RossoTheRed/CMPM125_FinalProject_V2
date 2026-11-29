@@ -15,6 +15,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 { 
     [SerializeField] CharacterController charController;
+    Transform camera;
     public PlayerInputChecker inputChecker; // Should be set by the Player's state machine
 
     [Header("State", order = 1)]
@@ -41,10 +42,16 @@ public class PlayerController : MonoBehaviour
     Vector3 verticalVelocity = new Vector3(0f, 0f, 0f);
     [SerializeField] float weight = 80f;
 
+    [Header("Interaction", order = 1)]
+    [SerializeField] float interactReach;
+    public GameObject highlightedObj;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         baseHeight = charController.height;
+
+        camera = Camera.main.transform;
 
         groundCheckScript = groundChecker.gameObject.GetComponent<ObjectCheck>();
         if (groundCheckScript == null)
@@ -66,7 +73,9 @@ public class PlayerController : MonoBehaviour
     {
         CheckGrounded();
         CheckHeadBlocked();
+        CheckForInteractables();
 
+        Interact();
         Move();
         Jump();
     }
@@ -96,6 +105,32 @@ public class PlayerController : MonoBehaviour
         CheckGravity();
 
         charController.Move(verticalVelocity * Time.deltaTime);
+    }
+
+    void Interact()
+    {
+        if (inputChecker.interactKey.IsPressed() && highlightedObj != null)
+        {
+            highlightedObj.GetComponent<InteractableObject>().Interact();
+        } else if (inputChecker.interactKey.IsPressed() == false && highlightedObj != null)
+        {
+            highlightedObj.GetComponent<InteractableObject>().Reset();
+        }
+    }
+
+    void CheckForInteractables()
+    {
+        Ray ray = new Ray(camera.position, camera.forward);
+        RaycastHit hit;
+        Debug.DrawRay(ray.origin, ray.direction * interactReach, Color.skyBlue);
+        if (Physics.Raycast(ray, out hit, interactReach, LayerMask.NameToLayer("Interactables")))
+        {
+            highlightedObj = hit.collider.gameObject;
+        } else
+        {
+            highlightedObj = null;
+        }
+
     }
 
     void CheckGravity()
