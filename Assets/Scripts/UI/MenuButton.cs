@@ -17,12 +17,7 @@ public class MenuButton : MonoBehaviour
 
     public void QuitGame()
     {
-        GameManager.Instance.QuitApp();
-    }
-
-    public void Unpause()
-    {
-        GameManager.Instance.ChangeGameState(GameManager.GameState.INGAME);
+        GameManager.Instance.QuitGame();
     }
 
     public void ChangeControlBind() {}

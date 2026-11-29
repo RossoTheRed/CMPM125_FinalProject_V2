@@ -30,14 +30,11 @@ public class CameraController : MonoBehaviour
     {
         lookInput = InputSystem.actions.FindAction("Look", true);
         escapeInput = InputSystem.actions.FindAction("Pause", true);
-
-        LockMouse();
     }
 
     // Update is called once per frame
     void Update()
     {
-        CheckMouseEscape();
         FollowMouse();
     }
 
@@ -49,7 +46,7 @@ public class CameraController : MonoBehaviour
 
     void FollowMouse()
     {
-        if (followMouse == true)
+        if (GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
         {
             Vector2 lookValue = lookInput.ReadValue<Vector2>();
             currXRot -= lookValue[1] * verticalSensitivity;
@@ -58,36 +55,5 @@ public class CameraController : MonoBehaviour
 
             TurnHead(new Vector3(currXRot, currYRot, 0));
         }
-    }
-
-    void OnApplicationFocus(bool focus)
-    {
-        if (focus == true)
-        {
-            LockMouse();
-        } else
-        {
-            UnlockMouse();
-        }
-    }
-
-    void CheckMouseEscape()
-    {
-        if (escapeInput.WasPressedThisFrame())
-        {
-            UnlockMouse();
-        }
-    }
-
-    void LockMouse()
-    {
-        followMouse = true;
-        Cursor.lockState = CursorLockMode.Locked;
-    }
-
-    void UnlockMouse() 
-    {
-        followMouse = false;
-        Cursor.lockState = CursorLockMode.None;
     }
 }

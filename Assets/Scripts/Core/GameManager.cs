@@ -15,8 +15,8 @@ public class GameManager : MonoBehaviour
         GAMEOVER
     }
 
-    GameState currentState;
-    public SaveSystem.SaveSlotNumber loadedSlot;// { get; private set; }
+    [SerializeField] GameState currentState;
+    [SerializeField] SaveSystem.SaveSlotNumber loadedSlot;// { get; private set; }
 
     // [SerializeField] GameObject player;
     // [SerializeField] FacilityController facilityController;
@@ -89,15 +89,19 @@ public class GameManager : MonoBehaviour
     public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
     {
         Debug.Log("Starting new game...");
+        ChangeGameState(GameState.INGAME);
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
         loadedSlot = selectedSlot;
+        UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
     }
 
     public void QuitGame()
     {
         SaveGame(loadedSlot);
+        ChangeGameState(GameState.MAINMENU);
         ChangeScene(MAIN_MENU_SCENE);
+        UIManager.Instance.ChangeMouseMode(CursorLockMode.None);
     }
 
     public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
@@ -166,6 +170,23 @@ public class GameManager : MonoBehaviour
 
         Debug.Log($"Loaded {fileName}");
         loadedSlot = slotNum;
+        ChangeGameState(GameState.INGAME);
+        UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
+    }
+
+    public static void PauseGame(bool mode)
+    {
+        if (mode == true)
+        {
+            Instance.ChangeGameState(GameState.PAUSE);
+            Time.timeScale = 0;
+        } else
+        {
+            Instance.ChangeGameState(GameState.INGAME);
+            Time.timeScale = 1;
+        }
+
+        // Time.timeScale = (mode == true) ? 0 : 1;
     }
 
     public void QuitApp()

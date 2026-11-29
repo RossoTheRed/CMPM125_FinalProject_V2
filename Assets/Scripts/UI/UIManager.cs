@@ -46,7 +46,7 @@ public class UIManager : MonoBehaviour
     {
         if (pauseButton.WasPressedThisFrame())
         {
-            GameManager.Instance.QuitGame();
+            Pause();
         }
     }
 
@@ -92,5 +92,38 @@ public class UIManager : MonoBehaviour
         DisableMenu(currentMenu);
         EnableMenu(to);
         currentMenu = to;
+    }
+
+    public void Pause()
+    {
+        bool isPaused = GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME;
+        Debug.Log($"{((isPaused) ? "P" : "Unp")}ausing");
+        GameManager.PauseGame(isPaused);
+        if (isPaused)
+        {
+            SwitchMenu("Pause");
+            ChangeMouseMode(CursorLockMode.None);
+        } else
+        {
+            SwitchMenu("HUD");
+            ChangeMouseMode(CursorLockMode.Locked);
+        }
+    }
+
+    public void ChangeMouseMode(CursorLockMode mode)
+    {
+        Cursor.lockState = mode;
+    }
+
+    void OnApplicationFocus(bool focus)
+    {
+        if (focus == true && GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
+        {
+            ChangeMouseMode(CursorLockMode.Locked);
+        }
+        else
+        {
+            ChangeMouseMode(CursorLockMode.None);
+        }
     }
 }
