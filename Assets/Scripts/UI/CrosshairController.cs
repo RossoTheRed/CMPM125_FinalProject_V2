@@ -30,13 +30,13 @@ public class CrosshairController : MonoBehaviour
     }
 
     // Temporary. Delete before building
-    void OnValidate()
-    {
-        if (EditorApplication.isPlaying)
-        {
-            ChangeState(state);
-        }
-    }
+    // void OnValidate()
+    // {
+    //     if (EditorApplication.isPlaying)
+    //     {
+    //         ChangeState(state);
+    //     }
+    // }
 
     void ChangeColor(Color newColor)
     {

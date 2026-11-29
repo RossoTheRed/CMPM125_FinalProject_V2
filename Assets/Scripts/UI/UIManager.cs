@@ -1,43 +1,60 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
     // either make this a list or enum maybe? either way acts as like a state
     [SerializeField] private Dictionary<string, GameObject> localMenus;
-    public KeyCode nextKey;
-    public KeyCode[] menuKeys; // should be linked to menus, so 1st key opens 1st menu, etc
+    public InputAction pauseButton;
     public string currentMenu = "None";
+    public string defaultMenu = "None";
     private static UIManager _instance;
 
     public static UIManager Instance { get { return _instance; } }
 
     private void Awake()
     {
-        if (_instance != null && _instance != this)
-        {
-            // handoff before destruction
-            _instance.RecieveMenus(localMenus);
+        // if (_instance != null && _instance != this)
+        // {
+        //     // handoff before destruction
+        //     _instance.RecieveMenus(localMenus, defaultMenu);
             
-            Destroy(gameObject);
-            Debug.LogWarning("Multiple UI managers, no!");
-        }
-        else
-        {
-            _instance = this;
-            DontDestroyOnLoad(this);
-        }
-        // Dont destroy is not on the outside incase you destroy the gameobject
-        // This is for if we incorporate saves
-        /*if (localMenus.ContainsKey("OptionsMenu")) {
-            localMenus["OptionsMenu"].GetComponent<OptionsMenu>().ApplySettings(GameManager.Instance.gameOptionsData);
-        }*/
+        //     Destroy(gameObject);
+        //     Debug.LogWarning("Multiple UI managers, no!");
+        // }
+        // else
+        // {
+        //     _instance = this;
+        //     DontDestroyOnLoad(this);
+        // }
+        // // Dont destroy is not on the outside incase you destroy the gameobject
+
+        _instance = this;
+        pauseButton = InputSystem.actions.FindAction("Pause", true);
     }
 
-    private void RecieveMenus(Dictionary<string, GameObject> menus)
+    void Start()
+    {
+        if (localMenus.ContainsKey(defaultMenu) == true)
+        {
+            SwitchMenu(defaultMenu);
+        }
+    }
+
+    void Update()
+    {
+        if (pauseButton.WasPressedThisFrame())
+        {
+            GameManager.Instance.QuitGame();
+        }
+    }
+
+    private void RecieveMenus(Dictionary<string, GameObject> menus, string defaultMenu)
     {
         localMenus.Clear();
         localMenus = menus;
+        this.defaultMenu = defaultMenu;
     }
 
     public string GetCurrentMenu()

@@ -1,16 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager
+public class GameManager : MonoBehaviour
 {
     private static GameManager _instance;
-    public static GameManager Instance {  get
-        {
-            if (_instance == null)
-                _instance = new GameManager();
-            return _instance;
-        }
-    }
+    public static GameManager Instance {  get { return _instance; } }
 
     public enum GameState
     {
@@ -20,11 +15,49 @@ public class GameManager
         GAMEOVER
     }
 
+    GameState currentState;
+    public SaveSystem.SaveSlotNumber loadedSlot;// { get; private set; }
+
+    // [SerializeField] GameObject player;
+    // [SerializeField] FacilityController facilityController;
+
+    string MAIN_GAMEPLAY_SCENE = "MovementTest"; // Update later
+    string MAIN_MENU_SCENE = "MainMenu";
+
+    private float pastPlaytime = 0;
+
+    void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            Debug.LogWarning("Multiple Game managers, no!");
+        }
+        else
+        {
+            _instance = this;
+            DontDestroyOnLoad(this);
+        }
+    }
+
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        // if (Time.timeSinceLevelLoad <= 60) Debug.Log((int) Time.timeSinceLevelLoad);
+        // Debug.Log(this.pastPlaytime);
+    }
+
+    
+
     // ChangeGameState
     // Handles changing the game state, sends out signals when doing so through eventbus
     public void ChangeGameState(GameState stateChange)
     {
-        //Debug.Log(stateChange);
+        Debug.Log($"Changing state to {stateChange}");
         switch (stateChange)
         {
             case GameState.MAINMENU:
@@ -43,7 +76,7 @@ public class GameManager
                 Debug.LogError("Invalid GameState Transition");
                 break;
         }
-        state = stateChange;
+        currentState = stateChange;
     }
 
     // ChangeScene
@@ -53,26 +86,118 @@ public class GameManager
         SceneManager.LoadScene(name);
     }
 
+    public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
+    {
+        Debug.Log("Starting new game...");
+        ChangeScene(MAIN_GAMEPLAY_SCENE);
+        NewSaveFile(selectedSlot);
+        loadedSlot = selectedSlot;
+    }
+
     public void QuitGame()
+    {
+        SaveGame(loadedSlot);
+        ChangeScene(MAIN_MENU_SCENE);
+    }
+
+    public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
+    {
+        Debug.Log($"Saving the game to slot {slotNum}");
+        GameObject player = GetPlayer();
+        // GetFacility();
+
+        Debug.Log($"{this.pastPlaytime} | {Time.timeSinceLevelLoad}");
+
+        GameSaveData data = new GameSaveData {
+            position = SaveSystem.GetSerializeableVector(player.transform.position),
+            rotation = SaveSystem.GetSerializeableVector(player.transform.localEulerAngles),
+            currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
+            // currentPowerLevel = facilityController.CurrentPowerLevel(),
+            // day = facilityController.CurrentDay(),
+            playtime = this.pastPlaytime + (int) Time.timeSinceLevelLoad,
+            date = System.DateTime.Now.ToString("d"),
+        };
+
+        SaveSystem.SaveData(data, $"SaveData_{slotNum}");
+    }
+
+    public void NewSaveFile(SaveSystem.SaveSlotNumber slotNum)
+    {
+        GameSaveData data = new GameSaveData
+        {
+            position = SaveSystem.GetSerializeableVector(Vector3.zero),
+            rotation = SaveSystem.GetSerializeableVector(Vector3.zero),
+            currentMaxStamina = 1,
+            // currentPowerLevel = facilityController.CurrentPowerLevel(),
+            // day = facilityController.CurrentDay(),
+            playtime = 0,
+            date = System.DateTime.Today.ToString("d"),
+        };
+
+        SaveSystem.SaveData(data, $"SaveData_{slotNum}");
+    }
+
+    public void LoadGame(SaveSystem.SaveSlotNumber slotNum)
+    {
+        string fileName = $"SaveData_{slotNum}";
+        GameSaveData data = SaveSystem.LoadData(fileName);
+        if (data == null)
+        {
+            Debug.LogError($"Couldn't load \"{fileName}\"");
+            return;
+        }
+
+        ChangeScene(MAIN_GAMEPLAY_SCENE);
+        Debug.Log($"Loading {fileName}...");
+
+
+        PlayerController.PlayerDataParams playerData = new PlayerController.PlayerDataParams {
+          position = new Vector3(data.position[0], data.position[1], data.position[2]),
+          rotation = new Vector3(data.rotation[0], data.rotation[1], data.rotation[2]),
+          maxStamina = data.currentMaxStamina,
+        };
+        PlayerController.QueueLoadFromSave(playerData);
+
+        // facilityController = GetFacility();
+        // facilityController.SetPowerLevel(data.currentPowerLevel); // For when this or an equivalent exists
+        // facilityController.SetDay(data.day); // For when this or an equivalent exists
+
+        this.pastPlaytime = data.playtime;
+
+        Debug.Log($"Loaded {fileName}");
+        loadedSlot = slotNum;
+    }
+
+    public void QuitApp()
     {
         Debug.Log("Quiting the game!");
         Application.Quit();
     }
 
-    public GameState state;
-
-    // Note switch this initialization to be based on saved data
-    //public OptionsData gameOptionsData = SaveSystem.GetOptions();
-    public GameObject player;
-
-
-    // place for any managers
-
-
-    public GameManager()
+    GameObject GetPlayer() 
     {
-        
+        return(GameObject.FindGameObjectWithTag("Player"));
     }
 
+    FacilityController GetFacility()
+    {
+        GameObject facility = GameObject.Find("FacilityController");
+        return (facility.GetComponent<FacilityController>());
+    }
 
+    public GameState GetCurrentState()
+    {
+        return (currentState);
+    }
+
+    public float CurrentPlayTimeRaw()
+    {
+        return(pastPlaytime);
+    }
+
+    public string CurrentPlayTimeFormatted()
+    {
+        System.TimeSpan timeSpan = System.TimeSpan.FromSeconds(pastPlaytime);
+        return (timeSpan.ToString("00:00:00"));
+    }
 }

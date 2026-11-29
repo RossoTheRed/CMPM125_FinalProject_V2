@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(StaminaController))]
 public class PlayerController : MonoBehaviour
 { 
+    static PlayerDataParams queuedLoadData;
+
     [SerializeField] CharacterController charController;
     public PlayerInputChecker inputChecker; // Should be set by the Player's state machine
 
@@ -58,6 +61,12 @@ public class PlayerController : MonoBehaviour
         {
             ceilingChecker.gameObject.AddComponent<ObjectCheck>();
             ceilingCheckScript = ceilingChecker.gameObject.GetComponent<ObjectCheck>();
+        }
+
+        if (queuedLoadData != null)
+        {
+            LoadFromSave(queuedLoadData);
+            queuedLoadData = null;
         }
     }
 
@@ -130,6 +139,34 @@ public class PlayerController : MonoBehaviour
     void CheckHeadBlocked()
     {
         isCramped = ceilingCheckScript.IsBlocked();
+    }
+
+    public class PlayerDataParams
+    {
+        public Vector3 position;
+        public Vector3 rotation; 
+        public float maxStamina;
+    }
+
+    void LoadFromSave(PlayerDataParams data)
+    {
+        charController.enabled = false; // The position change gets blocked when this is enabled
+        transform.position = data.position;
+        Debug.Log($"Player position is now {transform.position}");
+        transform.eulerAngles = data.rotation;
+        Debug.Log($"Player rotation is now {transform.eulerAngles}");
+
+        StaminaController SC = this.GetComponent<StaminaController>();
+        SC.ReduceMaximum(SC.CurrentMaxStamina());
+        SC.RestoreMaximum(data.maxStamina);
+        SC.Replenish(data.maxStamina);
+        Debug.Log($"Player max stamina is now {SC.CurrentMaxStamina()}");
+        charController.enabled = true;
+    }
+
+    public static void QueueLoadFromSave(PlayerDataParams data)
+    {
+        queuedLoadData = data;
     }
 
     void Debug_LogVelocity()
