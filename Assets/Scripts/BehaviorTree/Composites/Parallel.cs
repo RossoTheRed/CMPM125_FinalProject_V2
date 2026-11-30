@@ -1,3 +1,6 @@
+//using System.Diagnostics;
+using UnityEngine;
+
 public class Parallel : Composite
 {
     public enum Policy
@@ -11,6 +14,7 @@ public class Parallel : Composite
     {
         m_eSuccessPolicy = success;
         m_eFailurePolicy = failure;
+        m_eTickType = TickType.BH_BOTH;
     }
 
     sealed public override void OnInitialize()
@@ -28,6 +32,7 @@ public class Parallel : Composite
 
     sealed protected override Status Update()
     {
+        Debug.Log("Update Parallel");
         int iSuccessCount = 0, iFailureCount = 0;
         foreach (var child in m_Children)
         {

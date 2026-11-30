@@ -14,12 +14,11 @@ public class InPredictedRoom : ConditionNode
 
     sealed protected override Status Update()
     {
-        Debug.Log("Checking");
         Vector3 locationPosition = enemyBlackboard.GetPredictedRoomPosition();
         Vector3 enemyPosition = enemyBlackboard.enemyFSM.transform.position;
         float distance = Vector3.Distance(locationPosition, enemyPosition);
         bool condition = distance < enemyBlackboard.GetRoomSize();
-        Debug.Log($"Condition {condition}");
+        Debug.Log($"In Predicted Room: {condition}");
 
         return condition ? Status.BH_SUCCESS : Status.BH_FAILURE;
     }

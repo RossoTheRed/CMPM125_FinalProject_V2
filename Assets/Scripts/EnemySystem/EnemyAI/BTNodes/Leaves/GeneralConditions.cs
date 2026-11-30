@@ -15,8 +15,13 @@ namespace EnemyBT.Conditions
             Vector3 direction = (targetPos - sourcePos).normalized;
             if (Physics.Raycast(sourcePos, direction, out RaycastHit hit, maxDistance, collisionMask))
             {
-                if (hit.collider.gameObject.layer == targetMask) return true;
+                if (hit.collider.gameObject.layer == targetMask) 
+                {
+                    Debug.DrawRay(sourcePos, direction * hit.distance, Color.yellow);
+                    return true;
+                }
             }
+            Debug.DrawRay(sourcePos, direction * 1000f, Color.white);
             return false;
         }
 

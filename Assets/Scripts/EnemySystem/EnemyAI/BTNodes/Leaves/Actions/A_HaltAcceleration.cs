@@ -1,6 +1,7 @@
-using EnemyBT.Actions;
 using UnityEngine;
 
+namespace EnemyBT.Actions
+{
 public class HaltAcceleration : ActionNode
 {
     private EnemyBlackboard enemyBlackboard;
@@ -9,6 +10,7 @@ public class HaltAcceleration : ActionNode
         this.enemyBlackboard = enemyBlackboard;
         m_eTickType = TickType.BH_BOTH;
     }
+
 
     public sealed override void OnInitialize()
     {
@@ -27,4 +29,5 @@ public class HaltAcceleration : ActionNode
         GeneralActions.BasicHalt(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.maxSpeed);
         return Status.BH_SUCCESS;
     }
+}
 }

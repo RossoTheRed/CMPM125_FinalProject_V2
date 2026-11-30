@@ -25,7 +25,7 @@ public static class GeneralActions
         //source.rotation = Quaternion.RotateTowards(source.transform.rotation, rotation, step);
     }
 
-    public static void BasicHalt(Rigidbody source, int maxSpeed)
+    public static void BasicHalt(Rigidbody source, float maxSpeed)
     {
         Vector3 direction = Vector3.zero;
         direction.Set(direction.x, direction.y, direction.z);
@@ -33,7 +33,7 @@ public static class GeneralActions
         source.AddForce(velocityChange, ForceMode.Acceleration);
     }
 
-    public static void BasicChase(Rigidbody source, Transform target, int maxSpeed)
+    public static void BasicChase(Rigidbody source, Transform target, float maxSpeed)
     {
         Vector3 direction = (target.position - source.transform.position).normalized;
         direction.Set(direction.x, direction.y, direction.z);
@@ -41,7 +41,7 @@ public static class GeneralActions
         source.AddForce(velocityChange, ForceMode.Acceleration);
     }
 
-    public static void BasicChase(Rigidbody source, Vector3 targetPos, int maxSpeed)
+    public static void BasicChase(Rigidbody source, Vector3 targetPos, float maxSpeed)
     {
         Vector3 direction = (targetPos - source.transform.position).normalized;
         direction.Set(direction.x, direction.y, direction.z);

@@ -13,10 +13,10 @@ public class EnemyDirectorFSM : StateMachine
     public virtual GameObject target => _target;
     public LayerMask targetMask {get; private set;}
     public LayerMask collisionSightMask {get; private set;}
-    [SerializeField] protected UniversalEnemyBlackboard _universalEnemyBlackboard;
-    public virtual UniversalEnemyBlackboard universalEnemyBlackboard => _universalEnemyBlackboard; 
-    [SerializeField] protected LayoutGenerator _layoutGenerator;
-    private LayoutGenerator layoutGenerator => _layoutGenerator; 
+    /*[SerializeField] protected UniversalEnemyBlackboard _universalEnemyBlackboard;
+    public virtual UniversalEnemyBlackboard universalEnemyBlackboard => _universalEnemyBlackboard;  */
+    [SerializeField] protected EnemyBlackboard _enemyBlackboard;
+    public virtual EnemyBlackboard enemyBlackboard => _enemyBlackboard;
     [SerializeField] protected NavMeshSurface _navMeshSurface;
     private NavMeshSurface navMeshSurface => _navMeshSurface;
 
@@ -39,7 +39,7 @@ public class EnemyDirectorFSM : StateMachine
      protected virtual void Awake()
     {
         Debug.Log("enemy director is awake");
-        EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;  
+        //EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;  
         enemyBlackboard.SetEnemyDirector(this);
 
         Init(
@@ -52,9 +52,7 @@ public class EnemyDirectorFSM : StateMachine
         targetMask = LayerMask.NameToLayer("Player");
         collisionSightMask = -1;
 
-        Debug.Log(EventBus.Instance.GetHashCode());
-
-        EventBus.Instance.Register(SetupGridData, EventBus.EventName.ProceduralDone);
+        
     }
 
 
@@ -74,7 +72,8 @@ public class EnemyDirectorFSM : StateMachine
         alive = false;
     }
 
-    public void SetupGridData()
+    // When procedural gen is finished, finishes the setup for the blackboard
+    /*public void CallInitOnBlackboard()
     {
         Debug.Log("Setting Grid");
         universalEnemyBlackboard.enemyBlackboard.SetGrid(layoutGenerator.Grid, universalEnemyBlackboard.enemyBlackboard.GetRoomSize());
@@ -84,9 +83,11 @@ public class EnemyDirectorFSM : StateMachine
         
         universalEnemyBlackboard.enemyBlackboard.enemyFSM.GetComponent<NavMeshAgent>().enabled = true;
         //navMeshSurface.BuildNavMesh();
+
+        universalEnemyBlackboard.enemyBlackboard.Initialize();
         
 
-        EventBus.Instance.Deregister(SetupGridData, EventBus.EventName.ProceduralDone);
+        EventBus.Instance.Deregister(CallInitOnBlackboard, EventBus.EventName.ProceduralDone);
     
-    }
+    }*/
 }

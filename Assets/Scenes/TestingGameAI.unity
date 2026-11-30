@@ -320,7 +320,7 @@ Transform:
   m_GameObject: {fileID: 247475567}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.21222, y: 7.37218, z: -3.53076}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -678,8 +678,8 @@ MonoBehaviour:
   m_IgnoreNavMeshObstacle: 1
   m_OverrideTileSize: 0
   m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.1
+  m_OverrideVoxelSize: 1
+  m_VoxelSize: 0.05
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: d262f5ef2f599394e9be796e4f3209dd, type: 2}
   m_BuildHeightMesh: 0
@@ -743,6 +743,10 @@ PrefabInstance:
       propertyPath: _navMeshSurface
       value: 
       objectReference: {fileID: 556094007}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: _enemyBlackboard
+      value: 
+      objectReference: {fileID: 11400000, guid: d71b3a07c78ecb240a3d40228d8bbee2, type: 2}
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _layoutGenerator
       value: 
@@ -1011,7 +1015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2646990247113025164, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2646990247113025164, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1054,13 +1058,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 430181583}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+      propertyPath: _maxAccel
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _maxSpeed
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _rotateSpeed
-      value: 4
+      value: 45
       objectReference: {fileID: 0}
+    - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+      propertyPath: _enemyBlackboard
+      value: 
+      objectReference: {fileID: 11400000, guid: d71b3a07c78ecb240a3d40228d8bbee2, type: 2}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _universalEnemyBlackboard
       value: 

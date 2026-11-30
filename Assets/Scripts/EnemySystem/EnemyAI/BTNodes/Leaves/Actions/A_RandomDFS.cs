@@ -1,13 +1,15 @@
 using System.Collections.Generic;
-using EnemyBT.Actions;
 using UnityEngine;
-using UnityEngine.AI;
 
+namespace EnemyBT.Actions
+{
 public class RandomDFS : ActionNode
 {
     private EnemyBlackboard enemyBlackboard;
     private int minStep;
     private int maxStep;
+    private Vector2Int lastLargestPos;
+    private int lastLargestDepth;
     
     public RandomDFS(EnemyBlackboard enemyBlackboard, int minStep, int maxStep) : base() 
     {
@@ -27,10 +29,14 @@ public class RandomDFS : ActionNode
     sealed protected override Status FixedUpdate()
     {
         Vector2Int newGridPos = RandomDFSProcess();
-        Vector3 newPos = new Vector2(newGridPos.x, newGridPos.y);
-        newPos.x *= enemyBlackboard.GetRoomSize();
-        newPos.y *= enemyBlackboard.GetRoomSize();
-        newPos = new Vector3(GameManager.Instance.bottomLeftCornerGridPosition.x + newPos.x, GameManager.Instance.bottomLeftCornerGridPosition.y + newPos.y, GameManager.Instance.bottomLeftCornerGridPosition.z);
+        float roomSize = enemyBlackboard.GetRoomSize();
+        Vector3 origin = GameManager.Instance.bottomLeftCornerGridPosition;
+
+        
+        float centerX = origin.x + (newGridPos.x * roomSize) + (roomSize / 2f);
+        float centerZ = origin.z + (newGridPos.y * roomSize) + (roomSize / 2f);
+        float centerY = origin.y; 
+        Vector3 newPos = new Vector3(centerX, centerY, centerZ);
         enemyBlackboard.SetPredictedRoom(newPos, newGridPos);
         Debug.Log($"RandomDFS New Pos: {newPos} & {newGridPos}");
         Status status = Status.BH_SUCCESS;
@@ -41,30 +47,41 @@ public class RandomDFS : ActionNode
 
     private Vector2Int RandomDFSProcess()
     {
+
+
         int randomStep = Random.Range(minStep, maxStep);
-        int colSize = enemyBlackboard.gridData.gridArray.GetLength(0);
-        int rowSize = enemyBlackboard.gridData.gridArray.GetLength(1); // height
+        int width = enemyBlackboard.gridWidth;
+        int height = enemyBlackboard.gridHeight;
+        if (width == 0 || height == 0) return Vector2Int.zero;
         HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
         Vector2Int currGridPos = enemyBlackboard.enemyFSM.GetCurrentRoom();
+        // Reset variables
+        lastLargestDepth = 0;
+        lastLargestPos = currGridPos;
+
         Debug.Log($"Current Room Grid Pos: {currGridPos}");
-        List<Vector2Int> directions = new List<Vector2Int>
+        /*List<Vector2Int> directions = new List<Vector2Int>
         {
             new Vector2Int(1, 0),
             new Vector2Int(0, 1),
             new Vector2Int(-1, 0),
             new Vector2Int(0, -1),
-        };
-        List<int> randomPool;
+        };*/
+        //List<int> randomPool;
         
-        Queue<Vector3Int> queueDFS = new Queue<Vector3Int>();
+        //Stack<Vector3Int> stackDFS = new Stack<Vector3Int>();
         // Queue stores x and y pos, and then the depth level
-        queueDFS.Enqueue(new Vector3Int(currGridPos.x, currGridPos.y, 0));
-        Vector3Int queuePos = Vector3Int.zero;
+        //stackDFS.Push(new Vector3Int(currGridPos.x, currGridPos.y, 0));
+        //Vector3Int stackPos = Vector3Int.zero;
+        visited.Add(currGridPos);
+        RunDFS(currGridPos, 0, randomStep, visited, width, height);
+        return lastLargestPos;
 
-        while (queueDFS.Count > 0)
+        /*while (stackDFS.Count > 0)
         {
-            queuePos = queueDFS.Dequeue();
-            if (queuePos.z >= randomStep) break;
+            stackPos = stackDFS.Pop();
+            //Debug.Log($"stackPos: {stackPos}");
+            if (stackPos.z >= randomStep) break;
             randomPool = SetupPooledDirections();
             bool queued = false;
             while (randomPool.Count > 0)
@@ -73,26 +90,79 @@ public class RandomDFS : ActionNode
                 int randomPoolValue = randomPool[randomIndex];
                 Vector2Int newPos;
                 newPos = directions[randomPoolValue];
-                newPos += currGridPos;
-                if (newPos.x >= 0 && newPos.x < rowSize && newPos.y >= 0 && newPos.y < colSize && !visited.Contains(newPos)) 
+                newPos.x += stackPos.x;
+                newPos.y += stackPos.y;
+                if (newPos.x >= 0 && newPos.x < width && newPos.y >= 0 && newPos.y < height && !visited.Contains(newPos)) 
                 {
-                    if (enemyBlackboard.gridData.gridArray[newPos.x, newPos.y].tileType == TileType.Empty) 
+                    if (enemyBlackboard.gridData.gridArray[newPos.x, newPos.y].tileType != TileType.Empty) 
                     {
-                        queueDFS.Enqueue(new Vector3Int(newPos.x, newPos.y, queuePos.z));
+                        stackDFS.Push(new Vector3Int(newPos.x, newPos.y, stackPos.z + 1));
                         visited.Add(newPos);
                         queued = true;
                     }
                 }
                 randomPool.RemoveAt(randomIndex);
             }
-            if (!queued && queuePos.z >= minStep) // if the DFS reaches dead end, go here, unless it is less than the min step
+            if (!queued && stackPos.z >= minStep) // if the DFS reaches dead end, go here, unless it is less than the min step
             {
                 break;
             }
 
-        }
+        }*/
         
-        return new Vector2Int(queuePos.x, queuePos.y);
+        //return new Vector2Int(stackPos.x, stackPos.y);
+    }
+
+    private void RunDFS(Vector2Int currentPos, int depth, int maxDepth, HashSet<Vector2Int> visited, int width, int height)
+    {
+        if (depth > lastLargestDepth)
+        {
+            lastLargestDepth = depth;
+            lastLargestPos = currentPos;
+        }
+
+        if (depth >= maxDepth) return;
+
+        List<Vector2Int> directions = new List<Vector2Int>
+        {
+            new Vector2Int(1, 0), new Vector2Int(0, 1),
+            new Vector2Int(-1, 0), new Vector2Int(0, -1),
+        };
+        List<int> randomPool = SetupPooledDirections();
+
+        bool validDirection = false;
+        while (randomPool.Count > 0)
+        {
+            int randomIndex = Random.Range(0, randomPool.Count);
+            int randomPoolValue = randomPool[randomIndex];
+            Vector2Int newPos;
+            newPos = directions[randomPoolValue];
+            newPos.x += currentPos.x;
+            newPos.y += currentPos.y;
+            if (newPos.x >= 0 && newPos.x < width && newPos.y >= 0 && newPos.y < height && !visited.Contains(newPos)) 
+            {
+                if (enemyBlackboard.gridData.gridArray[newPos.x, newPos.y].tileType != TileType.Empty) 
+                {
+                    validDirection = true;
+                    visited.Add(newPos);
+                    RunDFS(newPos, depth + 1, maxDepth, visited, width, height);
+                    if (lastLargestDepth >= maxDepth) return; // found valid position, even if its a minimum
+                }
+            }
+            randomPool.RemoveAt(randomIndex);
+        }
+
+        // giving benefit of doubt, let it find if there are any valid positions nearby
+        // if there are any, we don't need to check as those nodes already did their check
+        // if there are none, we can consider this depth good enough, and return it back
+        if (depth >= minStep && !validDirection)
+        {
+            lastLargestDepth = maxDepth; // auto fill it, to tell if its okay to accept this weaker less indepth position
+            lastLargestPos = currentPos;
+            return;
+        }
+        // no valid directions, no anywhere really, just return
+        return;
     }
 
     private List<int> SetupPooledDirections()
@@ -104,4 +174,5 @@ public class RandomDFS : ActionNode
     }
 
     
+}
 }

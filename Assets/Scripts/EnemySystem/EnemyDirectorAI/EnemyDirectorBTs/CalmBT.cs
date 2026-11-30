@@ -1,5 +1,6 @@
 using UnityEngine;
 using EnemyBT.Conditions;
+using EnemyBT.Actions;
 
 namespace EnemyBT.Tree
 {
@@ -16,7 +17,7 @@ public class CalmBT : EnemyBaseBT
         BehaviorTreeBuilder bt = new BehaviorTreeBuilder()
         .Selector()
             .Sequence() // should we chase
-                .Action(new RandomDFS(eBoard, 1, 3))
+                .Action(new RandomDFS(eBoard, eBoard.GetMinDFSRandStep(), eBoard.GetMaxDFSRandStep()))
             .End()
         .End();
 

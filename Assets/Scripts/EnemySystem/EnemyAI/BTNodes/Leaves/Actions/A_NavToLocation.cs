@@ -1,7 +1,8 @@
-using EnemyBT.Actions;
 using UnityEngine;
-using UnityEngine.AI;
 
+// NOTE: Change name to target's position at this point?
+namespace EnemyBT.Actions
+{
 public class NavToLocation : ActionNode
 {
     private EnemyBlackboard enemyBlackboard;
@@ -14,44 +15,33 @@ public class NavToLocation : ActionNode
 
     public sealed override void OnInitialize()
     {
-        enemyBlackboard.enemyFSM.EnableNavAgent();
+        //enemyBlackboard.enemyFSM.EnableNavAgent();
 
     }
 
     sealed protected override Status Update() 
     {
         // because there is a fixed update, it should go and commit those actions
-        return Status.BH_SUCCESS;
+        return Status.BH_RUNNING;
     }
 
     sealed protected override Status FixedUpdate()
     {
-        GeneralActions.RotateTowardsDir(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.rotateSpeed);
-        Status status = enemyBlackboard.enemyFSM.SetTargetPosition(enemyBlackboard.enemyFSM.GetNavTargetPosition());
+        Debug.Log("Player Location Navigation");
+        if (enemyBlackboard.enemyFSM.sourceRB.linearVelocity.sqrMagnitude > 0.1f)
+        {
+            GeneralActions.RotateTowardsDir(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.rotateSpeed);
+        }
+        Status status = enemyBlackboard.enemyFSM.SetNavTargetPosition(enemyBlackboard.enemyFSM.target.transform.position);
         // set target position must be run, right now it just runs its own
         // current target position, waiting for something to update it
 
 
-        // will always return success
-        return Status.BH_SUCCESS;
-    }
-    private Status OldUpdate()
-    {
-        GeneralActions.RotateTowards(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.rotateSpeed);
-        Vector3 finalLocation = Vector3.zero;
         
-        bool status = FindValidPosition(enemyBlackboard.enemyFSM.target.transform.position, out finalLocation);
-        if (status)  
-        {
-            Debug.Log("moving");
-            GeneralActions.BasicChase(enemyBlackboard.enemyFSM.sourceRB, finalLocation, enemyBlackboard.enemyFSM.maxSpeed);
-        }
-        else GeneralActions.BasicChase(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.transform.position, enemyBlackboard.enemyFSM.maxSpeed);
-        Debug.Log($"Nav Status: {status}");
-        return Status.BH_SUCCESS;
+        return status;
     }
 
-    protected bool FindValidPosition(Vector3 location, out Vector3 finalLocation)
+    /*protected bool FindValidPosition(Vector3 location, out Vector3 finalLocation)
     {
         finalLocation = Vector3.zero;
         if (enemyBlackboard.enemyFSM.hasNavPath) return false;
@@ -75,5 +65,6 @@ public class NavToLocation : ActionNode
 
         finalLocation = targetHit.position;
         return true;
-    }
+    }*/
+}
 }

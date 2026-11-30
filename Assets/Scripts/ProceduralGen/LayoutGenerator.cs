@@ -61,6 +61,16 @@ public class LayoutGenerator : MonoBehaviour
         Debug.Log(EventBus.Instance.GetHashCode());
         EventBus.Instance.DoProceduralDone();
         Debug.Log("Done Procedural Generation Layout");
+
+        for (int i = 0; i < gridHeight; i++)
+        {
+            string grid_floor = "";
+            for (int j = 0; j < gridWidth; j++)
+            {
+                grid_floor += (int)grid[i,j].tileType + " ";
+            }
+            Debug.Log(grid_floor);
+        }
     }
 
     //Initializes grid to build layout off of. Uses gridWidth/gridHeight to generate size

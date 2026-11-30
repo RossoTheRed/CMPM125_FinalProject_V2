@@ -1068,8 +1068,11 @@ MonoBehaviour:
   _universalEnemyBlackboard: {fileID: 0}
   _maxHealth: 10
   _maxSpeed: 1
-  _sightDist: 10
+  _maxAccel: 10
   _rotateSpeed: 1
+  _stopDist: 0.1
+  _sightDist: 10
+  _maxNavDist: 2
 --- !u!1 &2529775601325599756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1453,7 +1456,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3640846404619803303}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: -0.6, z: 0}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
@@ -1461,7 +1464,7 @@ Transform:
   - {fileID: 1220365797190042313}
   - {fileID: 1606225211020813315}
   m_Father: {fileID: 2646990247113025164}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &3652964538934193749
 GameObject:
   m_ObjectHideFlags: 0

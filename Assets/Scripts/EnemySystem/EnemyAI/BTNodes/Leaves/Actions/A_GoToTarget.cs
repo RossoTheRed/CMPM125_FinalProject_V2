@@ -1,6 +1,7 @@
-using EnemyBT.Actions;
 using UnityEngine;
 
+namespace EnemyBT.Actions
+{
 public class GoToTarget : ActionNode
 {
     private EnemyBlackboard enemyBlackboard;
@@ -23,4 +24,6 @@ public class GoToTarget : ActionNode
         GeneralActions.BasicChase(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.maxSpeed);
         return Status.BH_SUCCESS;
     }
+    
+}
 }

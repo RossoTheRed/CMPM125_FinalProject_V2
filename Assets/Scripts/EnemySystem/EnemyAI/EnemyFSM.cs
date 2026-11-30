@@ -3,6 +3,7 @@ using System.IO;
 using EnemyBT.Actions;
 using EnemyBT.Tree;
 using EnemyStates;
+using NavigationSolver;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -14,29 +15,29 @@ public class EnemyFSM : StateMachine
     [SerializeField] protected NavMeshAgent _navAgent;
     public virtual NavMeshAgent navAgent => _navAgent;  
     public bool hasNavPath {get; private set;} = false;
-    public NavMeshPath path;
+    public NavMeshPath path {get; private set;} = null;
     public Rigidbody sourceRB {get; private set;}
     public Hittable hp {get ; private set;}
     public LayerMask targetMask {get; private set;}
     public LayerMask collisionSightMask {get; private set;}
-    [SerializeField] protected UniversalEnemyBlackboard _universalEnemyBlackboard;
-    public virtual UniversalEnemyBlackboard universalEnemyBlackboard => _universalEnemyBlackboard; 
-    //private EnemyBlackboard enemyBlackboard;
+    /*[SerializeField] protected UniversalEnemyBlackboard _universalEnemyBlackboard;
+    public virtual UniversalEnemyBlackboard universalEnemyBlackboard => _universalEnemyBlackboard; */
+    [SerializeField] protected EnemyBlackboard _enemyBlackboard;
+    public virtual EnemyBlackboard enemyBlackboard => _enemyBlackboard;
 
     // Enemy Settings
     [Header("Settings", order = 2)]
     [SerializeField] protected int _maxHealth = 10;
     public virtual int maxHealth => _maxHealth; 
 
-    [SerializeField] protected int _maxSpeed = 10;
-    public virtual int maxSpeed => _maxSpeed; 
-    [SerializeField] protected int _maxAccel = 10;
-    public virtual int maxAccel => _maxAccel; 
+    [SerializeField] protected float _maxSpeed = 10;
+    public virtual float maxSpeed => _maxSpeed; 
+    [SerializeField] protected float _maxAccel = 10;
+    public virtual float maxAccel => _maxAccel; 
     [SerializeField] protected int _rotateSpeed = 1;
     public virtual int rotateSpeed => _rotateSpeed; 
-    [SerializeField] protected int _stopDist = 10;
-    public virtual int stopDist => _stopDist;
-
+    [SerializeField] protected float _stopDist = 0.1f;
+    public virtual float stopDist => _stopDist;
     [SerializeField] protected int _sightDist = 10;
     public virtual int sightDist => _sightDist; 
     [SerializeField] protected float _maxNavDist = 2f;
@@ -45,6 +46,7 @@ public class EnemyFSM : StateMachine
 
     // Enemy Tracking Variables
     private Vector3 navTargetPosition;
+    private float maxRepathDist = 0.25f;
     private bool hasSetDestination;
     
     
@@ -57,7 +59,7 @@ public class EnemyFSM : StateMachine
     // Sets up the states with proper connections to possible states
      protected virtual void Awake()
     {
-        EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;
+        //EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;
         enemyBlackboard.SetEnemyFSM(this);
 
         Init(
@@ -79,7 +81,8 @@ public class EnemyFSM : StateMachine
         navAgent.speed = maxSpeed;
         navAgent.acceleration = maxAccel;
         navAgent.stoppingDistance = stopDist;
-
+        navAgent.updatePosition = false;
+        navAgent.updateRotation = false;
     }
 
 
@@ -126,35 +129,28 @@ public class EnemyFSM : StateMachine
 
     public Vector2Int GetCurrentRoom()
     {
-        EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;
+        //EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;
         float roomSize = enemyBlackboard.GetRoomSize();
         
         // Assuming your grid origin is stored as a Vector2 or Vector3 (X and Z)
-        Vector2 gridOrigin = GameManager.Instance.bottomLeftCornerGridPosition;
-
-        // Subtract the origin to get the local position relative to the bottom-left corner
-        float localX = transform.position.x - gridOrigin.x;
-        float localZ = transform.position.z - gridOrigin.y; // Use .y if origin is Vector2, or .z if Vector3
-
-        //room size and floor to get index
-        int gridX = Mathf.FloorToInt(localX / roomSize);
-        int gridZ = Mathf.FloorToInt(localZ / roomSize);
+        Vector3 origin = GameManager.Instance.bottomLeftCornerGridPosition;
         
-        return new Vector2Int(gridX, gridZ);
+        return GridSolver.PositionToGrid(transform.position, origin, roomSize);
     }
 
-    public Status SetTargetPosition(Vector3 newTargetPos)
+    public Status SetNavTargetPosition(Vector3 newTargetPos)
     {
+        Debug.Log($"Agent Update Pos: {navAgent.updatePosition} | Start Vel: {sourceRB.linearVelocity}");
         Vector3 newPos = Vector3.zero;
         // Checks if we should get a new target position
         if (!hasSetDestination)
         {
-            if (GeneralActions.FindValidPosition(universalEnemyBlackboard.enemyBlackboard, newTargetPos, out newPos, out NavMeshPath navPath))
+            if (GeneralActions.FindValidPosition(enemyBlackboard, newTargetPos, out newPos, out NavMeshPath navPath))
             {
                 navAgent.SetDestination(newPos);
                 this.path = navPath;
                 hasSetDestination = true;
-                navTargetPosition = newTargetPos;
+                navTargetPosition = newPos;
             }
             else 
             {
@@ -163,38 +159,57 @@ public class EnemyFSM : StateMachine
         }
         else
         {
-            if (Vector3.Distance(navTargetPosition, newTargetPos) > 0.1f)
+            if (Vector3.Distance(navTargetPosition, newTargetPos) > maxRepathDist)
             {
-                if (GeneralActions.FindValidPosition(universalEnemyBlackboard.enemyBlackboard, newTargetPos, out newPos, out NavMeshPath navPath))
+                if (GeneralActions.FindValidPosition(enemyBlackboard, newTargetPos, out newPos, out NavMeshPath navPath))
                 {
                     navAgent.SetDestination(newPos);
                     this.path = navPath;
                     hasSetDestination = true;
-                    navTargetPosition = newTargetPos;
+                    navTargetPosition = newPos;
                 }
                 else return Status.BH_FAILURE;
             }
         }
 
+        navAgent.nextPosition = sourceRB.position;
+
         // check if we are there yet, incase we want to remove current target position
         if (!navAgent.pathPending && navAgent.remainingDistance <= navAgent.stoppingDistance)
         {
+            Debug.Log("Set Nav Target Pos: Reached");
             DisableNavAgent();
             return Status.BH_SUCCESS;
         }
 
         // if everything passes, we need to go to the location
+        //sourceRB.WakeUp();
         Vector3 desiredVelocity = navAgent.desiredVelocity;
 
         if (desiredVelocity.sqrMagnitude > 0.01f)
         {
             // might move this to acceleration - chris
             Vector3 targetVelocity = desiredVelocity;
-            sourceRB.linearVelocity = Vector3.MoveTowards(sourceRB.linearVelocity, targetVelocity, maxAccel * Time.fixedDeltaTime);
+            Vector3 velocityDiff = targetVelocity - sourceRB.linearVelocity;
+            Debug.Log($"Linear Velocity Change: {velocityDiff.normalized * maxAccel}");  
+            Debug.Log(sourceRB);   
+            Debug.Log($"maxAccel: {maxAccel} | fixedDeltaTime: {Time.fixedDeltaTime} | step: {maxAccel * Time.fixedDeltaTime}");
+            sourceRB.AddForce(velocityDiff.normalized * maxAccel, ForceMode.Force);
         }
+        else
+        {
+            Debug.Log("Set Nav Target Pos: No Direction");
+            Vector3 targetVelocity = Vector3.zero;
+            Vector3 velocityDiff = targetVelocity - sourceRB.linearVelocity;   
+            sourceRB.AddForce(velocityDiff.normalized * maxAccel, ForceMode.Force);
+            //sourceRB.linearVelocity = Vector3.MoveTowards(sourceRB.linearVelocity, Vector3.zero, maxAccel * Time.fixedDeltaTime);
+        }
+        Debug.Log("Set Nav Target Pos: Moving");
         navAgent.nextPosition = sourceRB.position;
+        Debug.Log($"Desired: {desiredVelocity} | Current Vel: {sourceRB.linearVelocity} | Kinematic: {sourceRB.isKinematic} | Constraints: {sourceRB.constraints}");
+        // This could be potential for bug, since right now its succcess
+        return Status.BH_SUCCESS; 
         
-        return Status.BH_SUCCESS; // could be running, for now im doing success
 
     }
 
@@ -204,12 +219,12 @@ public class EnemyFSM : StateMachine
     }
     public void EnableNavAgent()
     {
-        navAgent.updatePosition = true;
+        //navAgent.updatePosition = true;
     }
 
     public void DisableNavAgent()
     {
         hasSetDestination = false;
-        navAgent.updatePosition = false;
+        //navAgent.updatePosition = false;
     }
 }
