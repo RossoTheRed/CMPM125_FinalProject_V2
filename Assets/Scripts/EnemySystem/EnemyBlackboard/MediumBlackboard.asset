@@ -15,8 +15,8 @@ MonoBehaviour:
   roomTraversalTime: 2
   roomTravelReset: 2
   roomSpacing: 2
-  roomCheckFreq: 2
-  checksTilRefresh: 3
-  refreshBufferSize: 5
+  roomCheckFreq: 0.5
+  checksTilRefresh: 20
+  refreshBufferSize: 10
   minDFSRandStep: 3
   maxDFSRandStep: 6

@@ -72,8 +72,8 @@ public class EnemyBlackboard : ScriptableObject
         gridWidth = layoutGenerator.GridWidth;
         gridHeight = layoutGenerator.GridHeight;
         SetGrid(layoutGenerator.Grid, GetRoomSize());
-        roomFrequency = new RoomFrequency(roomCheckFreq, checksTilRefresh, refreshBufferSize, enemyFSM, gridWidth, gridHeight); 
-
+        roomFrequency = new RoomFrequency(roomCheckFreq, checksTilRefresh, refreshBufferSize, enemyFSM.target, gridWidth, gridHeight, GetRoomSize()); 
+        roomFrequency.Initialize();
     
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
     }
