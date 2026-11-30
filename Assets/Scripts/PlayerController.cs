@@ -57,6 +57,10 @@ public class PlayerController : MonoBehaviour
     Vector3 verticalVelocity = new Vector3(0f, 0f, 0f);
     [SerializeField] float weight = 80f;
 
+    [Header("Energy")]
+    [SerializeField] FacilityManager facilityManager;
+    [SerializeField] float sprintEnergyDrain = 5f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -170,13 +174,18 @@ public class PlayerController : MonoBehaviour
 
     void Sprint()
     { // Add toggleable sprint later too
-        if (sprintKey.IsPressed() && IsSprinting() == false)
+        if (sprintKey.IsPressed() && IsSprinting() == false && facilityManager.PlayerEnergy > 0)
         {
             ChangeHeight(BASEHEIGHT);
             ChangeMoveState("sprinting");
-        } else if (sprintKey.IsPressed() == false && IsSprinting())
+        } else if ((sprintKey.IsPressed() == false || facilityManager.PlayerEnergy <= 0) && IsSprinting())
         {
             ChangeMoveState("normal");
+        }
+
+        if (IsSprinting() && moveKeys.ReadValue<Vector2>().magnitude > 0)
+        {
+            facilityManager.addPlayerEnergy(-sprintEnergyDrain * Time.fixedDeltaTime);
         }
     }
 
