@@ -27,7 +27,7 @@ public class PlayerStateMachine : StateMachine
 
     public class ControllerData
     {
-        public float ?height;
+        public PlayerController.Height ?height;
         public float ?moveSpeed;
     }
 
@@ -84,11 +84,9 @@ public class PlayerStateMachine : StateMachine
         _playerController.ChangeSpeed(moveSpeed/100);
     }
 
-    public void SetHeight(float newHeight)
+    public void SetHeight(PlayerController.Height newHeight)
     {
-        Debug.Log($"height: {height} -> {newHeight}");
-        height = newHeight;
-        _playerController.ChangeHeight(height);
+        _playerController.ChangeHeight(newHeight);
     }
 
     public void UpdatePlayerController(ControllerData data)
@@ -96,7 +94,7 @@ public class PlayerStateMachine : StateMachine
         // Crude way first, then refactor later whn I know how
         if (data.height != null)
         {
-            SetHeight((float) data.height);
+            SetHeight((PlayerController.Height) data.height);
         }
 
         if (data.moveSpeed != null)

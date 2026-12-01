@@ -7,7 +7,7 @@ public class IdleState : StateComponent<PlayerStateMachine>
     PlayerInputChecker inputChecker;
     StaminaController staminaController;
 
-    PSM.ControllerData data = new PSM.ControllerData{ height = 1, moveSpeed = 10};
+    PSM.ControllerData data = new PSM.ControllerData{ height = PlayerController.Height.Normal, moveSpeed = 10};
 
     // This is called at state initialization
     public IdleState(PlayerStateMachine machine) : base(machine)

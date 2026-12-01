@@ -30,6 +30,12 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Is the player blocked from above? Read only!")]
     public bool isCramped = false;
 
+    public enum Height
+    {
+        Normal,
+        Crouch,
+    }
+
     [Header("Movement", order = 1)]
     [SerializeField] float moveSpeed;
 
@@ -144,12 +150,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void ChangeHeight(float newHeight)
+    public void ChangeHeight(Height newHeight)
     {
-        transform.localScale = new Vector3(transform.localScale.x, newHeight * 2, transform.localScale.z); // Placeholder until we have a player with animations
-        charController.height = newHeight;
-
-        ceilingChecker.size = new Vector3(1, 0.1f + (baseHeight - newHeight), 1);
+        switch(newHeight)
+        {
+            case(Height.Normal):
+                charController.height = 1f;
+                ceilingChecker.size = new Vector3(0.5f, 0.1f, 0.5f);
+                transform.localScale = new Vector3(transform.localScale.x, 1.5f, transform.localScale.z); // Placeholder until we have a player with animations
+                break;
+            
+            case(Height.Crouch):
+                charController.height = 0.75f;
+                ceilingChecker.size = new Vector3(0.5f, 0.6f, 0.5f);
+                transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z); // Placeholder until we have a player with animations
+                break;
+        }
     }
 
     public void ChangeSpeed(float newSpeed)
