@@ -9,8 +9,8 @@ public class SprintState : StateComponent<PlayerStateMachine>
     StaminaController staminaController;
 
     PSM.ControllerData data = new PSM.ControllerData { moveSpeed = 18 };
-    float stamDrainAmount = 0.25f;
-    float stamDrainInterval = 0.25f;
+    float stamDrainAmount = 1;
+    float stamDrainInterval = 0.1f;
 
     public SprintState(PlayerStateMachine machine) : base(machine)
     {
@@ -29,7 +29,7 @@ public class SprintState : StateComponent<PlayerStateMachine>
     }
     public override void Update(float dt)
     {
-        if (inputChecker.sprintKey.IsPressed() == false)
+        if (inputChecker.sprintKey.IsPressed() == false || staminaController.HaveStamina(stamDrainAmount) == false)
         {
             stateMachine.TransitionState(PSM.StateId.Idle);
         }

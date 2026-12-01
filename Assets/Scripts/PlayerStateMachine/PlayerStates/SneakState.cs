@@ -7,7 +7,7 @@ public class SneakState : StateComponent<PlayerStateMachine>
     PlayerInputChecker inputChecker;
     StaminaController staminaController;
 
-    PSM.ControllerData data = new PSM.ControllerData { height = 0.6f, moveSpeed = 6 };
+    PSM.ControllerData data = new PSM.ControllerData { height = PlayerController.Height.Crouch, moveSpeed = 6 };
     
     bool exitCond1;
     bool exitCond2;

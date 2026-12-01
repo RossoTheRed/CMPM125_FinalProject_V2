@@ -70,5 +70,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
-Assets/_Recovery.meta
-ProjectSettings/Packages/com.unity.probuilder/Settings.json
+
+# Additions for VS / VS Code / Rider
+*.slnx
+.vscode/
+

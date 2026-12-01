@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     static PlayerDataParams queuedLoadData;
 
     [SerializeField] CharacterController charController;
+    Transform camera;
     public PlayerInputChecker inputChecker; // Should be set by the Player's state machine
 
     [Header("State", order = 1)]
@@ -32,6 +33,12 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Is the player blocked from above? Read only!")]
     public bool isCramped = false;
 
+    public enum Height
+    {
+        Normal,
+        Crouch,
+    }
+
     [Header("Movement", order = 1)]
     [SerializeField] float moveSpeed;
 
@@ -44,10 +51,16 @@ public class PlayerController : MonoBehaviour
     Vector3 verticalVelocity = new Vector3(0f, 0f, 0f);
     [SerializeField] float weight = 80f;
 
+    [Header("Interaction", order = 1)]
+    [SerializeField] float interactReach;
+    public GameObject highlightedObj;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         baseHeight = charController.height;
+
+        camera = Camera.main.transform;
 
         groundCheckScript = groundChecker.gameObject.GetComponent<ObjectCheck>();
         if (groundCheckScript == null)
@@ -75,7 +88,9 @@ public class PlayerController : MonoBehaviour
     {
         CheckGrounded();
         CheckHeadBlocked();
+        CheckForInteractables();
 
+        Interact();
         Move();
         Jump();
     }
@@ -107,6 +122,32 @@ public class PlayerController : MonoBehaviour
         charController.Move(verticalVelocity * Time.deltaTime);
     }
 
+    void Interact()
+    {
+        if (inputChecker.interactKey.IsPressed() && highlightedObj != null)
+        {
+            highlightedObj.GetComponent<InteractableObject>().Interact();
+        } else if (inputChecker.interactKey.IsPressed() == false && highlightedObj != null)
+        {
+            highlightedObj.GetComponent<InteractableObject>().Reset();
+        }
+    }
+
+    void CheckForInteractables()
+    {
+        Ray ray = new Ray(camera.position, camera.forward);
+        RaycastHit hit;
+        Debug.DrawRay(ray.origin, ray.direction * interactReach, Color.skyBlue);
+        if (Physics.Raycast(ray, out hit, interactReach) && hit.transform.tag == "Interactable")
+        {
+            highlightedObj = hit.collider.gameObject;
+        } else
+        {
+            highlightedObj = null;
+        }
+
+    }
+
     void CheckGravity()
     {
         if (isGrounded == false)
@@ -118,12 +159,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void ChangeHeight(float newHeight)
+    public void ChangeHeight(Height newHeight)
     {
-        transform.localScale = new Vector3(transform.localScale.x, newHeight * 2, transform.localScale.z); // Placeholder until we have a player with animations
-        charController.height = newHeight;
-
-        ceilingChecker.size = new Vector3(1, 0.1f + (baseHeight - newHeight), 1);
+        switch(newHeight)
+        {
+            case(Height.Normal):
+                charController.height = 1f;
+                ceilingChecker.size = new Vector3(0.5f, 0.1f, 0.5f);
+                transform.localScale = new Vector3(transform.localScale.x, 1.5f, transform.localScale.z); // Placeholder until we have a player with animations
+                break;
+            
+            case(Height.Crouch):
+                charController.height = 0.75f;
+                ceilingChecker.size = new Vector3(0.5f, 0.6f, 0.5f);
+                transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z); // Placeholder until we have a player with animations
+                break;
+        }
     }
 
     public void ChangeSpeed(float newSpeed)

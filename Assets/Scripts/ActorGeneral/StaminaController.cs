@@ -4,14 +4,15 @@ using System.Collections;
 public class StaminaController : MonoBehaviour
 {
 
-    enum StaminaState
+    public enum StaminaState
     {
         Idle,
+        Regen_Delay,
         Regen,
         Drain,
     }
 
-    enum MaxState
+    public enum MaxState
     {
         Idle,
         Degrade,
@@ -33,8 +34,8 @@ public class StaminaController : MonoBehaviour
 
     [Header("Stamina Regeneration", order= 1)]
 
-    [Tooltip("How fast stamina regenerates, in seconds")]
-    [SerializeField] float defaultRegenInterval = 5f;
+    [Tooltip("How long it should wait before stamina regenerates, in seconds")]
+    [SerializeField] float defaultRegenDelay = 5f;
 
         [Tooltip("How much stamina regenerates per cycle")]
     [SerializeField] float defaultRegenAmount = 1f;
@@ -53,7 +54,10 @@ public class StaminaController : MonoBehaviour
 
     void Update()
     {
-        
+        if (staminaState == StaminaState.Idle && CurrentStamina() < CurrentMaxStamina())
+        {
+            Regen_Start();
+        }
     }
     public void ReduceMaximum(float amount)
     {
@@ -64,6 +68,11 @@ public class StaminaController : MonoBehaviour
     public void RestoreMaximum(float amount)
     {
         currMaxStamina = Mathf.Clamp(currMaxStamina + amount, currMaxStamina + amount, baseMaxStamina);
+    }
+
+    public void ResetMaximum()
+    {
+        RestoreMaximum(baseMaxStamina);
     }
 
     /// <summary>
@@ -86,9 +95,9 @@ public class StaminaController : MonoBehaviour
 
 
 
-    public string GetMaxState()
+    public MaxState GetMaxState()
     {
-        return(maxState.ToString());
+        return(maxState);
     }
 
     void SetMaxState(MaxState newState)
@@ -97,9 +106,9 @@ public class StaminaController : MonoBehaviour
         maxState = newState;
     }
 
-    public string GetStaminaState()
+    public StaminaState GetStaminaState()
     {
-        return (staminaState.ToString());
+        return (staminaState);
     }
 
     void SetStaminaState(StaminaState newState)
@@ -134,7 +143,7 @@ public class StaminaController : MonoBehaviour
     class TimedStaminaParams
     {
         public float amount;
-        public float interval;
+        public float time;
     }
 
     /// <summary>
@@ -144,11 +153,11 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void Drain_Start(float amount, float intervals)
     {
-        if (GetStaminaState() != "Drain")
+        if (GetStaminaState() != StaminaState.Drain)
         {
             Regen_Stop();
             SetStaminaState(StaminaState.Drain);
-            StartCoroutine("DrainStaminaOverTime", new TimedStaminaParams { amount = amount, interval = intervals});
+            StartCoroutine("DrainStaminaOverTime", new TimedStaminaParams { amount = amount, time = intervals});
         }
     }
 
@@ -162,7 +171,7 @@ public class StaminaController : MonoBehaviour
     {
         if (HaveStamina(param.amount))
         {
-            yield return new WaitForSeconds(param.interval);
+            yield return new WaitForSeconds(param.time);
             Expend(param.amount);
             StartCoroutine("DrainStaminaOverTime", param);
         } else
@@ -179,10 +188,10 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void DegradeMaximum_Start(float amount, float intervals)
     {
-        if (GetMaxState() != "Degrade")
+        if (GetMaxState() != MaxState.Degrade)
         {
             SetMaxState(MaxState.Degrade);
-            StartCoroutine("DegradeOverTime",new TimedStaminaParams { amount = amount, interval = intervals});
+            StartCoroutine("DegradeOverTime",new TimedStaminaParams { amount = amount, time = intervals});
         }
     }
 
@@ -206,7 +215,7 @@ public class StaminaController : MonoBehaviour
     {
         if (currMaxStamina > minMaxStamina)
         {
-            yield return new WaitForSeconds(param.interval);
+            yield return new WaitForSeconds(param.time);
             ReduceMaximum(param.amount);
             StartCoroutine("DegradeOverTime", param);
         } else
@@ -221,13 +230,13 @@ public class StaminaController : MonoBehaviour
     ///     Regen_Stop() is called.
     ///     Regenerate [amount] current stamina every [intervals] seconds
     /// </summary>
-    public void Regen_Start(float amount, float intervals)
+    public void Regen_Start(float amount, float delay)
     {
-        if (GetStaminaState() != "Regen")
+        if (GetStaminaState() != StaminaState.Regen && GetStaminaState() != StaminaState.Regen_Delay)
         {
             Drain_Stop();
-            SetStaminaState(StaminaState.Regen);
-            StartCoroutine("RegenOverTime", new TimedStaminaParams{ amount = amount, interval = intervals });
+            SetStaminaState(StaminaState.Regen_Delay);
+            StartCoroutine("CountRegenDelay", new TimedStaminaParams{ amount = amount, time = delay });
         }
     }
 
@@ -238,22 +247,38 @@ public class StaminaController : MonoBehaviour
     /// </summary>
     public void Regen_Start()
     {
-        Regen_Start(defaultRegenAmount, defaultRegenInterval);
+        Regen_Start(defaultRegenAmount, defaultRegenDelay);
     }
 
     public void Regen_Stop()
     {
+        StopCoroutine("CountRegenDelay");
         StopCoroutine("RegenOverTime");
         SetStaminaState(StaminaState.Idle);
     }
 
-    IEnumerator RegenOverTime(TimedStaminaParams param)
+    IEnumerator CountRegenDelay(TimedStaminaParams param)
+    {
+        yield return new WaitForSeconds(param.time);
+        if (CurrentStamina() < CurrentMaxStamina())
+        {
+            SetStaminaState(StaminaState.Regen);
+            StartCoroutine("RegenOverTime", param.amount);
+        }
+        else
+        {
+            Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
+            Regen_Stop();
+        }
+    }
+
+    IEnumerator RegenOverTime(float amount)
     {
         if (CurrentStamina() < CurrentMaxStamina())
         {
-            yield return new WaitForSeconds(param.interval);
-            Replenish(param.amount);
-            StartCoroutine("RegenOverTime", param);
+            yield return new WaitForSeconds(0.1f);
+            Replenish(amount);
+            StartCoroutine("RegenOverTime", amount);
         } else
         {
             // Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
