@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Text;
 using UnityEngine.SceneManagement;
 
 public class GameManager
@@ -54,6 +55,7 @@ public class GameManager
     }
 
     public GameState state;
+    public int currentSeed;
 
     // Note switch this initialization to be based on saved data
     //public OptionsData gameOptionsData = SaveSystem.GetOptions();
@@ -67,6 +69,26 @@ public class GameManager
     public GameManager()
     {
         
+    }
+
+
+    public static string GenerateRandomString()
+    {
+        string randomString = "";
+        string sampleString = "234567890bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ";
+        for (int i = 0; i < 6; i++)
+        {
+            randomString += sampleString[UnityEngine.Random.Range(0, sampleString.Length)];
+        }
+        return randomString;
+    }
+
+    public static int StringToRandomInt(string input)
+    {
+        byte[] bytes = Encoding.UTF8.GetBytes(input);
+        long total = 0;
+        foreach (byte b in bytes) total = (total * 256 + b) % int.MaxValue;
+        return (int)total;
     }
 
 

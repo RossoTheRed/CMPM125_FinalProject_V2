@@ -42,6 +42,8 @@ public class EnemyFSM : StateMachine
     public virtual int sightDist => _sightDist; 
     [SerializeField] protected float _maxNavDist = 2f;
     public virtual float maxNavDist => _maxNavDist; 
+    [SerializeField] protected float _chaseDist = 2f; // distance for confirmed chase (and not predicting)
+    public virtual float chaseDist => _chaseDist; 
 
 
     // Enemy Tracking Variables
