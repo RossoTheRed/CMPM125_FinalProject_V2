@@ -309,6 +309,15 @@ MonoBehaviour:
   entranceEast: {fileID: 6348160788215640929, guid: 7833ed2466dcfa24bba865c0822d8737, type: 3}
   entranceSouth: {fileID: 6348160788215640929, guid: f49e1ca7b4def164e82129b30a39f0f0, type: 3}
   entranceWest: {fileID: 6348160788215640929, guid: 253e0cb81ea6ad245b2de5b0eeaffda9, type: 3}
+  roomEntranceSideNorth: {fileID: 5915613073521489259, guid: 16d19a669b5052d40bae6c54a769a61e, type: 3}
+  roomEntranceSideEast: {fileID: 8204393706765694672, guid: be6db6af2976f834a94c477cb8897099, type: 3}
+  roomEntranceSideSouth: {fileID: 7290546084602546443, guid: 3f680f31926114344bd3d923006642c8, type: 3}
+  roomEntranceSideWest: {fileID: 2126648477129574350, guid: 0eedc02321e88ac47812af34b73234a3, type: 3}
+  roomEntranceSideNorthInverse: {fileID: 5533600600089985704, guid: a7e77d2b79cd1d447aca42597958688b, type: 3}
+  roomEntranceSideEastInverse: {fileID: 1618347882723337300, guid: ab303f324fdb20c4688dfce65aa112fd, type: 3}
+  roomEntranceSideSouthInverse: {fileID: 850534628054995771, guid: 8078608ae4a5f48449b462f8e43fc109, type: 3}
+  roomEntranceSideWestInverse: {fileID: 2502612487667634995, guid: 020522054612a1a4885eb2d6760cbf2e, type: 3}
+  unsupportedRoom: {fileID: 2801110975202100486, guid: 6722dd0b48ceaff438bf815f80687767, type: 3}
   gridSpacing: 2
   generatedModelsParent: {fileID: 556094006}
 --- !u!4 &247475569
@@ -370,6 +379,7 @@ MonoBehaviour:
   maxExtraConnections: 20
   minConnectionLength: 3
   modelPlacementManager: {fileID: 247475568}
+  layoutSeed: 0
 --- !u!4 &256301273
 Transform:
   m_ObjectHideFlags: 0
