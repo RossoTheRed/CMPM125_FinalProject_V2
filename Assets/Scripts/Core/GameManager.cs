@@ -76,7 +76,7 @@ public class GameManager
 
     public void QuitGame()
     {
-        SaveGame(loadedSlot);
+        SaveGame(loadedSlot); // Auto save
         ChangeGameState(GameState.MAINMENU);
         ChangeScene(MAIN_MENU_SCENE);
         ChangeMouseMode(CursorLockMode.None);
@@ -165,7 +165,7 @@ public class GameManager
         // Time.timeScale = (mode == true) ? 0 : 1;
     }
 
-    public void QuitApp()
+    public static void QuitApp()
     {
         Debug.Log("Quiting the game!");
         Application.Quit();

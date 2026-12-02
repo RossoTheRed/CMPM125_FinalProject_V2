@@ -19,6 +19,10 @@ public class MenuButton : MonoBehaviour
     {
         GameManager.Instance.QuitGame();
     }
+    public void QuitApp()
+    {
+        GameManager.QuitApp();
+    }
 
     public void ChangeControlBind() {}
 }
