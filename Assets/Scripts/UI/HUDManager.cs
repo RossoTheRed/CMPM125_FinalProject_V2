@@ -157,6 +157,8 @@ public class HUDManager : MonoBehaviour
     IEnumerator UpdateProgress(InteractableObject controller)
     {
         interactProgress.value = controller.GetProgress();
+        promptText.text = GetLabel(controller.GetObjectData());
+
         // The InteractableObject only updates its progress every 0.1 seconds 
         // so this will only update the visual twice in that time so it will
         // be up to date without getting called too much
@@ -174,13 +176,13 @@ public class HUDManager : MonoBehaviour
 
         labelText += data.name;
 
-        if (data.duration > 0)
-        {
-            labelText += $" [{data.duration} seconds]";
-        }
-
         if (data.remainingUses > 0)
         {
+            if (data.duration > 0)
+            {
+                labelText += $" [{data.duration} seconds]";
+            }
+
             labelText += " (E)";
         }
 

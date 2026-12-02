@@ -23,10 +23,10 @@ public class GameManager
         GAMEOVER
     }
 
-    public GameState currentState {get; private set; } = GameState.MAINMENU;
+    public GameState currentState {get; private set; } = GameState.INGAME;
     public SaveSystem.SaveSlotNumber loadedSlot { get; private set; }
 
-    static string MAIN_GAMEPLAY_SCENE = "MovementTest"; // Update later
+    static string MAIN_GAMEPLAY_SCENE = "AssetTesting"; // Update later
     static string MAIN_MENU_SCENE = "MainMenu";
 
     private float pastPlaytime = 0;
