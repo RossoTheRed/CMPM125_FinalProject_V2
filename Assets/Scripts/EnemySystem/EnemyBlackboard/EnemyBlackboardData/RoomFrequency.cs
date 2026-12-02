@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace EnemyBT.BlackboardData
 {
@@ -97,7 +96,8 @@ namespace EnemyBT.BlackboardData
             }
             else // larger or equal, need to check if new position is valid, and deal with cache
             {
-                if (CheckValidRoom(currRoom))
+                // if CheckValidRoom(currRoom)
+                if (true)
                 {
                     //Debug.Log("adding valid room freq");
                     cachedFreqRooms.Last.Value.Add(currRoom);
@@ -199,6 +199,19 @@ namespace EnemyBT.BlackboardData
         {
             if (room.x < 0 || room.x >= gridWidth || room.y < 0 || room.y >= gridHeight) return 0;
             return grid[room.x, room.y];
+        }
+
+        // Checks if the given room has been viisted by the target already by target count unless that exceeds the size of cache
+        public bool CheckTargetInRoomCache(Vector2Int room, int iCount)
+        {
+            int count = 0;
+            int targetCount = Math.Min(validNextRoomCache.Count, iCount);
+            foreach (Vector2Int gridPos in validNextRoomCache)
+            {
+                if (room == gridPos) count++;
+                if (count >= targetCount) return true;
+            }
+            return false;
         }
     }
 }

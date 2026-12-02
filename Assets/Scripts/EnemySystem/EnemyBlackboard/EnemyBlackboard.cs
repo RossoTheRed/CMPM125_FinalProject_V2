@@ -18,6 +18,7 @@ public class EnemyBlackboard : ScriptableObject
     public PredictedRoom predictedRoom {get ; private set; }
     public LastKnownPosition lastKnownPosition {get ; private set; }
     public RoomFrequency roomFrequency { get; private set; }
+    public PredictedChase predictedChase { get; private set; }
     public GridData gridData {get ; private set;}
     public int gridWidth {get; private set;} = 0;
     public int gridHeight {get; private set;} = 0;
@@ -25,9 +26,11 @@ public class EnemyBlackboard : ScriptableObject
     [SerializeField] private float roomTraversalTime = 2f;
     [SerializeField] private int roomTravelReset = 2;
     [SerializeField] private float roomSpacing = 0f;
-    [SerializeField] private float roomCheckFreq = 2f;
-    [SerializeField] private int checksTilRefresh = 3;
-    [SerializeField] private int refreshBufferSize = 5;
+    [SerializeField] private float roomFreqCheckTime = 2f;
+    [SerializeField] private int roomFreqChecksTilRefresh = 3;
+    [SerializeField] private int roomFreqRefreshBufferSize = 5;
+    [SerializeField] private float predChaseCheckTime = 2f;
+    [SerializeField] private int predChaseCacheSize = 5;
     [SerializeField] private int minDFSRandStep = 3;
     [SerializeField] private int maxDFSRandStep = 5;
     // General Info
@@ -72,8 +75,13 @@ public class EnemyBlackboard : ScriptableObject
         gridWidth = layoutGenerator.GridWidth;
         gridHeight = layoutGenerator.GridHeight;
         SetGrid(layoutGenerator.Grid, GetRoomSize());
-        roomFrequency = new RoomFrequency(roomCheckFreq, checksTilRefresh, refreshBufferSize, enemyFSM.target, gridWidth, gridHeight, GetRoomSize()); 
+
+        // Handle room freq cache setup
+        roomFrequency = new RoomFrequency(roomFreqCheckTime, roomFreqChecksTilRefresh, roomFreqRefreshBufferSize, enemyFSM.target, gridWidth, gridHeight, roomSpacing); 
         roomFrequency.Initialize();
+
+        // Handle predict chase cache setup (don't initialize/start please)
+        predictedChase = new PredictedChase(gridData.gridArray, gridWidth, gridHeight, roomFrequency, lastKnownPosition, predChaseCheckTime, predChaseCacheSize, enemyFSM.gameObject, enemyFSM.target, roomSpacing);
     
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
     }

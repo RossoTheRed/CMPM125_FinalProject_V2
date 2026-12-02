@@ -198,7 +198,7 @@ public class AudioManager : MonoBehaviour
         yield return null; 
 
         // wait until the audio finishes
-        yield return new WaitUntil(() => longEventSource.time >= clip.length - 0.1f);
+        yield return new WaitUntil(() => shortEventSource.time >= clip.length - 0.1f);
     }
     public IEnumerator PlayLongAmbientEvent(AudioClip clip, float volume = 1f, Vector3? position = null) // spatial and non spatial handled
     {

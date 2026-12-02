@@ -5,9 +5,10 @@ namespace EnemyBT.BlackboardData
 {
     public class LastKnownPosition
     {
-       public Vector3 lastRoomPosition {get; private set;}
+        public Vector3 lastRoomPosition {get; private set;}
 
         public Vector2Int lastRoomGridPosition {get; private set;}
+        public int roomsTraversed {get ; private set; } = 0;
         private float timeToTraverseRoom; // time to traverse room for player
         private int maxRoomReset; // reset at this many rooms traversed in time
         // Coroutine
@@ -53,12 +54,13 @@ namespace EnemyBT.BlackboardData
 
         private IEnumerator KnownLocationTimer()
         {
-            int roomsTraversed = 0;
+            roomsTraversed = 0;
             while (roomsTraversed < maxRoomReset)
             {
                 yield return timeToTraverseRoom;
                 roomsTraversed++;
             }
+            roomsTraversed = 0;
             StopKnownTimer();
         }
     }

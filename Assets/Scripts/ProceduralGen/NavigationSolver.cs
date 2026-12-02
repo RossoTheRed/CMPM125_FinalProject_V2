@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -45,6 +46,101 @@ namespace NavigationSolver
             return false;
         }
         
+    }
+
+    public static class SearchSolver
+    {
+        // Sources i found on 2d Grid Pathfinding
+        // https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ 
+        /*public static List<Vector2Int> FindFirstOfComponentBFS(GridCell[,] grid, Vector2Int src, Vector2Int target, int width, int height) 
+        {
+            HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
+
+            Queue<Vector2Int> q = new Queue<Vector2Int>();
+            visited.Add(src);
+            q.Enqueue(src);
+
+            while (q.Count > 0) 
+            {
+                Vector2Int curr = q.Dequeue();
+                
+                // visit all the unvisited
+                // neighbours of current node
+                foreach (Vector2Int gridPos in GridSolver.directions)
+                {
+                    if (!GridSolver.CheckBounds(gridPos, width, height)) continue;
+                    if ()
+                    if (!visited.Contains(gridPos) && grid[gridPos.x, gridPos.y].tileType != TileType.Empty) 
+                    {
+                        visited.Add(gridPos);
+                        q.Enqueue(gridPos);
+                    }
+                }
+            }
+        
+            return res;
+        }*/
+        
+        // source room is the room to avoid when doing search
+        public static Vector2Int PredictRoomWithBFS(GridCell[,] grid, int gridWidth, int gridHeight, Vector2Int startRoom, Vector2Int sourceRoom, int maxSteps)
+        {
+            List<Vector2Int> reachable = GetReachableRooms(grid, gridWidth, gridHeight, startRoom, maxSteps);
+            if (reachable.Count == 0) return startRoom;
+
+            Vector2Int bestRoom = reachable[0];
+            float highestScore = float.MinValue;
+            Vector2Int enemyRoom = sourceRoom;
+
+            foreach (var room in reachable)
+            {
+                // based on distance from enemy
+                float score = Vector2Int.Distance(room, enemyRoom) * 10f;
+                
+                // TODO: Add POI weighting here later
+                // if (IsPointOfInterest(room)) score += 50f;
+
+                if (score > highestScore)
+                {
+                    highestScore = score;
+                    bestRoom = room;
+                }
+            }
+            return bestRoom;
+        }
+
+        public static List<Vector2Int> GetReachableRooms(GridCell[,] grid, int gridWidth, int gridHeight, Vector2Int startRoom, int maxSteps)
+        {
+            List<Vector2Int> reachable = new List<Vector2Int>();
+            HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
+            Queue<Vector3Int> queue = new Queue<Vector3Int>();
+
+            queue.Enqueue(new Vector3Int(startRoom.x, startRoom.y, 0));
+            visited.Add(startRoom);
+
+            while (queue.Count > 0)
+            {
+                Vector3Int current = queue.Dequeue();
+                if (current.z == maxSteps)
+                {
+                    reachable.Add(new Vector2Int(current.x, current.y));
+                    continue; 
+                }
+
+                foreach (var dir in GridSolver.directions)
+                {
+                    Vector2Int next = new Vector2Int(current.x + dir.x, current.y + dir.y);
+                    if (next.x >= 0 && next.x < gridWidth && next.y >= 0 && next.y < gridHeight && !visited.Contains(next))
+                    {
+                        if (grid[next.x, next.y].tileType != TileType.Empty)
+                        {
+                            visited.Add(next);
+                            queue.Enqueue(new Vector3Int(next.x, next.y, current.z + 1));
+                        }
+                    }
+                }
+            }
+            return reachable;
+        }
     }
     
 }
