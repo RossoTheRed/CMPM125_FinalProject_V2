@@ -23,7 +23,7 @@ public class GameManager
         GAMEOVER
     }
 
-    public GameState currentState {get; private set; } = GameState.INGAME;
+    public GameState currentState {get; private set; } = GameState.MAINMENU;
     public SaveSystem.SaveSlotNumber loadedSlot { get; private set; }
 
     static string MAIN_GAMEPLAY_SCENE = "MovementTest"; // Update later
@@ -71,7 +71,7 @@ public class GameManager
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
         Instance.loadedSlot = selectedSlot;
-        UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
+        ChangeMouseMode(CursorLockMode.Locked);
     }
 
     public void QuitGame()
@@ -79,7 +79,7 @@ public class GameManager
         SaveGame(loadedSlot);
         ChangeGameState(GameState.MAINMENU);
         ChangeScene(MAIN_MENU_SCENE);
-        UIManager.Instance.ChangeMouseMode(CursorLockMode.None);
+        ChangeMouseMode(CursorLockMode.None);
     }
 
     public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
@@ -147,7 +147,7 @@ public class GameManager
         Debug.Log($"Loaded {fileName}");
         Instance.loadedSlot = slotNum;
         ChangeGameState(GameState.INGAME);
-        UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
+        ChangeMouseMode(CursorLockMode.Locked);
     }
 
     public void PauseGame(bool mode)
@@ -169,6 +169,11 @@ public class GameManager
     {
         Debug.Log("Quiting the game!");
         Application.Quit();
+    }
+
+    public static void ChangeMouseMode(CursorLockMode mode)
+    {
+        Cursor.lockState = mode;
     }
 
     GameObject GetPlayer() 

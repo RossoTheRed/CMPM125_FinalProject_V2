@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MovementTest.unity
     guid: 4f174cea3462a064798ce57fec5f527b
+  - enabled: 1
+    path: Assets/Scenes/AssetTesting.unity
+    guid: c2a472b1b0a35084fa35d210bcbe8bfb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

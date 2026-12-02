@@ -44,7 +44,7 @@ public class CameraController : MonoBehaviour
 
     void FollowMouse()
     {
-        if (followMouse == true && GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
+        if (followMouse == true && GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME && Application.isFocused)
         {
             Vector2 lookValue = lookInput.ReadValue<Vector2>();
             currXRot -= lookValue[1] * verticalSensitivity;
