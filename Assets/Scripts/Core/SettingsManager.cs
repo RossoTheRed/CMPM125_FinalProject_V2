@@ -13,7 +13,6 @@ public class SettingsManager : MonoBehaviour
 
     public static SettingsManager Instance { get { return _instance; } }
 
-    [SerializeField] TextAsset settingsJson;
     [SerializeField] Dictionary<string, string> defaultSettings;
 
     private void Awake()
@@ -26,6 +25,7 @@ public class SettingsManager : MonoBehaviour
         {
             _instance = this;
             DontDestroyOnLoad(this);
+            TryInitializePrefs();
         }
     }
 
