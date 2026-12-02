@@ -1,43 +1,60 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
     // either make this a list or enum maybe? either way acts as like a state
     [SerializeField] private Dictionary<string, GameObject> localMenus;
-    public KeyCode nextKey;
-    public KeyCode[] menuKeys; // should be linked to menus, so 1st key opens 1st menu, etc
+    public InputAction pauseButton;
     public string currentMenu = "None";
+    public string defaultMenu = "None";
     private static UIManager _instance;
 
     public static UIManager Instance { get { return _instance; } }
 
     private void Awake()
     {
-        if (_instance != null && _instance != this)
-        {
-            // handoff before destruction
-            _instance.RecieveMenus(localMenus);
+        // if (_instance != null && _instance != this)
+        // {
+        //     // handoff before destruction
+        //     _instance.RecieveMenus(localMenus, defaultMenu);
             
-            Destroy(gameObject);
-            Debug.LogWarning("Multiple UI managers, no!");
-        }
-        else
-        {
-            _instance = this;
-            DontDestroyOnLoad(this);
-        }
-        // Dont destroy is not on the outside incase you destroy the gameobject
-        // This is for if we incorporate saves
-        /*if (localMenus.ContainsKey("OptionsMenu")) {
-            localMenus["OptionsMenu"].GetComponent<OptionsMenu>().ApplySettings(GameManager.Instance.gameOptionsData);
-        }*/
+        //     Destroy(gameObject);
+        //     Debug.LogWarning("Multiple UI managers, no!");
+        // }
+        // else
+        // {
+        //     _instance = this;
+        //     DontDestroyOnLoad(this);
+        // }
+        // // Dont destroy is not on the outside incase you destroy the gameobject
+
+        _instance = this;
+        pauseButton = InputSystem.actions.FindAction("Pause", true);
     }
 
-    private void RecieveMenus(Dictionary<string, GameObject> menus)
+    void Start()
+    {
+        if (localMenus.ContainsKey(defaultMenu) == true)
+        {
+            SwitchMenu(defaultMenu);
+        }
+    }
+
+    void Update()
+    {
+        if (pauseButton.WasPressedThisFrame())
+        {
+            Pause();
+        }
+    }
+
+    private void RecieveMenus(Dictionary<string, GameObject> menus, string defaultMenu)
     {
         localMenus.Clear();
         localMenus = menus;
+        this.defaultMenu = defaultMenu;
     }
 
     public string GetCurrentMenu()
@@ -51,7 +68,6 @@ public class UIManager : MonoBehaviour
     {
         if (!localMenus.TryGetValue(name, out GameObject menu)) return;
         if (!menu.TryGetComponent(out Canvas canvas)) return;
-        currentMenu = name;
         menu.SetActive(true);
         canvas.enabled = true;
     }
@@ -60,16 +76,55 @@ public class UIManager : MonoBehaviour
     {
         if (!localMenus.TryGetValue(name, out GameObject menu)) return;
         if (!menu.TryGetComponent(out Canvas canvas)) return;
-
         canvas.enabled = false;
         menu.SetActive(false);
     }
 
-    public void SwitchMenu(string from, string to)
+    public void SwitchMenu(string to)
     {
-        // Checks if both exist
-        if (!localMenus.ContainsKey(from) || !localMenus.ContainsKey(to)) return;
+        // Checks if it exists
+        if (!localMenus.ContainsKey(to))
+        {
+            Debug.Log($"{to} doesn't exist");
+            return;
+        }
+
+        DisableMenu(currentMenu);
         EnableMenu(to);
-        DisableMenu(from);
+        currentMenu = to;
+    }
+
+    public void Pause()
+    {
+        bool isPaused = GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME;
+        Debug.Log($"{((isPaused) ? "P" : "Unp")}ausing");
+        GameManager.Instance.PauseGame(isPaused);
+        if (isPaused)
+        {
+            SwitchMenu("Pause");
+            GameManager.ChangeMouseMode(CursorLockMode.None);
+        } else
+        {
+            SwitchMenu("HUD");
+            GameManager.ChangeMouseMode(CursorLockMode.Locked);
+        }
+    }
+
+    void OnApplicationFocus(bool focus)
+    {
+        if (focus == true)
+        {
+            if (GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
+            {
+                GameManager.ChangeMouseMode(CursorLockMode.Locked);
+            }
+        }
+        else
+        {
+            if (GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
+            {
+                GameManager.ChangeMouseMode(CursorLockMode.None);
+            }
+        }
     }
 }

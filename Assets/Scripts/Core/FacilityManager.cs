@@ -11,28 +11,12 @@ public class FacilityManager : MonoBehaviour
 
     public float FacilityEnergy => currentFacilityEnergy;
 
-    [Range(0f, 100f)]
-    [SerializeField] public float currentPlayerEnergy;
-    private static float initialPlayerEnergy = 100;
-
-    public float PlayerEnergy => currentPlayerEnergy;
-
     private void Start()
     {
         currentFacilityEnergy = initialFacilityEnergy;
-        currentPlayerEnergy = initialPlayerEnergy;
     }
 
-    //Helpers to change energy for player or facility
-    public void addPlayerEnergy(float amount)
-    {
-        currentPlayerEnergy = Mathf.Clamp(currentPlayerEnergy + amount, 0, 100);
-    }
-
-    public void modifyPlayerEnergy(float amount)
-    {
-        currentPlayerEnergy = Mathf.Clamp(amount, 0, 100);
-    }
+    //Helpers to change energy for facility
 
     public void addFacilityEnergy(float amount)
     {

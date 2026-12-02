@@ -54,7 +54,7 @@ public class StaminaController : MonoBehaviour
 
     void Update()
     {
-        if (staminaState == StaminaState.Idle && CurrentStamina() < MaxStamina())
+        if (staminaState == StaminaState.Idle && CurrentStamina() < CurrentMaxStamina())
         {
             Regen_Start();
         }
@@ -117,7 +117,12 @@ public class StaminaController : MonoBehaviour
         staminaState = newState;
     }
 
-    public float MaxStamina()
+    public float BaseMaxStamina()
+    {
+        return (baseMaxStamina);
+    }
+
+    public float CurrentMaxStamina()
     {
         return (currMaxStamina);
     }
@@ -171,7 +176,7 @@ public class StaminaController : MonoBehaviour
             StartCoroutine("DrainStaminaOverTime", param);
         } else
         {
-            Debug.Log("Not enough stamina to drain. Coroutine cancelled");
+            // Debug.Log("Not enough stamina to drain. Coroutine cancelled");
             Drain_Stop();
         }
     }
@@ -215,7 +220,7 @@ public class StaminaController : MonoBehaviour
             StartCoroutine("DegradeOverTime", param);
         } else
         {
-            Debug.Log("Stamina cap has reached minimum levels. Coroutine cancelled");
+            // Debug.Log("Stamina cap has reached minimum levels. Coroutine cancelled");
             DegradeMaximum_Stop();
         }
     }
@@ -255,7 +260,7 @@ public class StaminaController : MonoBehaviour
     IEnumerator CountRegenDelay(TimedStaminaParams param)
     {
         yield return new WaitForSeconds(param.time);
-        if (CurrentStamina() < MaxStamina())
+        if (CurrentStamina() < CurrentMaxStamina())
         {
             SetStaminaState(StaminaState.Regen);
             StartCoroutine("RegenOverTime", param.amount);
@@ -269,14 +274,14 @@ public class StaminaController : MonoBehaviour
 
     IEnumerator RegenOverTime(float amount)
     {
-        if (CurrentStamina() < MaxStamina())
+        if (CurrentStamina() < CurrentMaxStamina())
         {
             yield return new WaitForSeconds(0.1f);
             Replenish(amount);
             StartCoroutine("RegenOverTime", amount);
         } else
         {
-            Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
+            // Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
             Regen_Stop();
         }
     }
