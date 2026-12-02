@@ -82,7 +82,7 @@ public class EnemyBlackboard : ScriptableObject
 
         // Handle predict chase cache setup (don't initialize/start please)
         predictedChase = new PredictedChase(gridData.gridArray, gridWidth, gridHeight, roomFrequency, lastKnownPosition, predChaseCheckTime, predChaseCacheSize, enemyFSM.gameObject, enemyFSM.target, roomSpacing);
-    
+        
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
     }
 
@@ -122,9 +122,9 @@ public class EnemyBlackboard : ScriptableObject
     /// <summary>
     /// Data Send
     /// </summary>
-    public void SetLastKnownPosition(Vector3 foundPosition, Vector2Int foundGridPosition)
+    public void SetLastKnownPosition(Vector3 foundPosition, Vector2Int foundGridPosition, Vector3 velocity)
     {
-        lastKnownPosition.SetKnownPosition(foundPosition, foundGridPosition);
+        lastKnownPosition.SendKnownData(foundPosition, foundGridPosition, velocity);
     }
     public void SetPredictedRoom(Vector3 position, Vector2Int gridPosition)
     {
@@ -152,6 +152,7 @@ public class EnemyBlackboard : ScriptableObject
     {
         return lastKnownPosition.lastRoomGridPosition;
     }
+    
     public Vector3 GetPredictedRoomPosition()
     {
         return predictedRoom.predictedRoomPosition;

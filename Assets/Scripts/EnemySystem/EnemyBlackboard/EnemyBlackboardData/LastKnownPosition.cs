@@ -8,6 +8,8 @@ namespace EnemyBT.BlackboardData
         public Vector3 lastRoomPosition {get; private set;}
 
         public Vector2Int lastRoomGridPosition {get; private set;}
+        public Vector3 lastKnownLinearVelocity {get; private set;}
+        public float lastSeenTime { get; private set; } // ADD THIS
         public int roomsTraversed {get ; private set; } = 0;
         private float timeToTraverseRoom; // time to traverse room for player
         private int maxRoomReset; // reset at this many rooms traversed in time
@@ -26,19 +28,23 @@ namespace EnemyBT.BlackboardData
         }
 
         // Sets the known position and kicks off the timer (need coroutine manager)
-        public void SetKnownPosition(Vector3 position, Vector2Int gridPosition)
+        public void SendKnownData(Vector3 position, Vector2Int gridPosition, Vector3 velocity)
         {
+            Debug.Log("Sent Known Pos");
             lastRoomPosition = position;
             lastRoomGridPosition = gridPosition;
+            lastKnownLinearVelocity = velocity;
+            lastSeenTime = Time.time;
             StartKnownTimer();
         }
 
-        // Starts the timer, and resets it if started again
+        // Starts the timer, and resets it if started again (could be expensive)
         private void StartKnownTimer()
         {
             if (isLocationKnown) {
                 StopKnownTimer();
             }
+            Debug.Log("Known Loc Timer Starting");
             isLocationKnown = true;
             knownTimer = KnownLocationTimer();
             CoroutineManager.Instance.Run(knownTimer);
@@ -50,6 +56,7 @@ namespace EnemyBT.BlackboardData
             CoroutineManager.Instance.Stop(knownTimer);
             knownTimer = null;
             isLocationKnown = false;
+            Debug.Log("known no more");
         }
 
         private IEnumerator KnownLocationTimer()
@@ -57,7 +64,7 @@ namespace EnemyBT.BlackboardData
             roomsTraversed = 0;
             while (roomsTraversed < maxRoomReset)
             {
-                yield return timeToTraverseRoom;
+                yield return new WaitForSeconds(timeToTraverseRoom);
                 roomsTraversed++;
             }
             roomsTraversed = 0;

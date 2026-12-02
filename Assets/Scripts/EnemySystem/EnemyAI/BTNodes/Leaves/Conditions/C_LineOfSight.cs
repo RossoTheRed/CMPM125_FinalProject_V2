@@ -14,15 +14,14 @@ public class LineOfSight : ConditionNode
 
     sealed protected override Status Update()
     {
-        bool condition = GeneralConditions.HasLineOfSight(enemyBlackboard.enemyFSM.transform, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.sightDist, enemyBlackboard.enemyFSM.targetMask, enemyBlackboard.enemyFSM.collisionSightMask);
-        Debug.Log($"Line of Sight: {condition}");
-        return condition ? Status.BH_SUCCESS : Status.BH_FAILURE;
-        //return GetStatus();
+        return GetStatus();
     }
 
     protected sealed override Status FixedUpdate()
     {
-        return GetStatus();
+        bool condition = GeneralConditions.HasLineOfSight(enemyBlackboard.enemyFSM.transform, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.sightDist, enemyBlackboard.enemyFSM.targetMask, enemyBlackboard.enemyFSM.collisionSightMask);
+        Debug.Log($"Line of Sight: {condition}");
+        return condition ? Status.BH_SUCCESS : Status.BH_FAILURE;
         //Debug.Log("Checking");
         //bool condition = GeneralConditions.HasLineOfSight(enemyBlackboard.enemyFSM.transform, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.sightDist, enemyBlackboard.enemyFSM.targetMask, enemyBlackboard.enemyFSM.collisionSightMask);
         //return condition ? Status.BH_SUCCESS : Status.BH_FAILURE;

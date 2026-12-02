@@ -38,7 +38,7 @@ namespace EnemyBT.BlackboardData
         //private Vector2Int cachedTargetGridPosition;
         private IEnumerator predictedChaseTimer;
         private float checkFrequency;
-        private bool checkingActive;   
+        public bool checkingActive {get ; private set;}   
         private bool isPredictingHabit;     
 
         // Source and Target References
@@ -183,7 +183,14 @@ namespace EnemyBT.BlackboardData
             Vector2Int sourceGridPos = GridSolver.PositionToGrid(sourceRB.position, GameManager.Instance.bottomLeftCornerGridPosition, roomSize);
             // Uses last known position instead of the factual known position, limits the intellgience of AI
             Vector2Int lastKnownTargetGridPos = lastKnownPosition.lastRoomGridPosition;
+            if (!lastKnownPosition.isLocationKnown)
+            {
+                targetChasePosition = GridSolver.GridToPosition(lastKnownTargetGridPos, GameManager.Instance.bottomLeftCornerGridPosition, roomSize);
+
+                return false;
+            }
             Vector2Int predictedRoom;
+            Debug.Log($"Most Freq Habit: {mostFreqHabit}");
             switch(mostFreqHabit)
             {
                 case(TrackedHabit.HABIT_ESCAPE): 
@@ -212,6 +219,7 @@ namespace EnemyBT.BlackboardData
 
         public void Disable()
         {
+            if (!checkingActive) return;
             checkingActive = false;
             StopPredictedChaseTimer();
         }
@@ -241,7 +249,7 @@ namespace EnemyBT.BlackboardData
             while (checkingActive)
             {
                 yield return new WaitForSeconds(checkFrequency);
-
+                Debug.Log("Updating Habit Cache");
                 if (GameManager.Instance.state == GameManager.GameState.PAUSE) continue;
                 UpdateHabitCache(); // always update cache, since we are not storing entire lists of previous (that would take longer going through them all)
             }

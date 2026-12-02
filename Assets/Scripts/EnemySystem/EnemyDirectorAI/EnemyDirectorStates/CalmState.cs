@@ -57,7 +57,7 @@ public class CalmState : StateComponent<EnemyDirectorFSM>
 
     public IEnumerator SlowerTickLoop()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(stateMachine.updateFreqTime);
         isTickActive = true;
         yield return new WaitForFixedUpdate();
         isTickActive = false;

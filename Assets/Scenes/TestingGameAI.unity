@@ -1491,6 +1491,10 @@ PrefabInstance:
       value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+      propertyPath: _durationOfChase
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _enemyBlackboard
       value: 
       objectReference: {fileID: 11400000, guid: d71b3a07c78ecb240a3d40228d8bbee2, type: 2}

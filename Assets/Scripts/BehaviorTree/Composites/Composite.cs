@@ -15,6 +15,16 @@ public abstract class Composite : Behavior
         }
         base.Abort();
     }
+
+    public override void Reset()
+    {
+        base.Reset();
+        foreach (var child in m_Children)
+        {
+            child.Reset();
+        }
+    }
+
     /*public override Status Tick()
     {
         Status currentStatus = Status.BH_SUCCESS;
@@ -47,4 +57,25 @@ public abstract class Composite : Behavior
     public void ClearChildren() => m_Children.Clear();
 
     //protected override Status Update() {return Status.BH_FAILURE;}
+
+
+    // helperes to wrap children if need be for force success, etc
+    // Leaves
+    public Composite Condition(ConditionNode condition)
+    {
+        AddChild(condition); 
+        return this;
+    }
+
+    public Composite Action(ActionNode action)
+    {
+        AddChild(action);
+        return this;
+    }
+
+    public Composite FixedAction(FixedActionNode action)
+    {
+        AddChild(action);
+        return this;
+    }
 }

@@ -50,6 +50,13 @@ public class BehaviorTreeBuilder
         parentStack.Push(node);
         return this;
     }
+    public BehaviorTreeBuilder ReactiveSequence()
+    {
+        var node = new ReactiveSequence();
+        AddNodeToParent(node);
+        parentStack.Push(node);
+        return this;
+    }
     public BehaviorTreeBuilder Selector()
     {
         var node = new Selector();
@@ -60,6 +67,13 @@ public class BehaviorTreeBuilder
     public BehaviorTreeBuilder Parallel(Parallel.Policy success, Parallel.Policy failure)
     {
         var node = new Parallel(success, failure);
+        AddNodeToParent(node);
+        parentStack.Push(node);
+        return this;
+    }
+    public BehaviorTreeBuilder ActiveParallel(Parallel.Policy success, Parallel.Policy failure)
+    {
+        var node = new ActiveParallel(success, failure);
         AddNodeToParent(node);
         parentStack.Push(node);
         return this;
@@ -92,6 +106,22 @@ public class BehaviorTreeBuilder
     {
         // NOTE: not sure on this one - chris
         var node = new ForceSuccess(child);
+        AddNodeToParent(node);
+        // no pushing since childless
+        return this;
+    }
+    public BehaviorTreeBuilder ForceFailure(Behavior child)
+    {
+        // NOTE: not sure on this one - chris
+        var node = new ForceFailure(child);
+        AddNodeToParent(node);
+        // no pushing since childless
+        return this;
+    }
+    public BehaviorTreeBuilder ForceRunning(Behavior child)
+    {
+        // NOTE: not sure on this one - chris
+        var node = new ForceRunning(child);
         AddNodeToParent(node);
         // no pushing since childless
         return this;

@@ -20,6 +20,7 @@ public class TransitionToState : ActionNode
     sealed protected override Status Update() 
     {
         stateMachine.TransitionState(stateEnum);
+        Debug.Log($"Transitioning to State {stateEnum}");
         return Status.BH_SUCCESS;
     }
 

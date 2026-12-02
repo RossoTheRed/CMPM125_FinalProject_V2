@@ -44,6 +44,8 @@ public class EnemyFSM : StateMachine
     public virtual float maxNavDist => _maxNavDist; 
     [SerializeField] protected float _chaseDist = 2f; // distance for confirmed chase (and not predicting)
     public virtual float chaseDist => _chaseDist; 
+    [SerializeField] protected float _durationOfChase = 5f; // time until enemy stops chasing if unseen
+    public virtual float durationOfChase => _durationOfChase; 
 
 
     // Enemy Tracking Variables
@@ -67,7 +69,7 @@ public class EnemyFSM : StateMachine
         Init(
             (StateId.Disabled, new DisabledState(null, this)),
             (StateId.Patrol, new PatrolState(new PatrolBT(enemyBlackboard), this)),
-            (StateId.Chase, null)
+            (StateId.Chase, new ChaseState(new ChaseBT(enemyBlackboard), this))
         );
         TransitionState(StateId.Patrol); // initial state
 

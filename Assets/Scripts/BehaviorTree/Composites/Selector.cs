@@ -1,17 +1,27 @@
 using UnityEngine;
-class Selector : Composite
+public class Selector : Composite
 {
     protected int m_CurrentChild;
     public override void OnInitialize() => m_CurrentChild = 0;
 
-    sealed protected override Status Update()
+    public override void Reset()
+    {
+        base.Reset();
+        m_CurrentChild = 0;
+    }
+    protected override Status Update()
     {
         while (m_CurrentChild < m_Children.Count)
         {
-            // probably should just have this tick anyway, and have it return running
+            if (m_Children[m_CurrentChild].GetTickType() != TickType.BH_PHYSICS)
+            {
+                Status status = m_Children[m_CurrentChild].Tick();
+                if (status != Status.BH_FAILURE) return status;
+            }
+
+            // probably should just have this tick anyway, and have it return running and wait for fixed update
             if (m_Children[m_CurrentChild].GetTickType() == TickType.BH_PHYSICS) return Status.BH_RUNNING;
-            Status status = m_Children[m_CurrentChild].Tick();
-            if (status != Status.BH_FAILURE) return status;
+            //if (status != Status.BH_FAILURE) return status;
             if (++m_CurrentChild >= m_Children.Count) return Status.BH_FAILURE; 
         }
 
@@ -22,7 +32,7 @@ class Selector : Composite
     }
 
     // NOTE: Any process like moveTo that takes multiple frames, must return running
-    sealed protected override Status FixedUpdate()
+    protected override Status FixedUpdate()
     {
         Debug.Log($"Fixed Update Selector");
         int pastCount = 0; 
@@ -33,7 +43,15 @@ class Selector : Composite
         while (pastCount < m_CurrentChild)
         {
             // success, probably don't go on, even though it shouldn't due to pastCount < current child then
-            if (m_Children[pastCount].GetStatus() == Status.BH_SUCCESS) return Status.BH_SUCCESS;
+            if (m_Children[pastCount].GetStatus() == Status.BH_SUCCESS)
+            {
+                if (m_Children[pastCount].GetTickType() == TickType.BH_BOTH)
+                {
+                    m_Children[pastCount].FixedTick();
+                }
+                return Status.BH_SUCCESS;
+            }
+        
             Status status = Status.BH_FAILURE; // standard if its normal tick
             if (m_Children[pastCount].GetTickType() == TickType.BH_BOTH) // runs both
             {
@@ -46,7 +64,7 @@ class Selector : Composite
         }
         if (pastCount >= m_Children.Count) return GetStatus();
 
-        Debug.Log($"Checking if child failed");
+        Debug.Log($"Checking if child success");
         // check if the current child success, or if it was just running
         if (m_Children[pastCount].GetStatus() == Status.BH_SUCCESS && m_Children[pastCount].GetTickType() == TickType.BH_LOGIC) return Status.BH_SUCCESS;
         while (m_CurrentChild < m_Children.Count)

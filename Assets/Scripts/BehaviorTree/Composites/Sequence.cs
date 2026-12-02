@@ -4,7 +4,12 @@ class Sequence : Composite
     protected int m_CurrentChild;
     public override void OnInitialize() => m_CurrentChild = 0;
 
-    sealed protected override Status Update()
+    public override void Reset()
+    {
+        base.Reset();
+        m_CurrentChild = 0;
+    }
+    protected override Status Update()
     {
         while (m_CurrentChild < m_Children.Count)
         {

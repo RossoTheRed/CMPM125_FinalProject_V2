@@ -22,7 +22,7 @@ public abstract class Behavior
     public Behavior()
     {
         m_eStatus = Status.BH_INVALID;
-        m_eTickType = TickType.BH_PHYSICS;
+        //m_eTickType = TickType.BH_PHYSICS;
     }
 
     ~Behavior() {}
@@ -72,10 +72,9 @@ public abstract class Behavior
         return m_eStatus;
     }
 
-    public void Reset()
+    public virtual void Reset()
     {
         m_eStatus = Status.BH_INVALID;
-        OnInitialize();
     }
 
     public Status GetStatus()
