@@ -36,6 +36,9 @@ public class ModelPlacementManager : MonoBehaviour
     [SerializeField] GameObject entranceSouth;
     [SerializeField] GameObject entranceWest;
 
+    [Header("Backup Prefab")]
+    [SerializeField] GameObject unsupportedRoom;
+
     [Header("Placement")]
     [SerializeField] float gridSpacing = 4f;
     [SerializeField] Transform generatedModelsParent;
@@ -153,7 +156,7 @@ public class ModelPlacementManager : MonoBehaviour
         if (prefab == null)
         {
             Debug.LogWarning($"No hallway prefab assigned or unsupported connection at {cell.gridPosition}: {connections}");
-            return;
+            prefab = unsupportedRoom;
         }
 
         Vector3 position = new Vector3(cell.gridPosition.x * gridSpacing, 0, cell.gridPosition.y * gridSpacing);
