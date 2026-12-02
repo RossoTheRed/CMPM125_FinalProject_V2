@@ -19,7 +19,8 @@ public class SettingsSlider : MonoBehaviour
 
     void MatchCurrentSetting()
     {
-        float currSetting = float.Parse(SettingsManager.Instance.GetSetting(settingKey));
+        Debug.Log($"{settingKey}: {PlayerPrefs.GetFloat(settingKey)}");
+        float currSetting = PlayerPrefs.GetFloat(settingKey);
         if (slider.value != currSetting)
         {
             slider.value = currSetting;

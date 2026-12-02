@@ -14,7 +14,7 @@ public class SettingsManager : MonoBehaviour
     public static SettingsManager Instance { get { return _instance; } }
 
     [SerializeField] TextAsset settingsJson;
-    Dictionary<string, string> settingsData;
+    [SerializeField] Dictionary<string, string> defaultSettings;
 
     private void Awake()
     {
@@ -26,30 +26,16 @@ public class SettingsManager : MonoBehaviour
         {
             _instance = this;
             DontDestroyOnLoad(this);
-            TryInitializePrefs();
         }
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     void TryInitializePrefs()
     {
-        settingsData = JsonUtility.FromJson<Dictionary<string, string>>(settingsJson.text);
-        foreach (string key in settingsData.Keys)
+        foreach (string key in defaultSettings.Keys)
         {
             if (PlayerPrefs.HasKey(key) == false)
             {
-                PlayerPrefs.SetString(key, settingsData[key]);
+                PlayerPrefs.SetString(key, defaultSettings[key]);
             }
         }
 
@@ -60,16 +46,37 @@ public class SettingsManager : MonoBehaviour
     /// Sets the PlayerPrefs value and changes the settings JSON.
     /// Only accepts strings so cast your value as such.
     /// </summary>
-    public void ChangeSetting(string prefName, string newValue) {
-        if (settingsData.ContainsKey(prefName) == false)
+    public void ChangeSetting(string prefName, string newValue) 
+    {
+        if (PlayerPrefs.HasKey(prefName) == false)
         {
             Debug.LogError($"\"{prefName}\" is not a valid player setting!");
             return;
         }
 
         PlayerPrefs.SetString(prefName, newValue);
-        settingsData[prefName] = newValue;
-        JsonUtility.ToJson(settingsData, true);
+    }
+
+    public void ChangeSetting(string prefName, int newValue)
+    {
+        if (PlayerPrefs.HasKey(prefName) == false)
+        {
+            Debug.LogError($"\"{prefName}\" is not a valid player setting!");
+            return;
+        }
+
+        PlayerPrefs.SetInt(prefName, newValue);
+    }
+
+    public void ChangeSetting(string prefName, float newValue)
+    {
+        if (PlayerPrefs.HasKey(prefName) == false)
+        {
+            Debug.LogError($"\"{prefName}\" is not a valid player setting!");
+            return;
+        }
+
+        PlayerPrefs.SetFloat(prefName, newValue);
     }
 
     /// <summary>
@@ -78,7 +85,7 @@ public class SettingsManager : MonoBehaviour
     /// </summary>
     public string GetSetting(string prefName)
     {
-        if (settingsData.ContainsKey(prefName))
+        if (PlayerPrefs.HasKey(prefName))
         {
             return(PlayerPrefs.GetString(prefName));
         } else
