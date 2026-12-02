@@ -98,16 +98,23 @@ public class UIManager : MonoBehaviour
     {
         bool isPaused = GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME;
         Debug.Log($"{((isPaused) ? "P" : "Unp")}ausing");
-        GameManager.PauseGame(isPaused);
+        GameManager.Instance.PauseGame(isPaused);
         if (isPaused)
         {
             SwitchMenu("Pause");
             ChangeMouseMode(CursorLockMode.None);
+            ToggleCameraFollow(false);
         } else
         {
             SwitchMenu("HUD");
             ChangeMouseMode(CursorLockMode.Locked);
+            ToggleCameraFollow(true);
         }
+    }
+
+    public void ToggleCameraFollow(bool follow)
+    {
+        Camera.main.GetComponent<CameraController>().followMouse = follow;
     }
 
     public void ChangeMouseMode(CursorLockMode mode)
@@ -120,10 +127,12 @@ public class UIManager : MonoBehaviour
         if (focus == true && GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
         {
             ChangeMouseMode(CursorLockMode.Locked);
+            ToggleCameraFollow(true);
         }
         else
         {
             ChangeMouseMode(CursorLockMode.None);
+            ToggleCameraFollow(false);
         }
     }
 }

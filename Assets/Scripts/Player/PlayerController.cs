@@ -53,7 +53,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Interaction", order = 1)]
     [SerializeField] float interactReach;
-    public GameObject highlightedObj;
+    public Transform highlightedObj {get; private set; }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -140,12 +140,11 @@ public class PlayerController : MonoBehaviour
         Debug.DrawRay(ray.origin, ray.direction * interactReach, Color.skyBlue);
         if (Physics.Raycast(ray, out hit, interactReach) && hit.transform.tag == "Interactable")
         {
-            highlightedObj = hit.collider.gameObject;
+            highlightedObj = hit.collider.transform;
         } else
         {
             highlightedObj = null;
         }
-
     }
 
     void CheckGravity()

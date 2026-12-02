@@ -2,10 +2,18 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class GameManager
 {
     private static GameManager _instance;
-    public static GameManager Instance {  get { return _instance; } }
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new GameManager();
+            return _instance;
+        }
+    }
 
     public enum GameState
     {
@@ -15,49 +23,19 @@ public class GameManager : MonoBehaviour
         GAMEOVER
     }
 
-    [SerializeField] GameState currentState;
-    [SerializeField] SaveSystem.SaveSlotNumber loadedSlot;// { get; private set; }
+    public GameState currentState {get; private set; } = GameState.INGAME;
+    public SaveSystem.SaveSlotNumber loadedSlot { get; private set; }
 
-    // [SerializeField] GameObject player;
-    // [SerializeField] FacilityController facilityController;
-
-    string MAIN_GAMEPLAY_SCENE = "MovementTest"; // Update later
-    string MAIN_MENU_SCENE = "MainMenu";
+    static string MAIN_GAMEPLAY_SCENE = "MovementTest"; // Update later
+    static string MAIN_MENU_SCENE = "MainMenu";
 
     private float pastPlaytime = 0;
-
-    void Awake()
-    {
-        if (_instance != null && _instance != this)
-        {
-            Destroy(gameObject);
-            Debug.LogWarning("Multiple Game managers, no!");
-        }
-        else
-        {
-            _instance = this;
-            DontDestroyOnLoad(this);
-        }
-    }
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        // if (Time.timeSinceLevelLoad <= 60) Debug.Log((int) Time.timeSinceLevelLoad);
-        // Debug.Log(this.pastPlaytime);
-    }
-
-    
 
     // ChangeGameState
     // Handles changing the game state, sends out signals when doing so through eventbus
     public void ChangeGameState(GameState stateChange)
     {
-        Debug.Log($"Changing state to {stateChange}");
+        // Debug.Log($"Changing state to {stateChange}");
         switch (stateChange)
         {
             case GameState.MAINMENU:
@@ -92,7 +70,7 @@ public class GameManager : MonoBehaviour
         ChangeGameState(GameState.INGAME);
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
-        loadedSlot = selectedSlot;
+        Instance.loadedSlot = selectedSlot;
         UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
     }
 
@@ -107,10 +85,8 @@ public class GameManager : MonoBehaviour
     public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
     {
         Debug.Log($"Saving the game to slot {slotNum}");
-        GameObject player = GetPlayer();
+        GameObject player = Instance.GetPlayer();
         // GetFacility();
-
-        Debug.Log($"{this.pastPlaytime} | {Time.timeSinceLevelLoad}");
 
         GameSaveData data = new GameSaveData {
             position = SaveSystem.GetSerializeableVector(player.transform.position),
@@ -118,7 +94,7 @@ public class GameManager : MonoBehaviour
             currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
             // currentPowerLevel = facilityController.CurrentPowerLevel(),
             // day = facilityController.CurrentDay(),
-            playtime = this.pastPlaytime + (int) Time.timeSinceLevelLoad,
+            playtime = Instance.pastPlaytime + (int) Time.timeSinceLevelLoad,
             date = System.DateTime.Now.ToString("d"),
         };
 
@@ -166,23 +142,23 @@ public class GameManager : MonoBehaviour
         // facilityController.SetPowerLevel(data.currentPowerLevel); // For when this or an equivalent exists
         // facilityController.SetDay(data.day); // For when this or an equivalent exists
 
-        this.pastPlaytime = data.playtime;
+        Instance.pastPlaytime = data.playtime;
 
         Debug.Log($"Loaded {fileName}");
-        loadedSlot = slotNum;
+        Instance.loadedSlot = slotNum;
         ChangeGameState(GameState.INGAME);
         UIManager.Instance.ChangeMouseMode(CursorLockMode.Locked);
     }
 
-    public static void PauseGame(bool mode)
+    public void PauseGame(bool mode)
     {
         if (mode == true)
         {
-            Instance.ChangeGameState(GameState.PAUSE);
+            ChangeGameState(GameState.PAUSE);
             Time.timeScale = 0;
         } else
         {
-            Instance.ChangeGameState(GameState.INGAME);
+            ChangeGameState(GameState.INGAME);
             Time.timeScale = 1;
         }
 
@@ -200,10 +176,10 @@ public class GameManager : MonoBehaviour
         return(GameObject.FindGameObjectWithTag("Player"));
     }
 
-    FacilityController GetFacility()
+    FacilityManager GetFacility()
     {
-        GameObject facility = GameObject.Find("FacilityController");
-        return (facility.GetComponent<FacilityController>());
+        GameObject facility = GameObject.Find("FacilityManager");
+        return (facility.GetComponent<FacilityManager>());
     }
 
     public GameState GetCurrentState()

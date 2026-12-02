@@ -16,10 +16,9 @@ public class CameraController : MonoBehaviour
     [Range(0.01f,2f)]
     [SerializeField] float horizontalSensitivity = 0.5f;
 
-    public bool followMouse = true;
+    public bool followMouse = false;
 
     InputAction lookInput;
-    InputAction escapeInput;
 
     float currXRot = 0;
     float currYRot = 0;
@@ -29,7 +28,6 @@ public class CameraController : MonoBehaviour
     void Start()
     {
         lookInput = InputSystem.actions.FindAction("Look", true);
-        escapeInput = InputSystem.actions.FindAction("Pause", true);
     }
 
     // Update is called once per frame
@@ -46,7 +44,7 @@ public class CameraController : MonoBehaviour
 
     void FollowMouse()
     {
-        if (GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
+        if (followMouse == true && GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME)
         {
             Vector2 lookValue = lookInput.ReadValue<Vector2>();
             currXRot -= lookValue[1] * verticalSensitivity;
