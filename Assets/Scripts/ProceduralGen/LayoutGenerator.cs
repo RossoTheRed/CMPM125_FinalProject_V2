@@ -27,6 +27,8 @@ public class LayoutGenerator : MonoBehaviour
     public GridCell[,] Grid => grid;
     public int GridWidth => gridWidth;
     public int GridHeight => gridHeight;
+    // Extra info
+    public List<ImportantRoom> importantRooms {get; private set; }= new List<ImportantRoom>();
 
     int nextRoomID = 0;
 
@@ -65,6 +67,19 @@ public class LayoutGenerator : MonoBehaviour
 
         modelPlacementManager.AnalyzeLayout(grid, gridWidth, gridHeight);
         modelPlacementManager.PlaceRooms(grid, gridWidth, gridHeight);
+        Debug.Log(EventBus.Instance.GetHashCode());
+        EventBus.Instance.DoProceduralDone();
+        Debug.Log("Done Procedural Generation Layout");
+
+        for (int i = 0; i < gridHeight; i++)
+        {
+            string grid_floor = "";
+            for (int j = 0; j < gridWidth; j++)
+            {
+                grid_floor += (int)grid[i,j].tileType + " ";
+            }
+            Debug.Log(grid_floor);
+        }
     }
 
     //Initializes grid to build layout off of. Uses gridWidth/gridHeight to generate size
@@ -221,6 +236,8 @@ public class LayoutGenerator : MonoBehaviour
             // Attempt placement.
             if (TryPlaceRoom(selectedRoom, randomPosition))
             {
+                importantRooms.Add(new ImportantRoom(selectedRoom, randomPosition));
+
                 placedRooms++;
             }
         }
