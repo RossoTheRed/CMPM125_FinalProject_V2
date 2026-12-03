@@ -4,6 +4,11 @@ public class Selector : Composite
     protected int m_CurrentChild;
     public override void OnInitialize() => m_CurrentChild = 0;
 
+    protected override void OnTerminate(Status status)
+    {
+        m_CurrentChild = 0;
+        base.OnTerminate(status);
+    }
     public override void Reset()
     {
         base.Reset();
@@ -34,11 +39,11 @@ public class Selector : Composite
     // NOTE: Any process like moveTo that takes multiple frames, must return running
     protected override Status FixedUpdate()
     {
-        Debug.Log($"Fixed Update Selector");
+        //Debug.Log($"Fixed Update Selector");
         int pastCount = 0; 
         // current child is how far we got, we just need to check to make it didnt fail (shouldnt be the case)
         // will run up to where we are at, if not successs, run the physics only and both
-        Debug.Log($"Past Count {pastCount}");
+        //Debug.Log($"Past Count {pastCount}");
 
         while (pastCount < m_CurrentChild)
         {
@@ -60,11 +65,11 @@ public class Selector : Composite
             }
 
             pastCount++;
-            Debug.Log($"Past Count {pastCount}");
+            //Debug.Log($"Past Count {pastCount}");
         }
         if (pastCount >= m_Children.Count) return GetStatus();
 
-        Debug.Log($"Checking if child success");
+        //Debug.Log($"Checking if child success");
         // check if the current child success, or if it was just running
         if (m_Children[pastCount].GetStatus() == Status.BH_SUCCESS && m_Children[pastCount].GetTickType() == TickType.BH_LOGIC) return Status.BH_SUCCESS;
         while (m_CurrentChild < m_Children.Count)
@@ -73,7 +78,7 @@ public class Selector : Composite
             if (currChild.GetTickType() == TickType.BH_LOGIC)
             {
                 Status logicStatus = currChild.Tick();
-                Debug.Log($"Checking logic Status {logicStatus}");
+                //Debug.Log($"Checking logic Status {logicStatus}");
                 if (logicStatus != Status.BH_FAILURE) return logicStatus;
                 // passed
             }
@@ -84,13 +89,13 @@ public class Selector : Composite
                 if (currChild.GetTickType() == TickType.BH_BOTH)
                 {
                     logicStatus = currChild.Tick();
-                    Debug.Log($"Checking both Status {logicStatus}");
+                    //Debug.Log($"Checking both Status {logicStatus}");
                     // failure it doesn't matter, running means its waiting for a physics loop,
                     // which we are about to do - chris
                 }
                 
                 physicsStatus = currChild.FixedTick();
-                Debug.Log($"Checking both or fixed Status {physicsStatus}");
+                //Debug.Log($"Checking both or fixed Status {physicsStatus}");
                 if (logicStatus == Status.BH_INVALID) // situation for physics only
                 {
                     if (physicsStatus == Status.BH_SUCCESS) return physicsStatus;
@@ -105,7 +110,7 @@ public class Selector : Composite
                     }
                 }
             }
-            Debug.Log($"next child");
+            //Debug.Log($"next child");
             if (++m_CurrentChild >= m_Children.Count) return Status.BH_FAILURE; 
         }
         

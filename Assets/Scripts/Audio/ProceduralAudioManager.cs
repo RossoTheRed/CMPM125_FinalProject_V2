@@ -99,7 +99,7 @@ public class ProceduralAmbientManager : MonoBehaviour
         isRunning = true;
         activeLoop = AudioLoop();
         CoroutineManager.Instance.Run(activeLoop);
-        Debug.Log("Start Audio Loop");
+        //Debug.Log("Start Audio Loop");
     }
     public void StartFade()
     {
@@ -127,7 +127,7 @@ public class ProceduralAmbientManager : MonoBehaviour
     }
     public void OnDisable()
     {
-        Debug.Log("Stop Audio Loop");
+        //Debug.Log("Stop Audio Loop");
         AudioManager.Instance.StopAmbience();
         AudioManager.Instance.StopMusic();
         AudioManager.Instance.StopAmbientEvent();
@@ -142,13 +142,13 @@ public class ProceduralAmbientManager : MonoBehaviour
     private IEnumerator AudioLoop()
     {
         yield return new WaitForSeconds(initialStartDelay);
-        Debug.Log("Audio Loop Initial Delay Finished");
+        //Debug.Log("Audio Loop Initial Delay Finished");
         while (isRunning)
         {
-            //Debug.Log("AudioLoop Restart");
+            ////Debug.Log("AudioLoop Restart");
             AmbientEvent nextEvent = ProceduralAmbientGenerator((float)audioRandom.NextDouble(), (float)audioRandom.NextDouble());
             float relativeVolume = nextEvent.GetVolume(); // NOTE: Find out if there exists settings, what this should be
-            Debug.Log($"Proc Audio Manager: Ambient Play {nextEvent.GetClip()}");
+            //Debug.Log($"Proc Audio Manager: Ambient Play {nextEvent.GetClip()}");
             if (nextEvent.CheckIfLong())
             {
                 yield return AudioManager.Instance.PlayLongAmbientEvent(nextEvent.GetClip(), relativeVolume);
@@ -157,7 +157,7 @@ public class ProceduralAmbientManager : MonoBehaviour
             {
                 yield return AudioManager.Instance.PlayShortAmbientEvent(nextEvent.GetClip(), relativeVolume);
             }
-            Debug.Log($"Proc Audio Manager: Ambient Done");
+            //Debug.Log($"Proc Audio Manager: Ambient Done");
 
             // Unity's Random.Range is inclusive for floats
             randomResetSec = minResetSec + (float)audioRandom.NextDouble() * (maxResetSec - minResetSec);
@@ -210,7 +210,7 @@ public class ProceduralAmbientManager : MonoBehaviour
             float currChance = ambientEvent.GetChance();
             if (scaledAmbientValue < currChance) return ambientEvent;
             scaledAmbientValue -= currChance;
-            Debug.Log(scaledAmbientValue);
+            //Debug.Log(scaledAmbientValue);
         }
     
         return ambientEvents[^1];
@@ -249,7 +249,7 @@ public class ProceduralAmbientManager : MonoBehaviour
 
         yield return new WaitUntil(() => Time.time >= (nextAmbientTime - 1f));
         
-        Debug.Log("1 second left! Fading now...");
+        //Debug.Log("1 second left! Fading now...");
 
         StopLoop();
         StopFade();

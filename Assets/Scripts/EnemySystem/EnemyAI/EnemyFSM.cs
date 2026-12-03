@@ -18,34 +18,28 @@ public class EnemyFSM : StateMachine
     public NavMeshPath path {get; private set;} = null;
     public Rigidbody sourceRB {get; private set;}
     public Hittable hp {get ; private set;}
+    public Damage damage {get; private set;}
     public LayerMask targetMask {get; private set;}
     public LayerMask collisionSightMask {get; private set;}
     /*[SerializeField] protected UniversalEnemyBlackboard _universalEnemyBlackboard;
     public virtual UniversalEnemyBlackboard universalEnemyBlackboard => _universalEnemyBlackboard; */
     [SerializeField] protected EnemyBlackboard _enemyBlackboard;
     public virtual EnemyBlackboard enemyBlackboard => _enemyBlackboard;
+    [Header("Saved Settings (Replaces base settings)", order = 2)]
+    [SerializeField] private GameAISettings gameAISettings;
 
     // Enemy Settings
-    [Header("Settings", order = 2)]
-    [SerializeField] protected int _maxHealth = 10;
-    public virtual int maxHealth => _maxHealth; 
-
-    [SerializeField] protected float _maxSpeed = 10;
-    public virtual float maxSpeed => _maxSpeed; 
-    [SerializeField] protected float _maxAccel = 10;
-    public virtual float maxAccel => _maxAccel; 
-    [SerializeField] protected int _rotateSpeed = 1;
-    public virtual int rotateSpeed => _rotateSpeed; 
-    [SerializeField] protected float _stopDist = 0.1f;
-    public virtual float stopDist => _stopDist;
-    [SerializeField] protected int _sightDist = 10;
-    public virtual int sightDist => _sightDist; 
-    [SerializeField] protected float _maxNavDist = 2f;
-    public virtual float maxNavDist => _maxNavDist; 
-    [SerializeField] protected float _chaseDist = 2f; // distance for confirmed chase (and not predicting)
-    public virtual float chaseDist => _chaseDist; 
-    [SerializeField] protected float _durationOfChase = 5f; // time until enemy stops chasing if unseen
-    public virtual float durationOfChase => _durationOfChase; 
+    //[Header("Settings", order = 3)]
+    public virtual int maxHealth => gameAISettings.maxHealth; 
+    public virtual int maxDamage => gameAISettings.maxDamage; 
+    public virtual float maxSpeed => gameAISettings.maxSpeed; 
+    public virtual float maxAccel => gameAISettings.maxAccel; 
+    public virtual int rotateSpeed => gameAISettings.rotateSpeed; 
+    public virtual float stopDist => gameAISettings.stopDist;
+    public virtual int sightDist => gameAISettings.sightDist; 
+    public virtual float maxNavDist => gameAISettings.maxNavDist; 
+    public virtual float chaseDist => gameAISettings.chaseDist; 
+    public virtual float durationOfChase => gameAISettings.durationOfChase; 
 
 
     // Enemy Tracking Variables
@@ -76,6 +70,8 @@ public class EnemyFSM : StateMachine
 
         sourceRB = GetComponent<Rigidbody>();
         hp = new Hittable(maxHealth, Hittable.Team.ENEMY, this.gameObject);
+        damage = new Damage(maxDamage, Damage.Type.KINETIC);
+        
         targetMask = LayerMask.NameToLayer("Player");
         collisionSightMask = -1;
 

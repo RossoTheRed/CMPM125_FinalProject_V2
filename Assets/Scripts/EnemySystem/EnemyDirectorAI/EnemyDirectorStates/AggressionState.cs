@@ -37,7 +37,7 @@ public class AggressionState : StateComponent<EnemyDirectorFSM>
     }
     public override void FixedUpdate(float dt)
     {
-        Debug.Log("Aggressive State");
+        //Debug.Log("Aggressive State");
         if(isTickActive) behaviorTree.FixedTick();
         StartSlowerTickLoop();
 

@@ -31,7 +31,7 @@ public class CalmState : StateComponent<EnemyDirectorFSM>
     }
     public override void FixedUpdate(float dt)
     {
-        Debug.Log("Calm State");
+        //Debug.Log("Calm State");
         if(isTickActive) behaviorTree.FixedTick();
         StartSlowerTickLoop();
 

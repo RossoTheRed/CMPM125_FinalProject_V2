@@ -15,7 +15,7 @@ public class TargetLocationKnown : ConditionNode
     sealed protected override Status Update()
     {
         bool condition = enemyBlackboard._isLocationKnown;
-        Debug.Log($"Target Location Known: {condition}");
+        //Debug.Log($"Target Location Known: {condition}");
 
         return condition ? Status.BH_SUCCESS : Status.BH_FAILURE;
     }

@@ -19,20 +19,16 @@ public class EnemyDirectorFSM : StateMachine
     public virtual EnemyBlackboard enemyBlackboard => _enemyBlackboard;
     [SerializeField] protected NavMeshSurface _navMeshSurface;
     private NavMeshSurface navMeshSurface => _navMeshSurface;
+    [SerializeField] GameAISettings gameAISettings;
 
     // Enemy Settings
-    [Header("Settings", order = 2)]
+    //[Header("Settings", order = 2)]
 
-    [SerializeField] protected float _updateFreqTime = 5f;
-    public float updateFreqTime => _updateFreqTime;
-    [SerializeField] protected float _durationOfAggression = 10f; // duration of aggression (resets when enemy seeing)
-    public virtual float durationOfAggression => _durationOfAggression;
-    [SerializeField] protected float _durationOfCalm = 10f; // duration of calm (just goes straght to aggression if enemy seeing)
-    public virtual float durationOfCalm => _durationOfCalm;  
-    [SerializeField] protected int _aggressionHintsMinStep = 4; // distance room wise from the target
-    public int aggressionHintsMinStep => _aggressionHintsMinStep;
-    [SerializeField] protected int _aggressionHintsMaxStep = 6; // distance room wise from the target
-    public int aggressionHintsMaxStep => _aggressionHintsMaxStep;
+    public float updateFreqTime => gameAISettings.updateFreqTime;
+    public virtual float durationOfAggression => gameAISettings.durationOfAggression;
+    public virtual float durationOfCalm => gameAISettings.durationOfCalm;  
+    public int aggressionHintsMinStep => gameAISettings.aggressionHintsMinStep;
+    public int aggressionHintsMaxStep => gameAISettings.aggressionHintsMaxStep;
 
     
     

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10875cb324dfbe428b000799fb11cda, type: 3}
+  m_Name: MediumDifficulty
+  m_EditorClassIdentifier: Assembly-CSharp::GameAISettings
+  _maxHealth: 10
+  _maxDamage: 25
+  _maxSpeed: 3
+  _maxAccel: 6
+  _rotateSpeed: 45
+  _stopDist: 0.1
+  _sightDist: 10
+  _maxNavDist: 2
+  _chaseDist: 2
+  _durationOfChase: 6
+  _updateFreqTime: 5
+  _durationOfAggression: 10
+  _durationOfCalm: 20
+  _aggressionHintsMinStep: 6
+  _aggressionHintsMaxStep: 12
+  _roomTraversalTime: 2
+  _roomTravelReset: 2
+  _roomSpacing: 2
+  _roomFreqCheckTime: 2
+  _roomFreqChecksTilRefresh: 3
+  _roomFreqRefreshBufferSize: 5
+  _predChaseCheckTime: 2
+  _predChaseCacheSize: 5
+  _minDFSRandStep: 3
+  _maxDFSRandStep: 6

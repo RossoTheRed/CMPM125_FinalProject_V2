@@ -191,7 +191,7 @@ namespace EnemyBT.BlackboardData
                 return false;
             }
             Vector2Int predictedRoom;
-            Debug.Log($"Most Freq Habit: {mostFreqHabit}");
+            //Debug.Log($"Most Freq Habit: {mostFreqHabit}");
             switch(mostFreqHabit)
             {
                 case(TrackedHabit.HABIT_ESCAPE): 
@@ -250,7 +250,7 @@ namespace EnemyBT.BlackboardData
             while (checkingActive)
             {
                 yield return new WaitForSeconds(checkFrequency);
-                Debug.Log("Updating Habit Cache");
+                //Debug.Log("Updating Habit Cache");
                 if (GameManager.Instance.state == GameManager.GameState.PAUSE) continue;
                 UpdateHabitCache(); // always update cache, since we are not storing entire lists of previous (that would take longer going through them all)
             }

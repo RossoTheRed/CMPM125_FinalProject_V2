@@ -19,7 +19,7 @@ public class GoToTarget : ActionNode
 
     sealed protected override Status FixedUpdate()
     {
-        Debug.Log("moving");
+        //Debug.Log("moving");
         GeneralActions.RotateTowards(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.rotateSpeed);
         GeneralActions.BasicChase(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.target.transform, enemyBlackboard.enemyFSM.maxSpeed);
         return Status.BH_SUCCESS;

@@ -4,9 +4,8 @@ using UnityEngine.AI;
 using Unity.AI.Navigation;
 using System;
 
-[CreateAssetMenu(fileName = "EnemyBlackboard", menuName = "Scriptable Objects/EnemyBlackboard")]
-//[System.Serializable]
-public class EnemyBlackboard : ScriptableObject
+
+public class EnemyBlackboard : MonoBehaviour
 {
     // Core components
     private LayoutGenerator layoutGenerator;
@@ -23,21 +22,21 @@ public class EnemyBlackboard : ScriptableObject
     public GridData gridData {get ; private set;}
     public int gridWidth {get; private set;} = 0;
     public int gridHeight {get; private set;} = 0;
+    [SerializeField] GameAISettings gameAISettings;
     // Settings
-    [SerializeField] private float roomTraversalTime = 2f;
-    [SerializeField] private int roomTravelReset = 2;
-    [SerializeField] private float roomSpacing = 0f;
-    [SerializeField] private float roomFreqCheckTime = 2f;
-    [SerializeField] private int roomFreqChecksTilRefresh = 3;
-    [SerializeField] private int roomFreqRefreshBufferSize = 5;
-    [SerializeField] private float predChaseCheckTime = 2f;
-    [SerializeField] private int predChaseCacheSize = 5;
-    [SerializeField] private int minDFSRandStep = 3;
-    [SerializeField] private int maxDFSRandStep = 5;
+    private float roomTraversalTime => gameAISettings.roomTraversalTime;
+    private int roomTravelReset => gameAISettings.roomTravelReset;
+    private float roomSpacing => gameAISettings.roomSpacing;
+    private float roomFreqCheckTime => gameAISettings.roomFreqCheckTime;
+    private int roomFreqChecksTilRefresh => gameAISettings.roomFreqChecksTilRefresh;
+    private int roomFreqRefreshBufferSize => gameAISettings.roomFreqRefreshBufferSize;
+    private float predChaseCheckTime => gameAISettings.predChaseCheckTime;
+    private int predChaseCacheSize => gameAISettings.predChaseCacheSize;
+    private int minDFSRandStep => gameAISettings.minDFSRandStep;
+    private int maxDFSRandStep => gameAISettings.maxDFSRandStep;
     // General Info
     public bool _isValidPrediction => predictedRoom != null && predictedRoom.isValidPrediction;
     public bool _isLocationKnown => lastKnownPosition != null && lastKnownPosition.isLocationKnown;
-
 
     /// <summary>
     /// General Setup Process
@@ -126,7 +125,6 @@ public class EnemyBlackboard : ScriptableObject
     private void SetGrid(GridCell[,] grid, float roomSize = 0f)
     {
         float resolvedRoomSize = roomSize > 0f ? roomSize : roomSpacing;
-        roomSpacing = resolvedRoomSize;
         gridData = new GridData(grid, resolvedRoomSize);
 
         if (navMeshSurface != null)

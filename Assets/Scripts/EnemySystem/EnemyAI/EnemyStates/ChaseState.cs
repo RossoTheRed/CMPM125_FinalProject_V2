@@ -27,7 +27,7 @@ public class ChaseState : StateComponent<EnemyFSM>
     }
     public override void FixedUpdate(float dt)
     {
-        Debug.Log("EnemyFSM: Chase State");
+        //Debug.Log("EnemyFSM: Chase State");
         behaviorTree.FixedTick();
     }
 

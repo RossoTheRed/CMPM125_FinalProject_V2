@@ -63,7 +63,7 @@ namespace EnemyBT.BlackboardData
         // Checks if the player has actually moved to a new room or is switching back and forth
         private bool CheckValidRoom(Vector2Int currRoom)
         {
-            Debug.Log($"Valid Next Room Count == 0: {validNextRoomCache.Count == 0}");
+            //Debug.Log($"Valid Next Room Count == 0: {validNextRoomCache.Count == 0}");
             if (validNextRoomCache.Count == 0) return true;
             Vector2Int firstCached = validNextRoomCache.First.Value;
 
@@ -118,7 +118,7 @@ namespace EnemyBT.BlackboardData
         private void PrintRoomFreqGrid()
         {
             
-            Debug.Log("Room Frequency Grid");
+           // Debug.Log("Room Frequency Grid");
 
             for (int i = gridHeight-1; i >= 0; i--)
             {
@@ -127,7 +127,7 @@ namespace EnemyBT.BlackboardData
                 {
                     grid_floor += (int)grid[j,i] + " ";
                 }
-                Debug.Log($"Grid Row {i}: {grid_floor}");
+                //Debug.Log($"Grid Row {i}: {grid_floor}");
             }
         }
 

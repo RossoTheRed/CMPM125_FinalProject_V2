@@ -19,13 +19,13 @@ public class Parallel : Composite
 
     sealed public override void OnInitialize()
     {
-        Debug.Log("Init Parallel");
+        //Debug.Log("Init Parallel");
         base.OnInitialize(); // not sure if this is after or before
         foreach (var child in m_Children)
         {
             if (child.GetStatus() == Status.BH_SUCCESS || child.GetStatus() == Status.BH_FAILURE || child.GetStatus() == Status.BH_INVALID)
             {
-                Debug.Log($"Reset Parallel: {child}");
+                //Debug.Log($"Reset Parallel: {child}");
                 child.Reset(); // warning, if you need cached values, this will reset them, might figure out a way around this if possible?
             }
         }
@@ -34,15 +34,15 @@ public class Parallel : Composite
 
     protected override Status Update()
     {
-        Debug.Log("Update Parallel");
+        //Debug.Log("Update Parallel");
         int iSuccessCount = 0, iFailureCount = 0;
         foreach (var child in m_Children)
         {
-            Debug.Log($"Parallel: {child}");
+            //Debug.Log($"Parallel: {child}");
             // if condition failed/seq failed reset it so it can check again
 
             if (!child.IsTerminated()) child.Tick();
-            Debug.Log($"Parallel Stat: {child.GetStatus()}");
+            //Debug.Log($"Parallel Stat: {child.GetStatus()}");
             if (child.GetStatus() == Status.BH_SUCCESS)
             {
                 ++iSuccessCount;
@@ -68,7 +68,7 @@ public class Parallel : Composite
 
         foreach(var child in m_Children)
         {
-            Debug.Log($"Parallel: {child}");
+            //Debug.Log($"Parallel: {child}");
             if (child.GetStatus() == Status.BH_RUNNING  || child.GetTickType() == TickType.BH_BOTH)
             {
                 child.FixedTick();

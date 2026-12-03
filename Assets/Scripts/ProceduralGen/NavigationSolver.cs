@@ -27,7 +27,7 @@ namespace NavigationSolver
             float localZ = pos.z - origin.z; 
             //float localY = origin.y;
 
-            Debug.Log($"World: ({pos.x:F2}, {pos.z:F2}) | Origin: {origin} | Size: {roomSize} | Local: ({localX:F2}, {localZ:F2})");
+            //Debug.Log($"World: ({pos.x:F2}, {pos.z:F2}) | Origin: {origin} | Size: {roomSize} | Local: ({localX:F2}, {localZ:F2})");
 
             //room size and floor to get index
             int gridX = Mathf.FloorToInt((localX + (roomSize / 2f)) / roomSize);

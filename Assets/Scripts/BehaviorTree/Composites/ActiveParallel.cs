@@ -10,11 +10,11 @@ public class ActiveParallel : Parallel
 
     sealed protected override Status Update()
     {
-        Debug.Log("Update Parallel");
+        //Debug.Log("Update Parallel");
         int iSuccessCount = 0, iFailureCount = 0;
         foreach (var child in m_Children)
         {
-            Debug.Log($"Parallel: {child}");
+            //Debug.Log($"Parallel: {child}");
             // if condition failed/seq failed reset it so it can check again
             //child.GetStatus() != Status.BH_RUNNING
             if (child.IsTerminated() && child.GetTickType() != TickType.BH_PHYSICS)
@@ -34,7 +34,7 @@ public class ActiveParallel : Parallel
                 ++iFailureCount;
                 if (m_eFailurePolicy == Policy.REQUIREONE) return Status.BH_FAILURE;
             }
-            Debug.Log($"Parallel Stat: {child.GetStatus()}");
+            //Debug.Log($"Parallel Stat: {child.GetStatus()}");
         }
         if (m_eFailurePolicy == Policy.REQUIREALL && iFailureCount == m_Children.Count) return Status.BH_FAILURE;
         if (m_eSuccessPolicy == Policy.REQUIREALL && iSuccessCount == m_Children.Count) return Status.BH_SUCCESS;
@@ -44,12 +44,12 @@ public class ActiveParallel : Parallel
     sealed protected override Status FixedUpdate()
     {
         //if (GetStatus() != Status.BH_RUNNING) return GetStatus();
-        Debug.Log($"Parallel Fixed");
+        //Debug.Log($"Parallel Fixed");
         int iSuccessCount = 0, iFailureCount = 0;
 
         foreach(var child in m_Children)
         {
-            Debug.Log($"Parallel: {child}");
+            //Debug.Log($"Parallel: {child}");
             // fix tick if its running or invalid (has just reset) 
             // dont fixx tick if already succeeded or failed
             if (child.GetStatus() == Status.BH_RUNNING || 
@@ -58,7 +58,7 @@ public class ActiveParallel : Parallel
             {
                 child.FixedTick();
             }
-            Debug.Log($"Parallel Stat: {child.GetStatus()}");
+            //Debug.Log($"Parallel Stat: {child.GetStatus()}");
             if (child.GetStatus() == Status.BH_SUCCESS)
             {
                 ++iSuccessCount;

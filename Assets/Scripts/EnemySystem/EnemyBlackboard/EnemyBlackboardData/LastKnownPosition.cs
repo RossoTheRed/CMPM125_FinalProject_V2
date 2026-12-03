@@ -30,7 +30,7 @@ namespace EnemyBT.BlackboardData
         // Sets the known position and kicks off the timer (need coroutine manager)
         public void SendKnownData(Vector3 position, Vector2Int gridPosition, Vector3 velocity)
         {
-            Debug.Log("Sent Known Pos");
+            //Debug.Log("Sent Known Pos");
             lastRoomPosition = position;
             lastRoomGridPosition = gridPosition;
             lastKnownLinearVelocity = velocity;
@@ -44,7 +44,7 @@ namespace EnemyBT.BlackboardData
             if (isLocationKnown) {
                 StopKnownTimer();
             }
-            Debug.Log("Known Loc Timer Starting");
+            //Debug.Log("Known Loc Timer Starting");
             isLocationKnown = true;
             knownTimer = KnownLocationTimer();
             CoroutineManager.Instance.Run(knownTimer);
@@ -56,7 +56,7 @@ namespace EnemyBT.BlackboardData
             CoroutineManager.Instance.Stop(knownTimer);
             knownTimer = null;
             isLocationKnown = false;
-            Debug.Log("known no more");
+            //Debug.Log("known no more");
         }
 
         private IEnumerator KnownLocationTimer()

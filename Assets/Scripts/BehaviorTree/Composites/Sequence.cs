@@ -3,6 +3,11 @@ class Sequence : Composite
 {
     protected int m_CurrentChild;
     public override void OnInitialize() => m_CurrentChild = 0;
+    protected override void OnTerminate(Status status)
+    {
+        m_CurrentChild = 0;
+        base.OnTerminate(status);
+    }
 
     public override void Reset()
     {
@@ -38,9 +43,9 @@ class Sequence : Composite
 
     sealed protected override Status FixedUpdate()
     {
-        Debug.Log($"Fixed Update Sequence");
+        //Debug.Log($"Fixed Update Sequence");
         int pastCount = 0; 
-        Debug.Log($"Past Count {pastCount}");
+        //Debug.Log($"Past Count {pastCount}");
         // current child is how far we got, we just need to check to make it didnt fail (shouldnt be the case)
         // will run up to where we are at, if not failure, run the physics only and both
         while (pastCount < m_CurrentChild)
@@ -55,11 +60,11 @@ class Sequence : Composite
             }
             
             pastCount++;
-            Debug.Log($"Past Count {pastCount}");
+            //Debug.Log($"Past Count {pastCount}");
         }
         if (pastCount >= m_Children.Count) return GetStatus();
 
-        Debug.Log($"Checking if child failed");
+        //Debug.Log($"Checking if child failed");
         // check if the current child failed, or if it was just running
         if (m_Children[pastCount].GetStatus() == Status.BH_FAILURE) return Status.BH_FAILURE;
         while (m_CurrentChild < m_Children.Count)
@@ -68,7 +73,7 @@ class Sequence : Composite
             if (currChild.GetTickType() == TickType.BH_LOGIC)
             {
                 Status logicStatus = currChild.Tick();
-                Debug.Log($"Checking logic Status {logicStatus}");
+                //Debug.Log($"Checking logic Status {logicStatus}");
                 if (logicStatus != Status.BH_SUCCESS) return logicStatus;
                 // passed
             }
@@ -78,17 +83,17 @@ class Sequence : Composite
                 if (currChild.GetTickType() == TickType.BH_BOTH)
                 {
                     status = currChild.Tick();
-                    Debug.Log($"Checking both Status {status}");
+                    //Debug.Log($"Checking both Status {status}");
                     if (status == Status.BH_FAILURE) return Status.BH_FAILURE;
                     // success it doesn't matter, running means its waiting for a physics loop,
                     // which we are about to do - chris
                 }
                 status = currChild.FixedTick();
-                Debug.Log($"Checking both or fixed Status {status}");
+                //Debug.Log($"Checking both or fixed Status {status}");
                 if (status == Status.BH_FAILURE) return status;
                 if (status == Status.BH_RUNNING) return status;
             }
-            Debug.Log($"next child");
+            //Debug.Log($"next child");
             if (++m_CurrentChild >= m_Children.Count) return Status.BH_SUCCESS; 
         }
         

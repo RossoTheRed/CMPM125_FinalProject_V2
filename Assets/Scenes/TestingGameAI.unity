@@ -1032,6 +1032,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 430181583}
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: gameAISettings
+      value: 
+      objectReference: {fileID: 11400000, guid: af7c47aedb14a3e42869c82604e5228b, type: 2}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _durationOfCalm
       value: 30
       objectReference: {fileID: 0}
@@ -1042,7 +1046,7 @@ PrefabInstance:
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _enemyBlackboard
       value: 
-      objectReference: {fileID: 11400000, guid: d71b3a07c78ecb240a3d40228d8bbee2, type: 2}
+      objectReference: {fileID: 727492529}
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _layoutGenerator
       value: 
@@ -1133,6 +1137,51 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 430181589}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &727492528
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 727492530}
+  - component: {fileID: 727492529}
+  m_Layer: 0
+  m_Name: EnemyBlackboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &727492529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727492528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 194510faf4d0ede4b85b3d826cdb0706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBlackboard
+  gameAISettings: {fileID: 11400000, guid: af7c47aedb14a3e42869c82604e5228b, type: 2}
+--- !u!4 &727492530
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727492528}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 26.0789, y: 0, z: 18.39098}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &730983852
 GameObject:
@@ -1507,13 +1556,17 @@ PrefabInstance:
       value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+      propertyPath: gameAISettings
+      value: 
+      objectReference: {fileID: 11400000, guid: af7c47aedb14a3e42869c82604e5228b, type: 2}
+    - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _durationOfChase
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _enemyBlackboard
       value: 
-      objectReference: {fileID: 11400000, guid: d71b3a07c78ecb240a3d40228d8bbee2, type: 2}
+      objectReference: {fileID: 727492529}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _universalEnemyBlackboard
       value: 
@@ -2362,3 +2415,4 @@ SceneRoots:
   - {fileID: 430181589}
   - {fileID: 1047606143}
   - {fileID: 607931518}
+  - {fileID: 727492530}

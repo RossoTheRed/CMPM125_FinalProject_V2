@@ -28,7 +28,7 @@ namespace EnemyBT.Actions
 
         sealed protected override Status FixedUpdate()
         {
-            Debug.Log("Given Location Navigation");
+            //Debug.Log("Given Location Navigation");
             if (enemyFSM.sourceRB.linearVelocity.sqrMagnitude > 0.1f)
             {
                 GeneralActions.RotateTowardsDir(enemyFSM.sourceRB, enemyFSM.rotateSpeed);

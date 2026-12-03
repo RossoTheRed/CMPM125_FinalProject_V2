@@ -23,7 +23,7 @@ public class PatrolState : StateComponent<EnemyFSM>
     }
     public override void FixedUpdate(float dt)
     {
-        Debug.Log("EnemyFSM: Patrol State");
+        //Debug.Log("EnemyFSM: Patrol State");
         behaviorTree.FixedTick();
     }
 

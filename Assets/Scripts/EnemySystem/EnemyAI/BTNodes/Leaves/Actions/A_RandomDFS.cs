@@ -41,10 +41,10 @@ public class RandomDFS : ActionNode
         float centerY = origin.y; 
         Vector3 newPos = new Vector3(centerX, centerY, centerZ);
         enemyBlackboard.SetPredictedRoom(newPos, newGridPos);
-        Debug.Log($"RandomDFS New Pos: {newPos} & {newGridPos}");
+        //Debug.Log($"RandomDFS New Pos: {newPos} & {newGridPos}");
         Status status = Status.BH_SUCCESS;
         if (newPos == Vector3.zero) status = Status.BH_FAILURE;
-        Debug.Log($"Nav Status: {status}");
+        //Debug.Log($"Nav Status: {status}");
         return status;
     }
 
@@ -62,7 +62,7 @@ public class RandomDFS : ActionNode
         lastLargestDepth = 0;
         lastLargestPos = currGridPos;
 
-        Debug.Log($"Current Room Grid Pos: {currGridPos}");
+        //Debug.Log($"Current Room Grid Pos: {currGridPos}");
         /*List<Vector2Int> directions = new List<Vector2Int>
         {
             new Vector2Int(1, 0),

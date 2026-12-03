@@ -43,18 +43,18 @@ namespace EnemyBT.Conditions
 
             if (_resetCondition != null && _resetCondition())
             {
-                Debug.Log("reset timer for waiting");
+                //Debug.Log("reset timer for waiting");
                 currentTime = 0f;
                 return Status.BH_RUNNING; 
             }
-            Debug.Log($"still aggressive searching: {currentTime}");
+            //Debug.Log($"still aggressive searching: {currentTime}");
             currentTime += Time.deltaTime + offsetInterval;
 
             if (currentTime >= maxTime)
             {
                 isTimerRunning = false;
                 currentTime = 0f;
-                Debug.Log("timer done! yipeeeeeeeeeee");
+                //Debug.Log("timer done! yipeeeeeeeeeee");
                 return Status.BH_SUCCESS;
             }
 

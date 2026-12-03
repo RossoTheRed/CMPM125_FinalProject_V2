@@ -28,7 +28,7 @@ namespace EnemyBT.Actions
 
         sealed protected override Status FixedUpdate()
         {
-            Debug.Log("Predicted Chase Navigation");
+            //Debug.Log("Predicted Chase Navigation");
             if (enemyBlackboard.enemyFSM.sourceRB.linearVelocity.sqrMagnitude > 0.1f)
             {
                 GeneralActions.RotateTowardsDir(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.rotateSpeed);

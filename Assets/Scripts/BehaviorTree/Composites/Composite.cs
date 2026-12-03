@@ -18,7 +18,7 @@ public abstract class Composite : Behavior
 
     public override void Reset()
     {
-        base.Reset();
+        base.Reset(); // already sets it to invalid
         foreach (var child in m_Children)
         {
             child.Reset();

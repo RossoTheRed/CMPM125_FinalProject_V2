@@ -25,7 +25,7 @@ public class HaltAcceleration : ActionNode
 
     sealed protected override Status FixedUpdate()
     {
-        Debug.Log("halting");
+        //Debug.Log("halting");
         GeneralActions.BasicHalt(enemyBlackboard.enemyFSM.sourceRB, enemyBlackboard.enemyFSM.maxSpeed);
         return Status.BH_SUCCESS;
     }
