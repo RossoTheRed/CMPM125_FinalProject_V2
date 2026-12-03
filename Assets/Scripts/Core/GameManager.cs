@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Text;
 using UnityEngine.SceneManagement;
 
 public class GameManager
@@ -64,6 +65,22 @@ public class GameManager
         SceneManager.LoadScene(name);
     }
 
+    public GameState state;
+    public int currentSeed;
+
+    // Note switch this initialization to be based on saved data
+    //public OptionsData gameOptionsData = SaveSystem.GetOptions();
+    public GameObject player;
+    public Vector3 bottomLeftCornerGridPosition = new Vector3(-1, 0, -1);
+
+
+    // place for any managers
+
+
+    public GameManager()
+    {
+        
+    }
     public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
     {
         Debug.Log("Starting new game...");
@@ -81,6 +98,26 @@ public class GameManager
         ChangeScene(MAIN_MENU_SCENE);
         ChangeMouseMode(CursorLockMode.None);
     }
+
+    public static string GenerateRandomString()
+    {
+        string randomString = "";
+        string sampleString = "234567890bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ";
+        for (int i = 0; i < 6; i++)
+        {
+            randomString += sampleString[UnityEngine.Random.Range(0, sampleString.Length)];
+        }
+        return randomString;
+    }
+
+    public static int StringToRandomInt(string input)
+    {
+        byte[] bytes = Encoding.UTF8.GetBytes(input);
+        long total = 0;
+        foreach (byte b in bytes) total = (total * 256 + b) % int.MaxValue;
+        return (int)total;
+    }
+
 
     public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
     {

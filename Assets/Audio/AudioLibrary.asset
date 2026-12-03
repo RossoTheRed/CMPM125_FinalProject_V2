@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0ab854012203441bf4ec4482c5426c, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
+  musicClips: []
+  ambienceClips:
+  - key: MainAmbience
+    value: {fileID: 8300000, guid: ba540e41748dc044f8f3cd7f662b687b, type: 3}
+  sfxClips: []
+  shortProceduralClips:
+  - {fileID: 11400000, guid: bc4a9db00922b0d49b44bdaf7d24b7f9, type: 2}
+  longProceduralClips:
+  - {fileID: 11400000, guid: 3f9696cbda9e4244b87220240ce859c6, type: 2}
+  - {fileID: 11400000, guid: 3d29c7a083bdf6a4186caac3eb97aaa5, type: 2}
+  - {fileID: 11400000, guid: 2e7a2316995e400479d485db8cd7c8a1, type: 2}
+  - {fileID: 11400000, guid: 911f607d37058424f90021e5f2724228, type: 2}
+  - {fileID: 11400000, guid: 62cf185662f205e4e98cfa8011a7cd10, type: 2}
+  - {fileID: 11400000, guid: 9a09e45162966dc49aaf05fe4ee21135, type: 2}
