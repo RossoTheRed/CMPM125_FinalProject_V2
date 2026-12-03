@@ -212,7 +212,7 @@ public class EnemyFSM : StateMachine
         navAgent.nextPosition = sourceRB.position;
         Debug.Log($"Desired: {desiredVelocity} | Current Vel: {sourceRB.linearVelocity} | Kinematic: {sourceRB.isKinematic} | Constraints: {sourceRB.constraints}");
         // This could be potential for bug, since right now its succcess
-        return Status.BH_SUCCESS; 
+        return Status.BH_RUNNING; 
         
 
     }

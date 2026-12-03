@@ -21,14 +21,14 @@ public class Parallel : Composite
     {
         Debug.Log("Init Parallel");
         base.OnInitialize(); // not sure if this is after or before
-        foreach (var child in m_Children)
+        /*foreach (var child in m_Children)
         {
             if (child.GetStatus() == Status.BH_SUCCESS || child.GetStatus() == Status.BH_FAILURE || child.GetStatus() == Status.BH_INVALID)
             {
                 Debug.Log($"Reset Parallel: {child}");
                 child.Reset(); // warning, if you need cached values, this will reset them, might figure out a way around this if possible?
             }
-        }
+        }*/
         //base.OnInitialize();
     }
 
@@ -62,7 +62,7 @@ public class Parallel : Composite
 
     protected override Status FixedUpdate()
     {
-        if (GetStatus() != Status.BH_RUNNING) return GetStatus();
+        //if (GetStatus() != Status.BH_RUNNING) return GetStatus();
 
         int iSuccessCount = 0, iFailureCount = 0;
 

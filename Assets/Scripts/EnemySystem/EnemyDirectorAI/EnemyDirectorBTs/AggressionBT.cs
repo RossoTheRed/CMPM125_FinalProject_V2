@@ -21,6 +21,7 @@ namespace EnemyBT.Tree
                     .Condition(new WaitForConditionUnlessReset(eBoard.enemyDirectorFSM.durationOfAggression, ()=>eBoard._isLocationKnown))
                     //.Action(new WaitForCoroutine(eBoard.enemyDirectorFSM.durationOfAggression, ()=>eBoard.lastKnownPosition.isLocationKnown))
                     .Action(new TransitionToState(eBoard.enemyDirectorFSM, EnemyDirectorFSM.StateId.Calm))
+                .End()
                 .Sequence() // find random guided room
                     // condition right here to check if player not close to guided room, although probably not needed and can be assumed after P1, and P2
                     .Selector() // find out what kind of room we need

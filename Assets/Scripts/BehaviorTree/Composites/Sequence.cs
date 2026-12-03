@@ -4,6 +4,12 @@ class Sequence : Composite
     protected int m_CurrentChild;
     public override void OnInitialize() => m_CurrentChild = 0;
 
+    protected override void OnTerminate(Status status)
+    {
+        base.OnTerminate(status);
+        m_CurrentChild = 0;
+    }
+
     public override void Reset()
     {
         base.Reset();
@@ -38,12 +44,28 @@ class Sequence : Composite
 
     sealed protected override Status FixedUpdate()
     {
+        if (m_Children.Count == 0)
+            return Status.BH_FAILURE;
         Debug.Log($"Fixed Update Sequence");
         int pastCount = 0; 
         Debug.Log($"Past Count {pastCount}");
+        
+        for (int i = 0; i < m_CurrentChild && i < m_Children.Count; i++)
+        {
+            Behavior prevChild = m_Children[i];
+            if (prevChild.GetStatus() == Status.BH_FAILURE)
+                return Status.BH_FAILURE;
+
+            if (prevChild.GetTickType() == TickType.BH_BOTH && !prevChild.IsTerminated())
+            {
+                Status prevFixed = prevChild.FixedTick();
+                if (prevFixed == Status.BH_FAILURE)
+                    return Status.BH_FAILURE;
+            }
+        }
         // current child is how far we got, we just need to check to make it didnt fail (shouldnt be the case)
         // will run up to where we are at, if not failure, run the physics only and both
-        while (pastCount < m_CurrentChild)
+        /*while (pastCount < m_CurrentChild)
         {
             // failed, probably don't go on, even though it shouldn't due to pastCount < current child then
             if (m_Children[pastCount].GetStatus() == Status.BH_FAILURE) return Status.BH_FAILURE;
@@ -56,12 +78,12 @@ class Sequence : Composite
             
             pastCount++;
             Debug.Log($"Past Count {pastCount}");
-        }
-        if (pastCount >= m_Children.Count) return GetStatus();
+        }*/
+        //if (pastCount >= m_Children.Count) return GetStatus();
 
         Debug.Log($"Checking if child failed");
         // check if the current child failed, or if it was just running
-        if (m_Children[pastCount].GetStatus() == Status.BH_FAILURE) return Status.BH_FAILURE;
+        //if (m_Children[pastCount].GetStatus() == Status.BH_FAILURE) return Status.BH_FAILURE;
         while (m_CurrentChild < m_Children.Count)
         {
             Behavior currChild = m_Children[m_CurrentChild];
@@ -74,8 +96,8 @@ class Sequence : Composite
             }
             else // physics or both (THIS IS CATCHING UP)
             {
-                Status status = Status.BH_INVALID;
-                if (currChild.GetTickType() == TickType.BH_BOTH)
+                //Status status = Status.BH_INVALID;
+                /*if (currChild.GetTickType() == TickType.BH_BOTH && !currChild.IsRunning())
                 {
                     status = currChild.Tick();
                     Debug.Log($"Checking both Status {status}");
@@ -86,8 +108,16 @@ class Sequence : Composite
                 status = currChild.FixedTick();
                 Debug.Log($"Checking both or fixed Status {status}");
                 if (status == Status.BH_FAILURE) return status;
-                if (status == Status.BH_RUNNING) return status;
-            }
+                if (status == Status.BH_RUNNING) return status;*/
+                if (currChild.GetTickType() == TickType.BH_BOTH && !currChild.IsRunning())
+                {
+                    currChild.Tick();
+                }
+
+                Status fixedStatus = currChild.FixedTick();
+                if (fixedStatus == Status.BH_FAILURE || fixedStatus == Status.BH_RUNNING)
+                    return fixedStatus;
+                }
             Debug.Log($"next child");
             if (++m_CurrentChild >= m_Children.Count) return Status.BH_SUCCESS; 
         }

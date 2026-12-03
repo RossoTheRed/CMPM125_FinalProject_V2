@@ -34,6 +34,10 @@ public abstract class BehaviorTree
     public void Tick()
     {
         if (m_pRoot == null /*|| m_pRoot.IsTerminated()*/) return;
+        if (m_pRoot != null && m_pRoot.IsTerminated())
+        {
+            m_pRoot.Reset();
+        }
         Debug.Log("Ticking");
         m_pRoot.Tick();
     }
@@ -41,6 +45,11 @@ public abstract class BehaviorTree
     public void FixedTick()
     {
         if (m_pRoot == null) return;
+
+        if (m_pRoot != null && m_pRoot.IsTerminated())
+        {
+            m_pRoot.Reset();
+        }
         Debug.Log("FixedTicking");
         m_pRoot.FixedTick();
     }

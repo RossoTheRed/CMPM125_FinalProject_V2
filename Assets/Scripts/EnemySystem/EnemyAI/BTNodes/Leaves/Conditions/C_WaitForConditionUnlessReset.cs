@@ -22,20 +22,28 @@ namespace EnemyBT.Conditions
 
         sealed public override void OnInitialize()
         {
-            if (!isTimerRunning)
-            {
-                currentTime = 0f;
-                isTimerRunning = true;
-            }
-            
+            currentTime = 0f;
+            isTimerRunning = true;
+        }
+
+        sealed protected override void OnTerminate(Status status)
+        {
+            base.OnTerminate(status);
+            isTimerRunning = false;
+            currentTime = 0f;
         }
 
         sealed protected override Status Update() 
         {
+            if (!isTimerRunning)
+            {
+                OnInitialize();
+            }
+
             if (_resetCondition != null && _resetCondition())
             {
                 currentTime = 0f;
-                return Status.BH_FAILURE; 
+                return Status.BH_FAILURE;
             }
 
             currentTime += Time.deltaTime;
@@ -43,6 +51,7 @@ namespace EnemyBT.Conditions
             if (currentTime >= maxTime)
             {
                 isTimerRunning = false;
+                currentTime = 0f;
                 return Status.BH_SUCCESS;
             }
 
