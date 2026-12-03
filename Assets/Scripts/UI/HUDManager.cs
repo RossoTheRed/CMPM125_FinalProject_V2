@@ -1,0 +1,196 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+using TMPro;
+using System.Collections;
+using System.Collections.Generic;
+
+using Image = UnityEngine.UI.Image;
+using Slider = UnityEngine.UI.Slider;
+
+public class HUDManager : MonoBehaviour
+{
+    [Header("Managers")]
+    [SerializeField] private FacilityManager facilityManager;
+    [SerializeField] private PlayerStateMachine playerManager;
+    private StaminaController playerStamina;
+    private PlayerInteraction playerInteraction;
+
+
+    [Header("Sliders")]
+    [SerializeField] private Slider playerCurrentEnergySlider;
+    [SerializeField] private Slider playerMaxEnergySlider;
+    [SerializeField] private Slider facilityEnergySlider;
+
+    [Header("Crosshair")]
+    [SerializeField] private Image crosshair;
+    [SerializeField] private GameObject interactPrompt;
+    [SerializeField] private TMP_Text promptText;
+    [SerializeField] private Slider interactProgress;
+    enum CrosshairState
+    {
+        Idle,
+        Interact
+    }
+    CrosshairState crosshairState = CrosshairState.Idle;
+    [SerializeField] Dictionary<CrosshairState, Sprite> crosshairSprites;
+
+    [Header("Visuals")]
+    [SerializeField] Transform monsterLocation;
+    [SerializeField] Transform playerLocation;
+    [SerializeField] private Volume postProcessVolume;
+    private LensDistortion lensDistortion;
+
+    private static float lensDistortionIntensity = -0.25f;
+    [SerializeField] private float lensDistortionTarget;
+    [SerializeField] private float lensDistortionSpeed = 2f;
+    [SerializeField] private float lensDistortionDistance;
+    private float currentDistortion;
+
+    void Start()
+    {
+        if (postProcessVolume.profile.TryGet(out lensDistortion))
+        {
+            lensDistortion.intensity.overrideState = true;
+        }
+        else
+        {
+            Debug.LogWarning("Lens Distortion override not found on Volume Profile.");
+        }
+
+        playerInteraction = playerManager.GetComponent<PlayerInteraction>();
+        playerStamina = playerManager.GetComponent<StaminaController>();
+        InitializeMeters();
+
+        CrosshairIdleState();
+    }
+
+    void Update()
+    {
+        UpdateMeters();
+        CheckCrosshairState();
+
+        LensDistortionUpdate();
+    }
+
+    public void SetDistortion(float targetIntensity)
+    {
+        if (lensDistortion != null)
+        {
+            currentDistortion = Mathf.Lerp(currentDistortion, targetIntensity, Time.deltaTime * lensDistortionSpeed);
+
+            lensDistortion.intensity.value = currentDistortion;
+        }
+    }
+
+    private void LensDistortionUpdate()
+    {
+        float distance = Vector3.Distance(playerLocation.position, monsterLocation.position);
+
+        if (distance < lensDistortionDistance)
+        {
+            SetDistortion(lensDistortionTarget);
+        }
+        else
+        {
+            SetDistortion(lensDistortionIntensity);
+        }
+    }
+
+    void  InitializeMeters()
+    {
+        playerMaxEnergySlider.maxValue = playerStamina.BaseMaxStamina();
+        playerCurrentEnergySlider.maxValue = playerStamina.CurrentMaxStamina();
+    }
+
+    void UpdateMeters()
+    {
+        facilityEnergySlider.value = facilityManager.FacilityEnergy;
+        playerCurrentEnergySlider.value = playerStamina.CurrentStamina();
+        playerCurrentEnergySlider.maxValue = playerStamina.CurrentMaxStamina();
+        playerMaxEnergySlider.value = playerStamina.CurrentMaxStamina();
+    }
+
+
+
+    void CheckCrosshairState()
+    {
+        if (playerInteraction.HaveSelection() == true && crosshairState != CrosshairState.Interact)
+        {
+            CrosshairInteractState();
+        } else if (playerInteraction.HaveSelection() == false && crosshairState != CrosshairState.Idle)
+        {
+            CrosshairIdleState();
+        }
+    }
+
+    void CrosshairInteractState()
+    {
+        crosshairState = CrosshairState.Interact;
+        InteractableObject.InteractionData data = playerInteraction.GetData();
+
+        interactPrompt.SetActive(true);
+        promptText.text = GetLabel(data);
+
+        if (data.type == InteractableObject.InteractionMode.Hold)
+        {
+            interactProgress.gameObject.SetActive(true);
+            interactProgress.maxValue = data.duration;
+            StartCoroutine("UpdateProgress", data.controller);
+        } else
+        {
+            interactProgress.gameObject.SetActive(false);
+        }
+        ChangeCrosshairImage(crosshairSprites[CrosshairState.Interact]);
+    }
+
+    void CrosshairIdleState()
+    {
+        crosshairState = CrosshairState.Idle;
+        StopCoroutine("UpdateProgress");
+        interactPrompt.SetActive(false);
+        interactProgress.gameObject.SetActive(false);
+        ChangeCrosshairImage(crosshairSprites[CrosshairState.Idle]);
+    }
+
+    IEnumerator UpdateProgress(InteractableObject controller)
+    {
+        interactProgress.value = controller.GetProgress();
+        promptText.text = GetLabel(controller.GetObjectData());
+
+        // The InteractableObject only updates its progress every 0.1 seconds 
+        // so this will only update the visual twice in that time so it will
+        // be up to date without getting called too much
+        yield return new WaitForSeconds(0.05f);
+        StartCoroutine("UpdateProgress", controller);
+    }
+
+    string GetLabel(InteractableObject.InteractionData data)
+    {
+        string labelText = "";
+        if (data.remainingUses > 0)
+        {
+            labelText += "Use ";
+        }
+
+        labelText += data.name;
+
+        if (data.remainingUses > 0)
+        {
+            if (data.duration > 0)
+            {
+                labelText += $" [{data.duration} seconds]";
+            }
+
+            labelText += " (E)";
+        }
+
+        return (labelText);
+    }
+
+    void ChangeCrosshairImage(Sprite newImage)
+    {
+        crosshair.sprite = newImage;
+    }
+}

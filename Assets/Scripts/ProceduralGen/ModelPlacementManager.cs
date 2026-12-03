@@ -31,16 +31,30 @@ public class ModelPlacementManager : MonoBehaviour
     [SerializeField] GameObject cornerSouthEast;
     [SerializeField] GameObject cornerSouthWest;
 
+    [Header("Room Entrance Prefabs")]
     [SerializeField] GameObject entranceNorth;
     [SerializeField] GameObject entranceEast;
     [SerializeField] GameObject entranceSouth;
     [SerializeField] GameObject entranceWest;
 
+    [SerializeField] GameObject roomEntranceSideNorth;
+    [SerializeField] GameObject roomEntranceSideEast;
+    [SerializeField] GameObject roomEntranceSideSouth;
+    [SerializeField] GameObject roomEntranceSideWest;
+
+    [SerializeField] GameObject roomEntranceSideNorthInverse;
+    [SerializeField] GameObject roomEntranceSideEastInverse;
+    [SerializeField] GameObject roomEntranceSideSouthInverse;
+    [SerializeField] GameObject roomEntranceSideWestInverse;
+
+    [Header("Backup Prefab")]
+    [SerializeField] GameObject unsupportedRoom;
+
     [Header("Placement")]
     [SerializeField] float gridSpacing = 4f;
     [SerializeField] Transform generatedModelsParent;
 
-    //Loops through the grid to see what see what types of models should be placed
+    //Loops through the grid to see what types of models should be placed
     public void AnalyzeLayout(GridCell[,] grid, int width, int height)
     {
         for (int x = 0; x < width; x++)
@@ -64,21 +78,17 @@ public class ModelPlacementManager : MonoBehaviour
         TileConnections connections = TileConnections.None;
 
         if (IsConnected(grid, x, y + 1, width, height))
-        {
             connections |= TileConnections.North;
-        }
+
         if (IsConnected(grid, x + 1, y, width, height))
-        {
             connections |= TileConnections.East;
-        }
+
         if (IsConnected(grid, x, y - 1, width, height))
-        {
             connections |= TileConnections.South;
-        }
+
         if (IsConnected(grid, x - 1, y, width, height))
-        {
             connections |= TileConnections.West;
-        }
+
         return connections;
     }
 
@@ -89,66 +99,44 @@ public class ModelPlacementManager : MonoBehaviour
 
         GridCell neighbor = grid[x, y];
 
-        // Hallway cells connect to hallways and room doors.
-        return neighbor.tileType == TileType.Hallway || (neighbor.tileType == TileType.Room && neighbor.isDoor);
+        return neighbor.tileType == TileType.Hallway ||
+               (neighbor.tileType == TileType.Room && neighbor.isDoor);
     }
 
-    //Looks at a hallway, and determines what prefab it should be assigned 
+    //Looks at a hallway, and determines what prefab it should be assigned
     void AnalyzeHallway(GridCell cell, TileConnections connections)
     {
         GameObject prefab = null;
 
         // Straight
         if (connections == (TileConnections.North | TileConnections.South))
-        {
             prefab = straightNorthSouth;
-        }
         else if (connections == (TileConnections.East | TileConnections.West))
-        {
             prefab = straightEastWest;
-        }
 
         // Corners
         else if (connections == (TileConnections.North | TileConnections.East))
-        {
             prefab = elbowNorthEast;
-        }
         else if (connections == (TileConnections.East | TileConnections.South))
-        {
             prefab = elbowEastSouth;
-        }
         else if (connections == (TileConnections.South | TileConnections.West))
-        {
             prefab = elbowSouthWest;
-        }
         else if (connections == (TileConnections.West | TileConnections.North))
-        {
             prefab = elbowWestNorth;
-        }
 
-        // T-Junctions (named by the missing direction)
+        // T-Junctions
         else if (connections == (TileConnections.East | TileConnections.South | TileConnections.West))
-        {
             prefab = tMissingNorth;
-        }
         else if (connections == (TileConnections.North | TileConnections.South | TileConnections.West))
-        {
             prefab = tMissingEast;
-        }
         else if (connections == (TileConnections.North | TileConnections.East | TileConnections.West))
-        {
             prefab = tMissingSouth;
-        }
         else if (connections == (TileConnections.North | TileConnections.East | TileConnections.South))
-        {
             prefab = tMissingWest;
-        }
 
         // Cross
         else if (connections == (TileConnections.North | TileConnections.East | TileConnections.South | TileConnections.West))
-        {
             prefab = crossPrefab;
-        }
 
         if (prefab == null)
         {
@@ -156,7 +144,11 @@ public class ModelPlacementManager : MonoBehaviour
             return;
         }
 
-        Vector3 position = new Vector3(cell.gridPosition.x * gridSpacing, 0, cell.gridPosition.y * gridSpacing);
+        Vector3 position = new Vector3(
+            cell.gridPosition.x * gridSpacing,
+            0,
+            cell.gridPosition.y * gridSpacing
+        );
 
         GameObject spawned = Instantiate(prefab, position, prefab.transform.rotation, generatedModelsParent);
 
@@ -184,6 +176,7 @@ public class ModelPlacementManager : MonoBehaviour
                 }
 
                 Vector3 position = new Vector3(x * gridSpacing, 0, y * gridSpacing);
+
                 Instantiate(prefab, position, prefab.transform.rotation, generatedModelsParent);
             }
         }
@@ -199,38 +192,128 @@ public class ModelPlacementManager : MonoBehaviour
         bool southSameRoom = IsSameRoom(grid, x, y - 1, width, height, cell.roomID);
         bool westSameRoom = IsSameRoom(grid, x - 1, y, width, height, cell.roomID);
 
-        // Door tiles use the entrance prefab facing the connecting hallway.
+        // Actual doorway - determine which side needs the wall section
         if (cell.isDoor)
         {
-            if (IsHallway(grid, x, y + 1, width, height)) return entranceNorth;
-            if (IsHallway(grid, x + 1, y, width, height)) return entranceEast;
-            if (IsHallway(grid, x, y - 1, width, height)) return entranceSouth;
-            if (IsHallway(grid, x - 1, y, width, height)) return entranceWest;
+            // North-facing entrance
+            if (IsHallway(grid, x, y + 1, width, height))
+            {
+                if (westSameRoom && !eastSameRoom)
+                    return roomEntranceSideNorth;
+
+                if (eastSameRoom && !westSameRoom)
+                    return roomEntranceSideNorthInverse;
+
+                return entranceNorth;
+            }
+
+            // East-facing entrance
+            if (IsHallway(grid, x + 1, y, width, height))
+            {
+                if (northSameRoom && !southSameRoom)
+                    return roomEntranceSideEast;
+
+                if (southSameRoom && !northSameRoom)
+                    return roomEntranceSideEastInverse;
+
+                return entranceEast;
+            }
+
+            // South-facing entrance
+            if (IsHallway(grid, x, y - 1, width, height))
+            {
+                if (eastSameRoom && !westSameRoom)
+                    return roomEntranceSideSouth;
+
+                if (westSameRoom && !eastSameRoom)
+                    return roomEntranceSideSouthInverse;
+
+                return entranceSouth;
+            }
+
+            // West-facing entrance
+            if (IsHallway(grid, x - 1, y, width, height))
+            {
+                if (southSameRoom && !northSameRoom)
+                    return roomEntranceSideWest;
+
+                if (northSameRoom && !southSameRoom)
+                    return roomEntranceSideWestInverse;
+
+                return entranceWest;
+            }
         }
 
-        // Determine which sides of this room tile are exposed.
+        // Determine exposed sides
         bool north = !northSameRoom;
         bool east = !eastSameRoom;
         bool south = !southSameRoom;
         bool west = !westSameRoom;
 
-        // Corners
+        // Corners take priority over entrance-side pieces
         if (north && east && !south && !west) return cornerNorthEast;
         if (north && west && !south && !east) return cornerNorthWest;
         if (south && east && !north && !west) return cornerSouthEast;
         if (south && west && !north && !east) return cornerSouthWest;
 
-        // Sides
-        if (north && !east && !south && !west) return sideNorth;
-        if (east && !north && !south && !west) return sideEast;
-        if (south && !north && !east && !west) return sideSouth;
-        if (west && !north && !east && !south) return sideWest;
+        // North entrance-side
+        if (north && !east && !south && !west)
+        {
+            if (IsDoorFacing(grid, x + 1, y, width, height, 0, 1) ||
+                IsDoorFacing(grid, x - 1, y, width, height, 0, 1))
+                return roomEntranceSideNorth;
+
+            return sideNorth;
+        }
+
+        // East entrance-side
+        if (east && !north && !south && !west)
+        {
+            if (IsDoorFacing(grid, x, y + 1, width, height, 1, 0) ||
+                IsDoorFacing(grid, x, y - 1, width, height, 1, 0))
+                return roomEntranceSideEast;
+
+            return sideEast;
+        }
+
+        // South entrance-side
+        if (south && !north && !east && !west)
+        {
+            if (IsDoorFacing(grid, x + 1, y, width, height, 0, -1) ||
+                IsDoorFacing(grid, x - 1, y, width, height, 0, -1))
+                return roomEntranceSideSouth;
+
+            return sideSouth;
+        }
+
+        // West entrance-side
+        if (west && !north && !east && !south)
+        {
+            if (IsDoorFacing(grid, x, y + 1, width, height, -1, 0) ||
+                IsDoorFacing(grid, x, y - 1, width, height, -1, 0))
+                return roomEntranceSideWest;
+
+            return sideWest;
+        }
 
         // Interior tile
-        if (!north && !east && !south && !west) return roomMiddle;
+        if (!north && !east && !south && !west)
+            return roomMiddle;
 
         Debug.LogWarning($"Unsupported room shape at ({x},{y}). Using roomMiddle.");
-        return roomMiddle;
+        return unsupportedRoom;
+    }
+
+    //Checks whether a neighboring room tile is a doorway facing a particular direction
+    bool IsDoorFacing(GridCell[,] grid, int x, int y, int width, int height, int hallwayX, int hallwayY)
+    {
+        if (x < 0 || x >= width || y < 0 || y >= height) return false;
+
+        GridCell neighbor = grid[x, y];
+
+        if (neighbor.tileType != TileType.Room || !neighbor.isDoor) return false;
+
+        return IsHallway(grid, x + hallwayX, y + hallwayY, width, height);
     }
 
     //Helper function to determine if the room is the same as another
@@ -243,7 +326,7 @@ public class ModelPlacementManager : MonoBehaviour
         return neighbor.tileType == TileType.Room && neighbor.roomID == roomID;
     }
 
-    //Helper function to retunr if a cell is a hallway
+    //Helper function to return if a cell is a hallway
     bool IsHallway(GridCell[,] grid, int x, int y, int width, int height)
     {
         if (x < 0 || x >= width || y < 0 || y >= height) return false;

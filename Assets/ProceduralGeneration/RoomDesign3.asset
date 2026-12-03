@@ -15,17 +15,21 @@ MonoBehaviour:
   width: 3
   height: 3
   tiles:
-  - position: {x: 2, y: 2}
-    isDoor: 1
-  - position: {x: 1, y: 2}
-    isDoor: 1
   - position: {x: 1, y: 1}
     isDoor: 0
   - position: {x: 2, y: 1}
-    isDoor: 0
+    isDoor: 1
   - position: {x: 1, y: 0}
-    isDoor: 0
-  - position: {x: 0, y: 0}
     isDoor: 1
   - position: {x: 0, y: 1}
+    isDoor: 0
+  - position: {x: 1, y: 2}
+    isDoor: 1
+  - position: {x: 2, y: 2}
+    isDoor: 0
+  - position: {x: 2, y: 0}
+    isDoor: 0
+  - position: {x: 0, y: 2}
+    isDoor: 0
+  - position: {x: 0, y: 0}
     isDoor: 0

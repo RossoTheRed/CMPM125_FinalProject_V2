@@ -46,13 +46,20 @@ public class LayoutGenerator : MonoBehaviour
         Vector2Int.left
     };
 
+    [SerializeField] private int layoutSeed = 0;
+
     private void Start()
     {
-        GenerateLayout(); //CHANGE LATER. FOR TESTING PURPOSES, IN FUTURE THIS CALL WILL HAPPEN WHEN GENERATION IS NEEDED, NOT ON SCENE START
+        GenerateLayout(layoutSeed); //CHANGE LATER. FOR TESTING PURPOSES, IN FUTURE THIS CALL WILL HAPPEN WHEN GENERATION IS NEEDED, NOT ON SCENE START
     }
 
-    private void GenerateLayout()
+    private void GenerateLayout(int seed)
     {
+        if (seed != 0) //If there is a seed, generate the layout based off of it
+        {
+            Random.InitState(seed);
+        }
+        
         CreateGrid();
         GenerateRooms();
         GenerateHallways();

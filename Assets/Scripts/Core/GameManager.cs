@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Text;
 using UnityEngine.SceneManagement;
@@ -5,7 +6,9 @@ using UnityEngine.SceneManagement;
 public class GameManager
 {
     private static GameManager _instance;
-    public static GameManager Instance {  get
+    public static GameManager Instance
+    {
+        get
         {
             if (_instance == null)
                 _instance = new GameManager();
@@ -21,11 +24,19 @@ public class GameManager
         GAMEOVER
     }
 
+    public GameState currentState {get; private set; } = GameState.INGAME;
+    public SaveSystem.SaveSlotNumber loadedSlot { get; private set; }
+
+    static string MAIN_GAMEPLAY_SCENE = "AssetTesting"; // Update later
+    static string MAIN_MENU_SCENE = "MainMenu";
+
+    private float pastPlaytime = 0;
+
     // ChangeGameState
     // Handles changing the game state, sends out signals when doing so through eventbus
     public void ChangeGameState(GameState stateChange)
     {
-        //Debug.Log(stateChange);
+        // Debug.Log($"Changing state to {stateChange}");
         switch (stateChange)
         {
             case GameState.MAINMENU:
@@ -44,7 +55,7 @@ public class GameManager
                 Debug.LogError("Invalid GameState Transition");
                 break;
         }
-        state = stateChange;
+        currentState = stateChange;
     }
 
     // ChangeScene
@@ -70,7 +81,23 @@ public class GameManager
     {
         
     }
+    public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
+    {
+        Debug.Log("Starting new game...");
+        ChangeGameState(GameState.INGAME);
+        ChangeScene(MAIN_GAMEPLAY_SCENE);
+        NewSaveFile(selectedSlot);
+        Instance.loadedSlot = selectedSlot;
+        ChangeMouseMode(CursorLockMode.Locked);
+    }
 
+    public void QuitGame()
+    {
+        SaveGame(loadedSlot); // Auto save
+        ChangeGameState(GameState.MAINMENU);
+        ChangeScene(MAIN_MENU_SCENE);
+        ChangeMouseMode(CursorLockMode.None);
+    }
 
     public static string GenerateRandomString()
     {
@@ -92,4 +119,124 @@ public class GameManager
     }
 
 
+    public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
+    {
+        Debug.Log($"Saving the game to slot {slotNum}");
+        GameObject player = Instance.GetPlayer();
+        // GetFacility();
+
+        GameSaveData data = new GameSaveData {
+            position = SaveSystem.GetSerializeableVector(player.transform.position),
+            rotation = SaveSystem.GetSerializeableVector(player.transform.localEulerAngles),
+            currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
+            // currentPowerLevel = facilityController.CurrentPowerLevel(),
+            // day = facilityController.CurrentDay(),
+            playtime = Instance.pastPlaytime + (int) Time.timeSinceLevelLoad,
+            date = System.DateTime.Now.ToString("d"),
+        };
+
+        SaveSystem.SaveData(data, $"SaveData_{slotNum}");
+    }
+
+    public void NewSaveFile(SaveSystem.SaveSlotNumber slotNum)
+    {
+        GameSaveData data = new GameSaveData
+        {
+            position = SaveSystem.GetSerializeableVector(Vector3.zero),
+            rotation = SaveSystem.GetSerializeableVector(Vector3.zero),
+            currentMaxStamina = 1,
+            // currentPowerLevel = facilityController.CurrentPowerLevel(),
+            // day = facilityController.CurrentDay(),
+            playtime = 0,
+            date = System.DateTime.Today.ToString("d"),
+        };
+
+        SaveSystem.SaveData(data, $"SaveData_{slotNum}");
+    }
+
+    public void LoadGame(SaveSystem.SaveSlotNumber slotNum)
+    {
+        string fileName = $"SaveData_{slotNum}";
+        GameSaveData data = SaveSystem.LoadData(fileName);
+        if (data == null)
+        {
+            Debug.LogError($"Couldn't load \"{fileName}\"");
+            return;
+        }
+
+        ChangeScene(MAIN_GAMEPLAY_SCENE);
+        Debug.Log($"Loading {fileName}...");
+
+
+        PlayerController.PlayerDataParams playerData = new PlayerController.PlayerDataParams {
+          position = new Vector3(data.position[0], data.position[1], data.position[2]),
+          rotation = new Vector3(data.rotation[0], data.rotation[1], data.rotation[2]),
+          maxStamina = data.currentMaxStamina,
+        };
+        PlayerController.QueueLoadFromSave(playerData);
+
+        // facilityController = GetFacility();
+        // facilityController.SetPowerLevel(data.currentPowerLevel); // For when this or an equivalent exists
+        // facilityController.SetDay(data.day); // For when this or an equivalent exists
+
+        Instance.pastPlaytime = data.playtime;
+
+        Debug.Log($"Loaded {fileName}");
+        Instance.loadedSlot = slotNum;
+        ChangeGameState(GameState.INGAME);
+        ChangeMouseMode(CursorLockMode.Locked);
+    }
+
+    public void PauseGame(bool mode)
+    {
+        if (mode == true)
+        {
+            ChangeGameState(GameState.PAUSE);
+            Time.timeScale = 0;
+        } else
+        {
+            ChangeGameState(GameState.INGAME);
+            Time.timeScale = 1;
+        }
+
+        // Time.timeScale = (mode == true) ? 0 : 1;
+    }
+
+    public static void QuitApp()
+    {
+        Debug.Log("Quiting the game!");
+        Application.Quit();
+    }
+
+    public static void ChangeMouseMode(CursorLockMode mode)
+    {
+        Cursor.lockState = mode;
+    }
+
+    GameObject GetPlayer() 
+    {
+        return(GameObject.FindGameObjectWithTag("Player"));
+    }
+
+    FacilityManager GetFacility()
+    {
+        GameObject facility = GameObject.Find("FacilityManager");
+        return (facility.GetComponent<FacilityManager>());
+    }
+
+    public GameState GetCurrentState()
+    {
+        return (currentState);
+    }
+
+    public float CurrentPlayTimeRaw()
+    {
+        return(pastPlaytime);
+    }
+
+    public string CurrentPlayTimeFormatted()
+    {
+        System.TimeSpan timeSpan = System.TimeSpan.FromSeconds(pastPlaytime);
+        return (timeSpan.ToString("00:00:00"));
+    }
 }

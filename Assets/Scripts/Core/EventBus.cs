@@ -28,13 +28,16 @@ public class EventBus
     // DoMainMenu when moving to main menu
     public event Action OnMainMenu;
     public void DoMainMenu() => OnMainMenu?.Invoke();
-    // DoGameState when moving to game start
+
+    // DoGameStart when moving to game start
     public event Action OnGameStart;
     public void DoGameStart() => OnGameStart?.Invoke();
+
     // DoGamePause when moving to game pause
     public event Action OnGamePause;
     public void DoGamePause() => OnGamePause?.Invoke();
-    // DoGamePause when moving to game over
+
+    // DoGameOver when moving to game over
     public event Action OnGameOver;
     public void DoGameOver() => OnGameOver?.Invoke();
 

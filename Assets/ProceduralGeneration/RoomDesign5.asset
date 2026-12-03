@@ -12,14 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b8758d0c7cecf9498a852d0db78bd4f, type: 3}
   m_Name: RoomDesign5
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
-  width: 2
-  height: 2
+  width: 3
+  height: 3
   tiles:
-  - position: {x: 1, y: 1}
-    isDoor: 1
-  - position: {x: 0, y: 0}
-    isDoor: 1
-  - position: {x: 1, y: 0}
-    isDoor: 0
   - position: {x: 0, y: 1}
+    isDoor: 1
+  - position: {x: 2, y: 0}
+    isDoor: 0
+  - position: {x: 2, y: 1}
+    isDoor: 1
+  - position: {x: 2, y: 2}
+    isDoor: 0
+  - position: {x: 1, y: 2}
+    isDoor: 0
+  - position: {x: 0, y: 2}
+    isDoor: 0
+  - position: {x: 1, y: 1}
+    isDoor: 0
+  - position: {x: 0, y: 0}
+    isDoor: 0
+  - position: {x: 1, y: 0}
     isDoor: 0
