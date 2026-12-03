@@ -253,7 +253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4beab7025a3242544aa06ea3d534ad0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
-  settingsJson: {fileID: 4900000, guid: 88ca01db5f9af784ead41e151be5fc71, type: 3}
   defaultSettings:
   - key: MasterVolume
     value: 1

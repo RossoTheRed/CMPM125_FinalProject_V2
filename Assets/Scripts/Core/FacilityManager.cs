@@ -20,7 +20,7 @@ public class FacilityManager : MonoBehaviour
     public float FacilityEnergy => currentPower;
     [Range(0, 100f)]
     [SerializeField] private float initialPower = 0;
-    private const float maxPower = 100;
+    public const float maxPower = 100;
 
     [Range(0, 100f)]
     [SerializeField] private float dailyPowerGain;
@@ -117,6 +117,18 @@ public class FacilityManager : MonoBehaviour
     {
         float powerPercentage = (currentPower / maxPower) * 100; // Should just be currentPower if maxPower is still 100
         return((float) Math.Round(powerPercentage, 2));
+    }
+
+    public float GetPowerGain()
+    {
+        float powerPercentage = (dailyPowerGain / maxPower) * 100;
+        return ((float)Math.Round(powerPercentage, 2));
+    }
+
+    public float GetPowerLoss()
+    {
+        float powerPercentage = (dailyPowerLoss / maxPower) * 100;
+        return ((float)Math.Round(powerPercentage, 2));
     }
 
     public bool CheckWinState()
@@ -237,5 +249,10 @@ public class FacilityManager : MonoBehaviour
     public int GetDay()
     {
         return(currentDay);
+    }
+
+    public string GetStableDay()
+    {
+        return($"{daysOfPositivePower}/{winningDay}");
     }
 }

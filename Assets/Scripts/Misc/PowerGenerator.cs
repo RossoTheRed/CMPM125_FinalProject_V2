@@ -4,6 +4,7 @@ public class PowerGenerator : MonoBehaviour
 {
     FacilityManager manager;
     [SerializeField] bool isFunctional = false;
+    [SerializeField] Canvas mapMarker;
 
     [Tooltip("How much power this generator generates per day")]
     [Range(1f, 100f)]
@@ -18,12 +19,14 @@ public class PowerGenerator : MonoBehaviour
     public void Repair()
     {
         isFunctional = true;
+        mapMarker.enabled = false;
         manager.RepairGenerator(this);
     }
 
     public void Destroy()
     {
         isFunctional = false;
+        mapMarker.enabled = true;
         manager.DestroyGenerator(this);
     }
 

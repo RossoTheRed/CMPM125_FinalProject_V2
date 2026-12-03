@@ -9,6 +9,7 @@ public class PlayerInputChecker : MonoBehaviour
     public InputAction jumpKey { get; private set; }
     public InputAction sprintKey { get; private set; }
     public InputAction interactKey { get; private set; }
+    public InputAction mapKey { get; private set; }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +19,7 @@ public class PlayerInputChecker : MonoBehaviour
         jumpKey = InputSystem.actions.FindAction("Jump", true);
         sprintKey = InputSystem.actions.FindAction("Sprint", true);
         interactKey = InputSystem.actions.FindAction("Interact", true);
+        mapKey = InputSystem.actions.FindAction("Map", true);
     }
 
     // Update is called once per frame
