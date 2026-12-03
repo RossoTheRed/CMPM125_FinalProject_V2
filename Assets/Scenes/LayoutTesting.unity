@@ -553,6 +553,64 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1957764355
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1957764357}
+  - component: {fileID: 1957764356}
+  m_Layer: 0
+  m_Name: FacilityManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1957764356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957764355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60956deff6b2d4543a04aaf8ef3f6d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityManager
+  currentPower: 0
+  initialPower: 0
+  dailyPowerGain: 0
+  dailyPowerLoss: 0
+  powerThreshold: 30
+  allGenerators: []
+  functionalGenerators: []
+  brokenGenerators: []
+  generatorPrefab: {fileID: 4277085924872855314, guid: e2d82e713f40b4e48aad5117d58832db, type: 3}
+  maxGenerators: 6
+  currentDay: 1
+  daysOfPositivePower: 0
+  winningDay: 5
+  winState: 0
+--- !u!4 &1957764357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957764355}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 18.44394, y: 24.57195, z: 10.41658}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2067481329
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -620,3 +678,4 @@ SceneRoots:
   - {fileID: 247475569}
   - {fileID: 556094006}
   - {fileID: 2067481329}
+  - {fileID: 1957764357}
