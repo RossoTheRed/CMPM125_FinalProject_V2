@@ -74,12 +74,12 @@ public class FacilityManager : MonoBehaviour
     {
         GameObject[] rooms = GameObject.FindGameObjectsWithTag("RoomMiddle");
         List<GameObject> generators = new List<GameObject>(rooms.Length);
-        int[] rotations = {0, 90, 180, 270};
+        // int[] rotations = {0, 90, 180, 270};
 
         foreach (GameObject room in rooms)
         {
             GameObject generator = GameObject.Instantiate(generatorPrefab, room.transform);
-            generator.transform.Rotate(new Vector3(0, rotations[Random.Range(0,4)], 0));
+            // generator.transform.Rotate(new Vector3(0, rotations[Random.Range(0,4)], 0));
             generators.Add(generator);
 
         }
