@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class ModelPlacementManager : MonoBehaviour
 {
@@ -19,6 +20,11 @@ public class ModelPlacementManager : MonoBehaviour
     [SerializeField] GameObject crossPrefab;
 
     [Header("Room Prefabs")]
+    [SerializeField] GameObject startNorth;
+    [SerializeField] GameObject startEast;
+    [SerializeField] GameObject startSouth;
+    [SerializeField] GameObject startWest;
+
     [SerializeField] GameObject roomMiddle;
 
     [SerializeField] GameObject sideNorth;
@@ -194,10 +200,16 @@ public class ModelPlacementManager : MonoBehaviour
 
         // Actual doorway - determine which side needs the wall section
         if (cell.isDoor)
-        {
+    {
+
             // North-facing entrance
             if (IsHallway(grid, x, y + 1, width, height))
             {
+                if (cell.isBase)
+                {
+                    return startNorth;
+                }
+
                 if (westSameRoom && !eastSameRoom)
                     return roomEntranceSideNorth;
 
@@ -210,6 +222,11 @@ public class ModelPlacementManager : MonoBehaviour
             // East-facing entrance
             if (IsHallway(grid, x + 1, y, width, height))
             {
+                if (cell.isBase)
+                {
+                    return startEast;
+                }
+
                 if (northSameRoom && !southSameRoom)
                     return roomEntranceSideEast;
 
@@ -222,6 +239,11 @@ public class ModelPlacementManager : MonoBehaviour
             // South-facing entrance
             if (IsHallway(grid, x, y - 1, width, height))
             {
+                if (cell.isBase)
+                {
+                    return startSouth;
+                }
+
                 if (eastSameRoom && !westSameRoom)
                     return roomEntranceSideSouth;
 
@@ -234,6 +256,11 @@ public class ModelPlacementManager : MonoBehaviour
             // West-facing entrance
             if (IsHallway(grid, x - 1, y, width, height))
             {
+                if (cell.isBase)
+                {
+                    return startWest;
+                }
+
                 if (southSameRoom && !northSameRoom)
                     return roomEntranceSideWest;
 
