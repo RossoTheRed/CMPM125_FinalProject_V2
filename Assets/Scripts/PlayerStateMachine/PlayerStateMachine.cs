@@ -79,7 +79,6 @@ public class PlayerStateMachine : StateMachine
 
     public void SetMoveSpeed(float newSpeed)
     {
-        Debug.Log($"moveSpeed: {moveSpeed} -> {newSpeed}");
         moveSpeed = newSpeed;
         _playerController.ChangeSpeed(moveSpeed/100);
     }

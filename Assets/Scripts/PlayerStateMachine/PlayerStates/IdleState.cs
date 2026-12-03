@@ -19,7 +19,6 @@ public class IdleState : StateComponent<PlayerStateMachine>
     // This is called every time you transition to this state
     public override void Enter(StateComponent previousState)
     {
-        Debug.Log("In Idle!");
         stateMachine.UpdatePlayerController(data);
         staminaController.DegradeMaximum_Start();
         staminaController.Regen_Start();

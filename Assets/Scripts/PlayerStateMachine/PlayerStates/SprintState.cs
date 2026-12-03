@@ -19,7 +19,6 @@ public class SprintState : StateComponent<PlayerStateMachine>
     }
     public override void Enter(StateComponent previousState)
     {
-        Debug.Log("In Sprint!");
         stateMachine.UpdatePlayerController(data);
         staminaController.Drain_Start(this.stamDrainAmount, this.stamDrainInterval);
     }
