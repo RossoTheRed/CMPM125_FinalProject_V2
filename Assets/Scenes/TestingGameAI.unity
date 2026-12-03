@@ -1032,6 +1032,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 430181583}
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: _durationOfCalm
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _navMeshSurface
       value: 
       objectReference: {fileID: 556094007}
@@ -1043,6 +1047,18 @@ PrefabInstance:
       propertyPath: _layoutGenerator
       value: 
       objectReference: {fileID: 256301272}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: _durationOfAggression
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: _aggressionHintsMaxStep
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
+      propertyPath: _aggressionHintsMinStep
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3615545810804021076, guid: c594a482dfca9a04aa31f16b4cebfbc2, type: 3}
       propertyPath: _universalEnemyBlackboard
       value: 
@@ -1492,7 +1508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _durationOfChase
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5780008377074109108, guid: 42dfa7df87615284095f190557b3f777, type: 3}
       propertyPath: _enemyBlackboard

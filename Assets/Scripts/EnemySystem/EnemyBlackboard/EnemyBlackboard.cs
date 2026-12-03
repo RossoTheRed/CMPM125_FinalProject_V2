@@ -2,7 +2,7 @@ using UnityEngine;
 using EnemyBT.BlackboardData;
 using UnityEngine.AI;
 using Unity.AI.Navigation;
-using Unity.VisualScripting;
+using System;
 
 [CreateAssetMenu(fileName = "EnemyBlackboard", menuName = "Scriptable Objects/EnemyBlackboard")]
 //[System.Serializable]
@@ -14,6 +14,7 @@ public class EnemyBlackboard : ScriptableObject
     public EnemyFSM enemyFSM {get ; private set;}
     public EnemyDirectorFSM enemyDirectorFSM {get ; private set;}
     public bool isBlackboardActive {get; private set;} = false;
+    public bool isBlackboardEnabled {get; private set; } = false;
     // Data Classes
     public PredictedRoom predictedRoom {get ; private set; }
     public LastKnownPosition lastKnownPosition {get ; private set; }
@@ -34,41 +35,57 @@ public class EnemyBlackboard : ScriptableObject
     [SerializeField] private int minDFSRandStep = 3;
     [SerializeField] private int maxDFSRandStep = 5;
     // General Info
-    public bool _isValidPrediction => predictedRoom.isValidPrediction;
-    public bool _isLocationKnown => lastKnownPosition.isLocationKnown;
+    public bool _isValidPrediction => predictedRoom != null && predictedRoom.isValidPrediction;
+    public bool _isLocationKnown => lastKnownPosition != null && lastKnownPosition.isLocationKnown;
 
 
     /// <summary>
     /// General Setup Process
     /// </summary>
-    // Old code, uncomment if this is made into a non-scriptable object again
-    public EnemyBlackboard()
+    private void OnEnable()
     {
-        predictedRoom = new PredictedRoom();
-        lastKnownPosition = new LastKnownPosition(roomTraversalTime, roomTravelReset);
-        Debug.Log(EventBus.Instance.GetHashCode());
+        isBlackboardEnabled = true;
+        enemyFSM = null;
+        enemyDirectorFSM = null;
+        layoutGenerator = null;
+        navMeshSurface = null;
+        gridData = null;
+        roomFrequency = null;
+        predictedChase = null;
 
-        EventBus.Instance.Register(Initialize, EventBus.EventName.ProceduralDone);
+        predictedRoom = new PredictedRoom();
+        //_isValidPrediction = () => predictedRoom != null && predictedRoom.isValidPrediction;
+
+        lastKnownPosition = new LastKnownPosition(roomTraversalTime, roomTravelReset);
+        //_isLocationKnown = () => lastKnownPosition != null && lastKnownPosition.isLocationKnown;
+
+        if (EventBus.Instance != null)
+        {
+            EventBus.Instance.Register(Initialize, EventBus.EventName.ProceduralDone);
+        }
     }
 
-    /*public void OnEnable()
+    private void OnDisable()
     {
-        predictedRoom = new PredictedRoom();
-        lastKnownPosition = new LastKnownPosition(roomTraversalTime, roomTravelReset);
-        Debug.Log(EventBus.Instance.GetHashCode());
+        isBlackboardEnabled = false;
+        if (EventBus.Instance != null)
+        {
+            EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
+        }
 
-        layoutGenerator = Object.FindAnyObjectByType<LayoutGenerator>();
-        navMeshSurface = Object.FindAnyObjectByType<NavMeshSurface>();
-
-        EventBus.Instance.Register(Initialize, EventBus.EventName.ProceduralDone);
-    }*/
+        isBlackboardActive = false;
+        enemyFSM = null;
+        enemyDirectorFSM = null;
+        layoutGenerator = null;
+        navMeshSurface = null;
+    }
 
 
     // Anything involving a coroutine, that waits on map generation, is also here
     public void Initialize()
     {
-        layoutGenerator = Object.FindAnyObjectByType<LayoutGenerator>();
-        navMeshSurface = Object.FindAnyObjectByType<NavMeshSurface>();
+        layoutGenerator = UnityEngine.Object.FindAnyObjectByType<LayoutGenerator>();
+        navMeshSurface = UnityEngine.Object.FindAnyObjectByType<NavMeshSurface>();
         Debug.Log(layoutGenerator);
         Debug.Log(navMeshSurface);
 
@@ -108,15 +125,18 @@ public class EnemyBlackboard : ScriptableObject
     
     private void SetGrid(GridCell[,] grid, float roomSize = 0f)
     {
-        float roomSpace = roomSize;
-        if (roomSpace == 0f) roomSpace = roomSpacing;
-        gridData = new GridData(grid, roomSpace);
-        this.roomSpacing = roomSize;
+        float resolvedRoomSize = roomSize > 0f ? roomSize : roomSpacing;
+        roomSpacing = resolvedRoomSize;
+        gridData = new GridData(grid, resolvedRoomSize);
 
-        navMeshSurface.BuildNavMesh();
-        enemyFSM.GetComponent<NavMeshAgent>().Warp(enemyFSM.transform.position);
-        enemyFSM.GetComponent<NavMeshAgent>().enabled = true;
-        Debug.Log("Setup Grid Complete");
+        if (navMeshSurface != null)
+            navMeshSurface.BuildNavMesh();
+
+        if (enemyFSM != null && enemyFSM.TryGetComponent<NavMeshAgent>(out var agent))
+        {
+            agent.Warp(enemyFSM.transform.position);
+            agent.enabled = true;
+        }
     }
 
     /// <summary>

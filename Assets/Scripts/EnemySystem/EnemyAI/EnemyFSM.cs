@@ -64,6 +64,7 @@ public class EnemyFSM : StateMachine
      protected virtual void Awake()
     {
         //EnemyBlackboard enemyBlackboard = universalEnemyBlackboard.enemyBlackboard;
+        // prevents rush condition
         enemyBlackboard.SetEnemyFSM(this);
 
         Init(

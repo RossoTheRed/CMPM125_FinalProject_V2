@@ -22,15 +22,22 @@ public class AggressionState : StateComponent<EnemyDirectorFSM>
     // Will start up the enemy behavior tree if one exists
     public override void Enter(StateComponent previousState)
     {
+        isTickActive = false;
+        isWaitActive = false;
         behaviorTree.OnInitialize();
     }
-    public override void Exit(StateComponent nextState) {}
+    public override void Exit(StateComponent nextState) 
+    {
+        StopSlowerTickLoop();
+        isTickActive = false;
+    }
     public override void Update(float dt)
     {
         if(isTickActive) behaviorTree.Tick();
     }
     public override void FixedUpdate(float dt)
     {
+        Debug.Log("Aggressive State");
         if(isTickActive) behaviorTree.FixedTick();
         StartSlowerTickLoop();
 

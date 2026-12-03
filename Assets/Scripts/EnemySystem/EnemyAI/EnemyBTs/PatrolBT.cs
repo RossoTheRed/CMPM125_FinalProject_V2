@@ -25,11 +25,11 @@ public class PatrolBT : EnemyBaseBT
                     .Action(new TransitionToState(eBoard.enemyFSM, EnemyFSM.StateId.Chase))
                 .End()
                 .Selector() // Splits up the action of halting and transitions to the rest of what happens inside
-                    /*.Sequence() // pure wander random pathfind if the enemy director has a heart attack
+                    .Sequence() // pure wander random pathfind if the enemy director has a heart attack
                         .Condition(new ConditionNode(()=> !eBoard._isValidPrediction)) // not valid prediction
-                        .Action(new RandomDFS(eBoard, eBoard.GetMinDFSRandStep(), eBoard.GetMaxDFSRandStep()))
+                        .Action(new RandomDFS(eBoard, ()=>eBoard.enemyFSM.transform.position, eBoard.GetMinDFSRandStep(), eBoard.GetMaxDFSRandStep()))
                         .Action(new NavToPredictedRoom(eBoard))
-                    .End()*/
+                    .End()
                     /*.Sequence() // in predicted room
                         .Condition(new PredictedRoomExist(eBoard))
                         .Condition(new InPredictedRoom(eBoard))

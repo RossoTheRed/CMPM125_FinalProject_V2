@@ -16,13 +16,13 @@ public class CalmBT : EnemyBaseBT
         //Debug.Log(eBoard.gridData.gridSpacing);
         Debug.Log("Built");
         BehaviorTreeBuilder bt = new BehaviorTreeBuilder()
-        .Selector()
+        .ActiveParallel(Parallel.Policy.REQUIREONE, Parallel.Policy.REQUIREALL)
             .Sequence() // coroutine/condition, should we move to aggression state
-                .Action(new WaitForCoroutine(eBoard.enemyDirectorFSM.durationOfCalm, ()=>eBoard.lastKnownPosition.isLocationKnown))
+                .Action(new WaitForCoroutine(eBoard.enemyDirectorFSM.durationOfCalm, ()=>eBoard._isLocationKnown))
                 .Action(new TransitionToState(eBoard.enemyDirectorFSM, EnemyDirectorFSM.StateId.Aggressive))
             .End()
-            .Sequence() // should we chase
-                .Action(new RandomDFS(eBoard, eBoard.GetMinDFSRandStep(), eBoard.GetMaxDFSRandStep()))
+            .Sequence() // random dfs, for wandering
+                .Action(new RandomDFS(eBoard, ()=>eBoard.enemyFSM.transform.position, eBoard.GetMinDFSRandStep(), eBoard.GetMaxDFSRandStep()))
             .End()
         .End();
 

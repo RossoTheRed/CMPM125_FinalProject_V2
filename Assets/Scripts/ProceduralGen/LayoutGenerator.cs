@@ -27,6 +27,8 @@ public class LayoutGenerator : MonoBehaviour
     public GridCell[,] Grid => grid;
     public int GridWidth => gridWidth;
     public int GridHeight => gridHeight;
+    // Extra info
+    public List<ImportantRoom> importantRooms {get; private set; }= new List<ImportantRoom>();
 
     int nextRoomID = 0;
 
@@ -227,6 +229,8 @@ public class LayoutGenerator : MonoBehaviour
             // Attempt placement.
             if (TryPlaceRoom(selectedRoom, randomPosition))
             {
+                importantRooms.Add(new ImportantRoom(selectedRoom, randomPosition));
+
                 placedRooms++;
             }
         }

@@ -12,10 +12,8 @@ namespace EnemyBT.Actions
         private bool isTimerRunning;
         private float time;
         private Func<bool> _condition;
-        
-        // This is great for waiting for a set period of time before transitioning to a state, acting like a lock, but with additional conditional check
-        // lets say if time or if the enemy has switched to a chase state, set enemy director to this state
-        public WaitForCoroutine(float time, Func<bool> condition = null) : base() 
+
+        public WaitForCoroutine(float time, Func<bool> condition = null) : base()
         {
             this.time = time;
             _condition = condition;
@@ -26,21 +24,35 @@ namespace EnemyBT.Actions
 
         public sealed override void OnInitialize()
         {
-            // this could be bad, maybe put in update because it could be skipped somewhere if there is something "running" - chris
-            if (!isTimerDone && !isTimerRunning)
+            isTimerDone = false;
+            if (!isTimerRunning)
             {
                 StartCoroutineTimer();
             }
         }
-        
-        sealed protected override Status Update() 
+
+        sealed protected override void OnTerminate(Status status)
         {
-            if (isTimerDone || (_condition != null && _condition()))
+            base.OnTerminate(status);
+            StopCoroutineTimer();
+        }
+
+        sealed protected override Status Update()
+        {
+            if (_condition != null && _condition())
+            {
+                isTimerDone = true;
+                StopCoroutineTimer();
+                return Status.BH_SUCCESS;
+            }
+
+            if (isTimerDone)
             {
                 StopCoroutineTimer();
                 return Status.BH_SUCCESS;
-            }            
-            return Status.BH_FAILURE;
+            }
+
+            return isTimerRunning ? Status.BH_RUNNING : Status.BH_FAILURE;
         }
 
         sealed protected override Status FixedUpdate()
@@ -48,51 +60,51 @@ namespace EnemyBT.Actions
             return Update();
         }
 
-        // --- COROUTINE MANAGEMENT ---
-        // Starts the timer
         private void StartCoroutineTimer()
         {
-            if (isTimerRunning) return;
-            timerCoroutine = WaitingTimer();
+            if (isTimerRunning || CoroutineManager.Instance == null) return;
+            isTimerDone = false;
             isTimerRunning = true;
+            timerCoroutine = WaitingTimer();
             CoroutineManager.Instance.Run(timerCoroutine);
         }
 
         private void StopCoroutineTimer()
         {
-            if (timerCoroutine != null)
+            if (timerCoroutine != null && CoroutineManager.Instance != null)
             {
-                isTimerRunning = false;
                 CoroutineManager.Instance.Stop(timerCoroutine);
-                timerCoroutine = null;
             }
+            timerCoroutine = null;
+            isTimerRunning = false;
         }
-
 
         private IEnumerator WaitingTimer()
         {
             isTimerDone = false;
-            float currTime = 0;
+            float currTime = 0f;
+
             while (currTime < time)
             {
-                if (GameManager.Instance.state == GameManager.GameState.PAUSE)
+                if (GameManager.Instance != null && GameManager.Instance.state == GameManager.GameState.PAUSE)
                 {
                     yield return null;
+                    continue;
                 }
-
-                currTime += Time.deltaTime;
 
                 if (_condition != null && _condition())
                 {
                     isTimerDone = true;
+                    isTimerRunning = false;
                     yield break;
                 }
+
+                currTime += Time.deltaTime;
                 yield return null;
             }
 
             isTimerDone = true;
+            isTimerRunning = false;
         }
     }
-
-    
 }

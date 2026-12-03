@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,10 +11,12 @@ public class RandomDFS : ActionNode
     private int maxStep;
     private Vector2Int lastLargestPos;
     private int lastLargestDepth;
+    private Func<Vector3> givenLocation;
     
-    public RandomDFS(EnemyBlackboard enemyBlackboard, int minStep, int maxStep) : base() 
+    public RandomDFS(EnemyBlackboard enemyBlackboard, Func<Vector3> givenLocation, int minStep, int maxStep) : base() 
     {
         this.enemyBlackboard = enemyBlackboard;
+        this.givenLocation = givenLocation;
         m_eTickType = TickType.BH_BOTH;
 
         this.minStep = minStep;
@@ -49,12 +52,12 @@ public class RandomDFS : ActionNode
     {
 
 
-        int randomStep = Random.Range(minStep, maxStep);
+        int randomStep = UnityEngine.Random.Range(minStep, maxStep);
         int width = enemyBlackboard.gridWidth;
         int height = enemyBlackboard.gridHeight;
         if (width == 0 || height == 0) return Vector2Int.zero;
         HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
-        Vector2Int currGridPos = enemyBlackboard.enemyFSM.GetCurrentRoom();
+        Vector2Int currGridPos = NavigationSolver.GridSolver.PositionToGrid(givenLocation(), GameManager.Instance.bottomLeftCornerGridPosition, enemyBlackboard.GetRoomSize());
         // Reset variables
         lastLargestDepth = 0;
         lastLargestPos = currGridPos;
@@ -133,7 +136,7 @@ public class RandomDFS : ActionNode
         bool validDirection = false;
         while (randomPool.Count > 0)
         {
-            int randomIndex = Random.Range(0, randomPool.Count);
+            int randomIndex = UnityEngine.Random.Range(0, randomPool.Count);
             int randomPoolValue = randomPool[randomIndex];
             Vector2Int newPos;
             newPos = directions[randomPoolValue];

@@ -76,6 +76,7 @@ namespace EnemyBT.BlackboardData
         {
             Vector3 toTarget = sourceRB.position - targetRB.position;
             float currentDistance = toTarget.magnitude;
+            if (currentDistance < 0.0001f) return;
 
             Vector3 direction = toTarget / currentDistance;
             Vector3 targetVelocity = new Vector3(targetRB.linearVelocity.x, 0, targetRB.linearVelocity.z);

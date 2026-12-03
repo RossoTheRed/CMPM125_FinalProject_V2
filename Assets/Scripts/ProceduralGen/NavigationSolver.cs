@@ -82,7 +82,7 @@ namespace NavigationSolver
         }*/
         
         // source room is the room to avoid when doing search
-        public static Vector2Int PredictRoomWithBFS(GridCell[,] grid, int gridWidth, int gridHeight, Vector2Int startRoom, Vector2Int sourceRoom, int maxSteps)
+        public static Vector2Int PredictRoomWithBFS(GridCell[,] grid, int gridWidth, int gridHeight, Vector2Int startRoom, Vector2Int sourceRoom, int maxSteps, List<ImportantRoom> importantRooms = null)
         {
             List<Vector2Int> reachable = GetReachableRooms(grid, gridWidth, gridHeight, startRoom, maxSteps);
             if (reachable.Count == 0) return startRoom;
@@ -97,7 +97,7 @@ namespace NavigationSolver
                 float score = Vector2Int.Distance(room, enemyRoom) * 10f;
                 
                 // TODO: Add POI weighting here later
-                // if (IsPointOfInterest(room)) score += 50f;
+                if (importantRooms != null && IsPointOfInterest(importantRooms, room)) score += 50f;
 
                 if (score > highestScore)
                 {
@@ -140,6 +140,16 @@ namespace NavigationSolver
                 }
             }
             return reachable;
+        }
+
+        public static bool IsPointOfInterest(List<ImportantRoom> importantRooms, Vector2Int roomPos)
+        {
+            // O(n), probably should improve this with dictionary
+            foreach (ImportantRoom room in importantRooms)
+            {
+                if (room.position == roomPos) return true;
+            }
+            return false;
         }
     }
     
