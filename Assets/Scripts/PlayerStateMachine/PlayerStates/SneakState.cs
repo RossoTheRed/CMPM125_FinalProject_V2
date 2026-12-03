@@ -20,7 +20,6 @@ public class SneakState : StateComponent<PlayerStateMachine>
     }
     public override void Enter(StateComponent previousState)
     {
-        Debug.Log("In Sneak!");
         stateMachine.UpdatePlayerController(data);
         
     }

@@ -267,7 +267,7 @@ public class StaminaController : MonoBehaviour
         }
         else
         {
-            Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
+            // Debug.Log("Stamina has reached maximum levels. Coroutine cancelled");
             Regen_Stop();
         }
     }

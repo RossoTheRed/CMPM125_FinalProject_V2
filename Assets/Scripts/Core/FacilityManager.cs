@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.Playables;
-using Unity.Mathematics;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+
+using Random = UnityEngine.Random;
 
 public class FacilityManager : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class FacilityManager : MonoBehaviour
     public float FacilityEnergy => currentPower;
     [Range(0, 100f)]
     [SerializeField] private float initialPower = 0;
-    private const float maxPower = 100;
+    public const float maxPower = 100;
 
     [Range(0, 100f)]
     [SerializeField] private float dailyPowerGain;
@@ -32,6 +33,10 @@ public class FacilityManager : MonoBehaviour
     [SerializeField] List<PowerGenerator> functionalGenerators;
     [SerializeField] List<PowerGenerator> brokenGenerators;
 
+    [Header("Generator Generation", order = 1)]
+    [SerializeField] GameObject generatorPrefab;
+    [SerializeField] int maxGenerators = 6;
+
     [Header("Days", order = 1)]
     [Min(1)]
     [SerializeField] int currentDay = 1;
@@ -42,7 +47,7 @@ public class FacilityManager : MonoBehaviour
 
     [Header("")]
     [Range(-1, 1)]
-    public int win = 0;
+    public int winState = 0;
 
     private void Awake()
     {
@@ -60,9 +65,34 @@ public class FacilityManager : MonoBehaviour
     private void Start()
     {
         currentPower = initialPower;
+        GenerateGenerators();
     }
 
     //Helpers to change energy for facility
+
+    public void GenerateGenerators()
+    {
+        GameObject[] rooms = GameObject.FindGameObjectsWithTag("RoomMiddle");
+        List<GameObject> generators = new List<GameObject>(rooms.Length);
+        // int[] rotations = {0, 90, 180, 270};
+
+        foreach (GameObject room in rooms)
+        {
+            GameObject generator = GameObject.Instantiate(generatorPrefab, room.transform);
+            // generator.transform.Rotate(new Vector3(0, rotations[Random.Range(0,4)], 0));
+            generators.Add(generator);
+
+        }
+
+        while (generators.Count() > maxGenerators)
+        {
+            int index = Random.Range(0, generators.Count());
+            GameObject sacrifice = generators[index];
+            generators.RemoveAt(index);
+            UnregisterGenerator(sacrifice.GetComponent<PowerGenerator>());
+            GameObject.Destroy(sacrifice);
+        }
+    }
 
     public bool AddFacilityPower(float amount)
     {
@@ -89,11 +119,23 @@ public class FacilityManager : MonoBehaviour
         return((float) Math.Round(powerPercentage, 2));
     }
 
+    public float GetPowerGain()
+    {
+        float powerPercentage = (dailyPowerGain / maxPower) * 100;
+        return ((float)Math.Round(powerPercentage, 2));
+    }
+
+    public float GetPowerLoss()
+    {
+        float powerPercentage = (dailyPowerLoss / maxPower) * 100;
+        return ((float)Math.Round(powerPercentage, 2));
+    }
+
     public bool CheckWinState()
     {
         if (daysOfPositivePower >= winningDay)
         {
-            win = 1;
+            winState = 1;
             return(true);
         } else
         {
@@ -105,7 +147,7 @@ public class FacilityManager : MonoBehaviour
     {
         if (currentPower <= 0)
         {
-            win = -1;
+            winState = -1;
             return(true);
         } else
         {
@@ -131,6 +173,30 @@ public class FacilityManager : MonoBehaviour
         } else
         {
             return(false);
+        }
+    }
+
+    public bool UnregisterGenerator(PowerGenerator generator)
+    {
+        if (allGenerators.Contains(generator))
+        {
+            allGenerators.Remove(generator);
+            
+            if (functionalGenerators.Contains(generator))
+            {
+                functionalGenerators.Remove(generator);
+            }
+
+            if (brokenGenerators.Contains(generator))
+            {
+                brokenGenerators.Remove(generator);
+            }
+
+            return (true);
+        }
+        else
+        {
+            return (false);
         }
     }
 
@@ -183,5 +249,10 @@ public class FacilityManager : MonoBehaviour
     public int GetDay()
     {
         return(currentDay);
+    }
+
+    public string GetStableDay()
+    {
+        return($"{daysOfPositivePower}/{winningDay}");
     }
 }

@@ -16,12 +16,21 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private PlayerStateMachine playerManager;
     private StaminaController playerStamina;
     private PlayerInteraction playerInteraction;
+    private PlayerInputChecker playerInput;
 
+    [Header("Facility Info")]
+    [SerializeField] private Slider facilityEnergySlider;
+    [SerializeField] private Slider facilityEnergyLossSlider;
+    [SerializeField] private Slider facilityEnergyGainSlider;
+    [SerializeField] private TMP_Text currentPowerText;
+    [SerializeField] private TMP_Text powerGainText;
 
-    [Header("Sliders")]
+    [SerializeField] private TMP_Text dayLabel;
+    [SerializeField] private TMP_Text stableDayLabel;
+
+    [Header("Stamina")]
     [SerializeField] private Slider playerCurrentEnergySlider;
     [SerializeField] private Slider playerMaxEnergySlider;
-    [SerializeField] private Slider facilityEnergySlider;
 
     [Header("Crosshair")]
     [SerializeField] private Image crosshair;
@@ -61,17 +70,34 @@ public class HUDManager : MonoBehaviour
 
         playerInteraction = playerManager.GetComponent<PlayerInteraction>();
         playerStamina = playerManager.GetComponent<StaminaController>();
-        InitializeMeters();
+        playerInput = playerManager.GetComponent<PlayerInputChecker>();
 
+        InitializeMeters();
         CrosshairIdleState();
     }
 
     void Update()
     {
+        LensDistortionUpdate();
+
         UpdateMeters();
         CheckCrosshairState();
-
-        LensDistortionUpdate();
+        
+        if (playerInput.mapKey.WasPressedThisFrame())
+        {
+            if (UIManager.Instance.GetCurrentMenu() == "HUD")
+            {
+                UpdateMapInfo();
+                UIManager.Instance.SwitchMenu("Map");
+                Time.timeScale = 0;
+                GameManager.Instance.ChangeGameState(GameManager.GameState.PAUSE);
+            } else if (UIManager.Instance.GetCurrentMenu() == "Map")
+            {
+                UIManager.Instance.SwitchMenu("HUD");
+                Time.timeScale = 1;
+                GameManager.Instance.ChangeGameState(GameManager.GameState.INGAME);
+            }
+        }
     }
 
     public void SetDistortion(float targetIntensity)
@@ -171,7 +197,7 @@ public class HUDManager : MonoBehaviour
         string labelText = "";
         if (data.remainingUses > 0)
         {
-            labelText += "Use ";
+            labelText += $"{data.verb} ";
         }
 
         labelText += data.name;
@@ -192,5 +218,22 @@ public class HUDManager : MonoBehaviour
     void ChangeCrosshairImage(Sprite newImage)
     {
         crosshair.sprite = newImage;
+    }
+
+    void UpdateMapInfo()
+    {
+        facilityEnergySlider.maxValue = FacilityManager.maxPower;
+        facilityEnergyGainSlider.maxValue = FacilityManager.maxPower;
+        facilityEnergyLossSlider.maxValue = FacilityManager.maxPower;
+
+        facilityEnergySlider.value = facilityManager.GetPower();
+        facilityEnergyGainSlider.value = facilityManager.GetPowerGain();
+        facilityEnergyLossSlider.value = facilityManager.GetPowerLoss();
+
+        currentPowerText.text = $"Facility Power: {facilityManager.GetPower()}%";
+        powerGainText.text = $"Power Generation: {facilityManager.GetPowerGain() - facilityManager.GetPowerLoss()}%";
+
+        dayLabel.text = $"Day: {facilityManager.GetDay()}";
+        stableDayLabel.text = $"Days of stable power: {facilityManager.GetStableDay()}";
     }
 }

@@ -13,9 +13,15 @@ public class InteractableObject : MonoBehaviour
 
     [SerializeField] InteractionMode interactionMode;
 
+    [SerializeField] string label;
+    [SerializeField] string interactionVerb;
+
     [SerializeField] bool resetOnLostFocus = true;
     [SerializeField] bool infiniteUses;
-    [SerializeField] int uses = 1;
+
+    [Min(1)]
+    [SerializeField] int totalUses = 1;
+    [SerializeField] int remainingUses;
     bool used = false;
     bool charging = false;
 
@@ -40,8 +46,15 @@ public class InteractableObject : MonoBehaviour
 
         if (infiniteUses == true)
         {
-            uses = 1;
+            totalUses = 1;
         }
+
+        if (label == "")
+        {
+            label = transform.name;
+        }
+
+        Reset();
     }
 
     public void Interact()
@@ -76,14 +89,20 @@ public class InteractableObject : MonoBehaviour
 
         if (resetOnLostFocus == true)
         {
-            Reset();
+            ResetHold();
         }
     }
 
     public void Reset()
     {
+        ResetHold();
+        remainingUses = totalUses;
+    }
+
+    public void ResetHold()
+    {
         holdProgress = 0;
-        if (uses > 0) { used = false; }
+        if (remainingUses > 0) { used = false; }
     }
 
     IEnumerator ChargeInteraction()
@@ -103,15 +122,15 @@ public class InteractableObject : MonoBehaviour
 
     void Use()
     {
-        if (infiniteUses == false) { uses -= 1; }
-        Reset();
+        if (infiniteUses == false) { remainingUses -= 1; }
+        ResetHold();
         used = true;
         onInteract.Invoke();
     }
 
     public bool IsUsable()
     {
-        bool result = (uses > 0) && (used == false) && ((holdProgress < holdDuration) || (interactionMode == InteractionMode.Pulse));
+        bool result = (remainingUses > 0) && (used == false) && ((holdProgress < holdDuration) || (interactionMode == InteractionMode.Pulse));
 
         return(result);
     }
@@ -127,6 +146,7 @@ public class InteractableObject : MonoBehaviour
         public float duration;
         public int remainingUses;
         public string name;
+        public string verb;
         public InteractableObject controller;
     }
 
@@ -135,8 +155,9 @@ public class InteractableObject : MonoBehaviour
         InteractionData data = new InteractionData {
             type = interactionMode,
             duration = (interactionMode == InteractionMode.Hold) ? holdDuration : 0,
-            remainingUses = uses,
-            name = transform.name,
+            remainingUses = remainingUses,
+            name = label,
+            verb = interactionVerb,
             controller = this,
         };
 

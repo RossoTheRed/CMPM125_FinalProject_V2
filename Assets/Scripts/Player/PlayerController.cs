@@ -129,7 +129,7 @@ public class PlayerController : MonoBehaviour
             highlightedObj.GetComponent<InteractableObject>().Interact();
         } else if (inputChecker.interactKey.IsPressed() == false && highlightedObj != null)
         {
-            highlightedObj.GetComponent<InteractableObject>().Reset();
+            highlightedObj.GetComponent<InteractableObject>().ResetHold();
         }
     }
 
