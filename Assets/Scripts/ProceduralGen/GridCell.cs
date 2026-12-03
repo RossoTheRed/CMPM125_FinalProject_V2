@@ -5,7 +5,7 @@ public enum TileType
     Empty,
     Floor,
     Hallway,
-    Room
+    Room,
 }
 
 public class GridCell
@@ -19,4 +19,6 @@ public class GridCell
     public bool isOccupied;
 
     public bool isDoor;
+
+    public bool isBase;
 }

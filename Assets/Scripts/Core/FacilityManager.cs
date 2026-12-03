@@ -29,9 +29,9 @@ public class FacilityManager : MonoBehaviour
     [Range(0, 100f)]
     [SerializeField] private float powerThreshold = 30f;
 
-    [SerializeField] List<PowerGenerator> allGenerators;
-    [SerializeField] List<PowerGenerator> functionalGenerators;
-    [SerializeField] List<PowerGenerator> brokenGenerators;
+    public  List<PowerGenerator> allGenerators;
+    public  List<PowerGenerator> functionalGenerators;
+    public  List<PowerGenerator> brokenGenerators;
 
     [Header("Generator Generation", order = 1)]
     [SerializeField] GameObject generatorPrefab;
@@ -43,7 +43,7 @@ public class FacilityManager : MonoBehaviour
     [Min(0)]
     [SerializeField] int daysOfPositivePower = 0;
     [Min(2)]
-    [SerializeField] int winningDay = 5;
+    public int winningDay = 5;
 
     [Header("")]
     [Range(-1, 1)]

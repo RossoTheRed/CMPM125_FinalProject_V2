@@ -115,6 +115,7 @@ public class LayoutGenerator : MonoBehaviour
         cell.roomID = nextRoomID;
         cell.tileType = TileType.Room;
         cell.isDoor = true;
+        cell.isBase = true;
 
         nextRoomID++;
     }
@@ -189,6 +190,7 @@ public class LayoutGenerator : MonoBehaviour
             cell.roomID = roomID;
             cell.tileType = TileType.Room;
             cell.isDoor = tile.isDoor;
+            cell.isBase = false;
         }
 
         nextRoomID++;

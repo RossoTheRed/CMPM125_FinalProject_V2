@@ -24,10 +24,10 @@ public class GameManager
         GAMEOVER
     }
 
-    public GameState currentState {get; private set; } = GameState.INGAME;
+    public GameState currentState {get; private set; } = GameState.MAINMENU;
     public SaveSystem.SaveSlotNumber loadedSlot { get; private set; }
 
-    static string MAIN_GAMEPLAY_SCENE = "AssetTesting"; // Update later
+    static string MAIN_GAMEPLAY_SCENE = "LayoutTesting"; // Update later
     static string MAIN_MENU_SCENE = "MainMenu";
 
     private float pastPlaytime = 0;
@@ -84,11 +84,10 @@ public class GameManager
     public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
     {
         Debug.Log("Starting new game...");
-        ChangeGameState(GameState.INGAME);
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
         Instance.loadedSlot = selectedSlot;
-        ChangeMouseMode(CursorLockMode.Locked);
+        UIManager.Instance.SpecialPause();
     }
 
     public void QuitGame()
@@ -183,8 +182,7 @@ public class GameManager
 
         Debug.Log($"Loaded {fileName}");
         Instance.loadedSlot = slotNum;
-        ChangeGameState(GameState.INGAME);
-        ChangeMouseMode(CursorLockMode.Locked);
+        UIManager.Instance.SpecialPause();
     }
 
     public void PauseGame(bool mode)

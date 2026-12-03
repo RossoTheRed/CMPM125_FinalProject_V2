@@ -28,6 +28,11 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private TMP_Text dayLabel;
     [SerializeField] private TMP_Text stableDayLabel;
 
+    [SerializeField] private TMP_Text repairLabel1;
+    [SerializeField] private TMP_Text repairLabel2;
+
+    [SerializeField] private TMP_Text missionLabel;
+
     [Header("Stamina")]
     [SerializeField] private Slider playerCurrentEnergySlider;
     [SerializeField] private Slider playerMaxEnergySlider;
@@ -57,6 +62,29 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private float lensDistortionDistance;
     private float currentDistortion;
 
+    private static HUDManager _instance;
+
+    public static HUDManager Instance { get { return _instance; } }
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            // handoff before destruction
+
+            Destroy(gameObject);
+            Debug.LogWarning("Multiple HUD managers, no!");
+        }
+        else
+        {
+            _instance = this;
+            DontDestroyOnLoad(this);
+        }
+        // Dont destroy is not on the outside incase you destroy the gameobject
+
+        _instance = this;
+    }
+
     void Start()
     {
         if (postProcessVolume.profile.TryGet(out lensDistortion))
@@ -83,21 +111,21 @@ public class HUDManager : MonoBehaviour
         UpdateMeters();
         CheckCrosshairState();
         
-        if (playerInput.mapKey.WasPressedThisFrame())
-        {
-            if (UIManager.Instance.GetCurrentMenu() == "HUD")
-            {
-                UpdateMapInfo();
-                UIManager.Instance.SwitchMenu("Map");
-                Time.timeScale = 0;
-                GameManager.Instance.ChangeGameState(GameManager.GameState.PAUSE);
-            } else if (UIManager.Instance.GetCurrentMenu() == "Map")
-            {
-                UIManager.Instance.SwitchMenu("HUD");
-                Time.timeScale = 1;
-                GameManager.Instance.ChangeGameState(GameManager.GameState.INGAME);
-            }
-        }
+        // if (playerInput.mapKey.WasPressedThisFrame())
+        // {
+        //     if (UIManager.Instance.GetCurrentMenu() == "HUD")
+        //     {
+        //         UpdateMapInfo();
+        //         UIManager.Instance.SwitchMenu("Map");
+        //         Time.timeScale = 0;
+        //         GameManager.Instance.ChangeGameState(GameManager.GameState.PAUSE);
+        //     } else if (UIManager.Instance.GetCurrentMenu() == "Map")
+        //     {
+        //         UIManager.Instance.SwitchMenu("HUD");
+        //         Time.timeScale = 1;
+        //         GameManager.Instance.ChangeGameState(GameManager.GameState.INGAME);
+        //     }
+        // }
     }
 
     public void SetDistortion(float targetIntensity)
@@ -220,7 +248,7 @@ public class HUDManager : MonoBehaviour
         crosshair.sprite = newImage;
     }
 
-    void UpdateMapInfo()
+    public void UpdateMapInfo()
     {
         facilityEnergySlider.maxValue = FacilityManager.maxPower;
         facilityEnergyGainSlider.maxValue = FacilityManager.maxPower;
@@ -235,5 +263,10 @@ public class HUDManager : MonoBehaviour
 
         dayLabel.text = $"Day: {facilityManager.GetDay()}";
         stableDayLabel.text = $"Days of stable power: {facilityManager.GetStableDay()}";
+
+        repairLabel1.text = $"{facilityManager.functionalGenerators.Count} generators online | {facilityManager.brokenGenerators.Count} require attention";
+        repairLabel2.text = $"{facilityManager.functionalGenerators.Count}/{facilityManager.allGenerators.Count} generators online";
+
+        missionLabel.text = $"Keep net positive power for {facilityManager.winningDay} days";
     }
 }

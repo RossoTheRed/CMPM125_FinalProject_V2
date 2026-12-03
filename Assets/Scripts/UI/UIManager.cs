@@ -110,6 +110,22 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // It's just Pause(), but it doesn't switch the menu
+    public void SpecialPause()
+    {
+        bool isPaused = GameManager.Instance.GetCurrentState() == GameManager.GameState.INGAME;
+        Debug.Log($"{((isPaused) ? "P" : "Unp")}ausing");
+        GameManager.Instance.PauseGame(isPaused);
+        if (isPaused)
+        {
+            GameManager.ChangeMouseMode(CursorLockMode.None);
+        }
+        else
+        {
+            GameManager.ChangeMouseMode(CursorLockMode.Locked);
+        }
+    }
+
     void OnApplicationFocus(bool focus)
     {
         if (focus == true)

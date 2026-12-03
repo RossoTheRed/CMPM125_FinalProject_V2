@@ -25,4 +25,17 @@ public class MenuButton : MonoBehaviour
     }
 
     public void ChangeControlBind() {}
+
+    public void Sleep()
+    {
+        FacilityManager.Instance.PassDay();
+        GameObject.FindGameObjectWithTag("Player").GetComponent<StaminaController>().Sleep();
+    }
+
+    public void CloseConsole()
+    {
+        UIManager.Instance.SwitchMenu("HUD");
+        UIManager.Instance.SpecialPause();
+    }
 }
+
