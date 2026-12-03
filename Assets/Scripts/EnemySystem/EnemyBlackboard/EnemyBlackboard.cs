@@ -97,7 +97,7 @@ public class EnemyBlackboard : MonoBehaviour
         roomFrequency.Initialize();
 
         // Handle predict chase cache setup (don't initialize/start please)
-        predictedChase = new PredictedChase(gridData.gridArray, gridWidth, gridHeight, roomFrequency, lastKnownPosition, predChaseCheckTime, predChaseCacheSize, enemyFSM.gameObject, enemyFSM.target, roomSpacing);
+        predictedChase = new PredictedChase(gridData.gridArray, gridWidth, gridHeight, this, predChaseCheckTime, predChaseCacheSize, enemyFSM.gameObject, enemyFSM.target, roomSpacing);
         
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
     }

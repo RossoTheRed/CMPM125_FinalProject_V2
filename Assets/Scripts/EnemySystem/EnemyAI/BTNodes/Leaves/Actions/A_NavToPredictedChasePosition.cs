@@ -36,7 +36,7 @@ namespace EnemyBT.Actions
             Vector3 predictedLocation;
             bool doHide = enemyBlackboard.predictedChase.PredictedTargetChasePosition(out predictedLocation);
             Status status = Status.BH_INVALID;
-            if (doHide) status = enemyBlackboard.enemyFSM.SetNavTargetPosition(enemyBlackboard.enemyFSM.target.transform.position);
+            if (doHide) status = enemyBlackboard.enemyFSM.SetNavTargetPosition(enemyBlackboard.lastKnownPosition.lastRoomPosition);
             else status = enemyBlackboard.enemyFSM.SetNavTargetPosition(predictedLocation);
             //enemyBlackboard.enemyFSM.SetNavTargetPosition
             // set target position must be run, right now it just runs its own

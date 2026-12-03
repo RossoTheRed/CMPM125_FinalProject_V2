@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using System.IO;
+using System.Collections;
 using EnemyBT.Actions;
 using EnemyBT.Tree;
 using EnemyStates;
@@ -28,6 +27,28 @@ public class EnemyFSM : StateMachine
     [Header("Saved Settings (Replaces base settings)", order = 2)]
     [SerializeField] private GameAISettings gameAISettings;
 
+    [Header("Animation", order = 3)]
+    [SerializeField] private Animator _animator;
+    public virtual Animator animator => _animator;
+    [SerializeField] private float walkAnimScale = 0.7f;
+    [SerializeField] private float attackWindupDelay = 0.3f;
+    [SerializeField] private Vector3 hitBoxHalfExtents = new Vector3(0.5f, 0.5f, 0.5f);
+    [SerializeField] private float hitForwardOffset = 1.0f;
+
+    private static readonly int WalkHash = Animator.StringToHash("walk");
+    private static readonly int WalkSpeedHash = Animator.StringToHash("walkspeed");
+    private static readonly int AttackHash = Animator.StringToHash("attack");
+
+    private bool _isWalking;
+    private bool _hasInitWalkState;
+
+    private float WalkStartSpeed => Mathf.Max(0.15f, maxSpeed * 0.10f);
+    private float WalkStopSpeed => Mathf.Max(0.05f, maxSpeed * 0.04f);
+
+    // ATTACK ANIM
+    private Coroutine _pendingAttackRoutine;
+    public bool _isAttacking {get ; private set;}
+
     // Enemy Settings
     //[Header("Settings", order = 3)]
     public virtual int maxHealth => gameAISettings.maxHealth; 
@@ -37,6 +58,7 @@ public class EnemyFSM : StateMachine
     public virtual int rotateSpeed => gameAISettings.rotateSpeed; 
     public virtual float stopDist => gameAISettings.stopDist;
     public virtual int sightDist => gameAISettings.sightDist; 
+    public virtual float attackDist => gameAISettings.attackDist; 
     public virtual float maxNavDist => gameAISettings.maxNavDist; 
     public virtual float chaseDist => gameAISettings.chaseDist; 
     public virtual float durationOfChase => gameAISettings.durationOfChase; 
@@ -103,6 +125,7 @@ public class EnemyFSM : StateMachine
         {
             hp.OnDeath -= OnDeath;
         }
+        CancelAttack();
     }
 
     protected virtual void OnDeath()
@@ -137,6 +160,63 @@ public class EnemyFSM : StateMachine
         Vector3 origin = GameManager.Instance.bottomLeftCornerGridPosition;
         
         return GridSolver.PositionToGrid(transform.position, origin, roomSize);
+    }
+
+    // --- ACTIONS ---
+    public void DoDamage(Hittable targetHP)
+    {
+        targetHP.Damage(damage);
+        Debug.Log($"DAMAGE {targetHP.hp}");
+    }
+
+    private readonly Collider[] _hitBuffer = new Collider[16];
+
+    public bool ValidAttackDamage(Transform hitOrigin)
+    {
+        if (hitOrigin == null) return false;
+
+        int layerMask = 1 << LayerMask.NameToLayer("Player");
+        Vector3 center = hitOrigin.position + hitOrigin.forward * hitForwardOffset;
+        int hitCount = Physics.OverlapBoxNonAlloc(
+            center,
+            hitBoxHalfExtents,
+            _hitBuffer,
+            hitOrigin.rotation,
+            layerMask
+            //QueryTriggerInteraction.Ignore
+        );
+
+        Debug.Log($"[HitCheck] origin={hitOrigin?.name}, mask={enemyBlackboard?.enemyDirectorFSM?.targetMask.value}, hits={hitCount}");
+        for (int i = 0; i < hitCount; i++)
+        {
+            Debug.Log($"[HitCheck] hit #{i}: {_hitBuffer[i].name} (root={_hitBuffer[i].transform.root.name})");
+        }
+
+        // can ignore this for now
+        /*for (int i = 0; i < hitCount; i++)
+        {
+            Collider col = _hitBuffer[i];
+            // Avoid hitting yourself or children of the monster root
+            if (col.transform.root == transform.root) continue;
+            return true;
+        }*/
+        return true;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Transform hitOrigin = this.transform;
+        if (hitOrigin == null) return;
+
+        Gizmos.matrix = Matrix4x4.TRS(
+            hitOrigin.position + hitOrigin.forward * hitForwardOffset,
+            hitOrigin.rotation,
+            Vector3.one
+        );
+        Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.35f);
+        Gizmos.DrawCube(Vector3.zero, hitBoxHalfExtents * 2f);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(Vector3.zero, hitBoxHalfExtents * 2f);
     }
 
     public Status SetNavTargetPosition(Vector3 newTargetPos)
@@ -228,4 +308,97 @@ public class EnemyFSM : StateMachine
         hasSetDestination = false;
         //navAgent.updatePosition = false;
     }
+
+    // --- ANIMATIONS ---
+    public void UpdateLocomotionAnimation()
+    {
+        if (_animator == null || !_animator.isActiveAndEnabled || sourceRB == null) return;
+        Vector3 horizontalVel = new Vector3(sourceRB.linearVelocity.x, 0f, sourceRB.linearVelocity.z);
+        float speed = horizontalVel.magnitude;
+        UpdateWalkAnimation(speed);
+        Debug.Log(speed);
+
+        bool nextWalking = _isWalking;
+        if (!_isWalking && speed >= WalkStartSpeed)
+        {
+            nextWalking = true;
+        }
+        else if (_isWalking && speed <= WalkStopSpeed)
+        {
+            nextWalking = false;
+        }
+
+        if (!_hasInitWalkState || nextWalking != _isWalking)
+        {
+            _isWalking = nextWalking;
+            _hasInitWalkState = true;
+            _animator.SetBool(WalkHash, _isWalking);
+        }
+    }
+    public void UpdateWalkAnimation(float speed)
+    {
+        if (_animator == null || !_animator.isActiveAndEnabled) return;
+        // Fixed slower stride (e.g. 0.7f), or scale with velocity around 0.7f:
+        float ratio = Mathf.Clamp(speed / Mathf.Max(0.3f, maxSpeed), 0.5f, 1.0f) * walkAnimScale;
+        _animator.SetFloat(WalkSpeedHash, _isWalking ? maxSpeed : 1f);
+    }
+
+    public void TriggerAttackAnimation()
+    {
+        if (_animator == null || !_animator.isActiveAndEnabled) return;
+        // adjust to match your 'attack' parameter type
+        _animator.ResetTrigger(AttackHash);
+        _animator.SetTrigger(AttackHash);
+    }
+
+
+    public void RequestAttack()
+    {
+        // Avoid overlapping windups if already mid-swing, or restart if desired
+        if (_isAttacking || _pendingAttackRoutine != null) return;
+
+        _pendingAttackRoutine = StartCoroutine(DelayedAttackRoutine());
+        return;
+    }
+
+    public void CancelAttack()
+    {
+        if (_pendingAttackRoutine != null)
+        {
+            StopCoroutine(_pendingAttackRoutine);
+            _pendingAttackRoutine = null;
+        }
+
+        _isAttacking = false;
+    }
+
+    private IEnumerator DelayedAttackRoutine()
+    {
+        _isAttacking = true;
+
+        TriggerAttackAnimation();
+
+        if (attackWindupDelay > 0f)
+        {
+            yield return new WaitForSeconds(attackWindupDelay);
+        }
+
+        _pendingAttackRoutine = null;
+
+        // Guard in case the monster was disabled/destroyed/interrupted during the delay
+        if (this == null || !isActiveAndEnabled)
+        {
+            _isAttacking = false;
+            yield break;
+        }
+
+        bool validAttack = ValidAttackDamage(transform);
+        
+        if (validAttack) DoDamage(target.GetComponent<PlayerStateMachine>().hp);
+        _isAttacking = false;
+
+        
+        
+    }
+
 }

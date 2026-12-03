@@ -21,7 +21,7 @@ public class ChaseBT : EnemyBaseBT
                     .ForceFailure(new SendKnownLocation(eBoard.lastKnownPosition, eBoard.enemyFSM.target, eBoard.GetRoomSize()))
                 .End()
                 .Sequence() // should we transition to calm (if line of sight, stop timer)
-                    .Condition(new WaitForConditionUnlessReset(eBoard.enemyFSM.durationOfChase, ()=>eBoard._isLocationKnown))
+                    .Condition(new WaitForConditionUnlessReset(eBoard.enemyFSM.durationOfChase, ()=>eBoard._isLocationKnown, 0f))
                     .Action(new DisablePredictionChaseCaching(eBoard))
                     .Action(new TransitionToState(eBoard.enemyFSM, EnemyFSM.StateId.Patrol))
                 .End()
@@ -29,7 +29,9 @@ public class ChaseBT : EnemyBaseBT
                     .Sequence() // if enemy close enough just go straight to them and attack
                         .Condition(new LineOfSight(eBoard))
                         .Condition(new TargetClose(eBoard.enemyFSM.gameObject, eBoard.enemyFSM.target, eBoard.enemyFSM.chaseDist))
-                        .Action(new NavToTargetLocation(eBoard))
+                        .Action(new NavToTargetLocation(eBoard)) // once reach position, check if you are close enough to attack
+                        .Condition(new TargetClose(eBoard.enemyFSM.gameObject, eBoard.enemyFSM.target, eBoard.enemyFSM.attackDist))
+                        .Action(new AttackTarget(eBoard))
 
                     .End()
                     //.Sequence() // process for later which is if we should just go to the predicted room (i have stuff planned)

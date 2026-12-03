@@ -22,6 +22,7 @@ public class PatrolBT : EnemyBaseBT
                     .Condition(new LineOfSight(eBoard))
                     .Action(new SendKnownLocation(eBoard.lastKnownPosition, eBoard.enemyFSM.target, eBoard.GetRoomSize()))
                     .Action(new EnablePredictionChaseCaching(eBoard))
+                    .Action(new PlayStinger())
                     .Action(new TransitionToState(eBoard.enemyFSM, EnemyFSM.StateId.Chase))
                 .End()
                 .Selector() // Splits up the action of halting and transitions to the rest of what happens inside

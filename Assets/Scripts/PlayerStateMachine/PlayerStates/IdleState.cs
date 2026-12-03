@@ -43,6 +43,7 @@ public class IdleState : StateComponent<PlayerStateMachine>
     // This is called every physics update you stay in this state
     public override void FixedUpdate(float dt)
     {
-        
+        if (stateMachine.rigidBody.linearVelocity.magnitude>0.1f)
+            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 1.75f);
     }
 }

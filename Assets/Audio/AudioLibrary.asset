@@ -16,7 +16,13 @@ MonoBehaviour:
   ambienceClips:
   - key: MainAmbience
     value: {fileID: 8300000, guid: ba540e41748dc044f8f3cd7f662b687b, type: 3}
-  sfxClips: []
+  sfxClips:
+  - key: CreatureStinger
+    value: {fileID: 8300000, guid: b35f1c1b703d0e74588b0997e656895c, type: 3}
+  - key: MetalFootstep
+    value: {fileID: 8300000, guid: 3bed438743fc3034a8dcfbedc5eedfe1, type: 3}
+  - key: CreatureWalk
+    value: {fileID: 8300000, guid: 11d8b83b698d61c4eb526e3629993d00, type: 3}
   shortProceduralClips:
   - {fileID: 11400000, guid: bc4a9db00922b0d49b44bdaf7d24b7f9, type: 2}
   longProceduralClips:

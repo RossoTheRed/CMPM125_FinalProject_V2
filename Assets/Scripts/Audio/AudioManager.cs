@@ -33,6 +33,9 @@ public class AudioManager : MonoBehaviour
 
     [Header("SFX Setup")]
     [SerializeField] private AudioSource sfxPoolSource; // single source for vfx which overlap
+    [SerializeField] private AudioSource sfxTrackedPlayerSource; // single source for vfx which overlap
+    [SerializeField] private AudioSource sfxTrackedEnemySource; // single source for vfx which overlap
+
     [Header("Short Procedural Events Setup")]
     [SerializeField] private AudioSource shortEventSource; // streamed short events, under 10 seconds
     [Header("Long Procedural Events Setup")]
@@ -158,13 +161,37 @@ public class AudioManager : MonoBehaviour
         // add fade out
         ambienceSource.Stop();
     }
-    // --- PlaySFX (loop) ---
+    // --- PlaySFX ---
     public void PlaySFX(AudioClip clip, float volume = 1f)
     {
         if (clip == null) return;
 
         // multiple sounds to overlap on single audiosource
         sfxPoolSource.PlayOneShot(clip, volume);
+    }
+
+    // Strap this guy to the enemy
+    public void PlayTrackedEnemySFX(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null || sfxTrackedEnemySource.isPlaying) return;
+        sfxTrackedEnemySource.spatialBlend = 1.0f;
+        sfxTrackedEnemySource.clip = clip;
+        sfxTrackedEnemySource.loop = false;
+        sfxTrackedEnemySource.volume = volume;
+        Debug.Log("playing feet");
+        sfxTrackedEnemySource.Play();
+
+        // basically just check if its still playing
+    }
+    public void PlayTrackedPlayerSFX(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null || sfxTrackedPlayerSource.isPlaying) return;
+        sfxTrackedPlayerSource.clip = clip;
+        sfxTrackedPlayerSource.loop = false;
+        sfxTrackedPlayerSource.volume = volume;
+        sfxTrackedPlayerSource.Play();
+
+        // basically just check if its still playing
     }
 
     // --- Ambienct Events --- (two different version, for placement around the map, or for stereo)

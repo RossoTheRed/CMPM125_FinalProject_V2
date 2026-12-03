@@ -44,6 +44,7 @@ public class SprintState : StateComponent<PlayerStateMachine>
     }
     public override void FixedUpdate(float dt)
     {
-        
+        if (stateMachine.rigidBody.linearVelocity.magnitude>0.1f)
+            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 2f);
     }
 }

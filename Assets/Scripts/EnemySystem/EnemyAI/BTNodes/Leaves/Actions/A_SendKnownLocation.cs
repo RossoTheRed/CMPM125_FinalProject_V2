@@ -25,6 +25,9 @@ namespace EnemyBT.Actions
 
         sealed protected override Status Update() 
         {
+            Vector3 pos = targetRB.transform.position;
+            Vector2Int gridPos = GridSolver.PositionToGrid(pos, GameManager.Instance.bottomLeftCornerGridPosition, roomSize);
+            lastKnownCache.SendKnownData(pos, gridPos, targetRB.linearVelocity);
             return Status.BH_SUCCESS;
         }
 

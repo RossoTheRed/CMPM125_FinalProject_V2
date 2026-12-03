@@ -11,6 +11,7 @@ namespace EnemyBT.Conditions
         private float currentTime;
         private float offsetInterval; // interval incase BT isn't run every frame, maybe every 5 seconds, etc
         private bool isTimerRunning;
+        private bool hasTimerFinished;
 
         public WaitForConditionUnlessReset(float timeToDrop, Func<bool> resetCondition, float offsetInterval = 1f) : base() 
         {
@@ -18,23 +19,37 @@ namespace EnemyBT.Conditions
             _resetCondition = resetCondition;
             this.offsetInterval = offsetInterval;
             isTimerRunning = false;
-            m_eTickType = TickType.BH_LOGIC;
+            hasTimerFinished = true;
+            m_eTickType = TickType.BH_BOTH;
         }
 
         sealed public override void OnInitialize()
         {
-            currentTime = 0f;
-            isTimerRunning = true;
+            if (hasTimerFinished)
+            {
+                hasTimerFinished = false;
+                currentTime = 0f;
+                isTimerRunning = true;
+            }
         }
 
         sealed protected override void OnTerminate(Status status)
         {
             base.OnTerminate(status);
-            isTimerRunning = false;
-            currentTime = 0f;
+            if (hasTimerFinished)
+            {
+                isTimerRunning = false;
+                currentTime = 0f;
+            }
+            
         }
 
         sealed protected override Status Update() 
+        {
+            return Status.BH_RUNNING;
+            
+        }
+        sealed protected override Status FixedUpdate()
         {
             if (!isTimerRunning)
             {
@@ -47,11 +62,12 @@ namespace EnemyBT.Conditions
                 currentTime = 0f;
                 return Status.BH_RUNNING; 
             }
-            //Debug.Log($"still aggressive searching: {currentTime}");
-            currentTime += Time.deltaTime + offsetInterval;
+            Debug.Log($"still aggressive searching: {currentTime}");
+            currentTime += Time.fixedDeltaTime + offsetInterval;
 
             if (currentTime >= maxTime)
             {
+                hasTimerFinished = true;
                 isTimerRunning = false;
                 currentTime = 0f;
                 //Debug.Log("timer done! yipeeeeeeeeeee");

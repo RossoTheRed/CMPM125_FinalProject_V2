@@ -15,7 +15,7 @@ MonoBehaviour:
   _maxHealth: 10
   _maxDamage: 25
   _maxSpeed: 3
-  _maxAccel: 6
+  _maxAccel: 7
   _rotateSpeed: 45
   _stopDist: 0.1
   _sightDist: 10
