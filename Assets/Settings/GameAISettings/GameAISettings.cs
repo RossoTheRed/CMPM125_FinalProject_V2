@@ -56,6 +56,8 @@ public class GameAISettings : ScriptableObject
     [SerializeField] private int _sightDist = 10;
     public virtual int sightDist => _sightDist; 
     [SerializeField] private float _maxNavDist = 2f;
+    [SerializeField] private float _attackDist = 0.5f; // distance for confirmed attack (and not predicting)
+    public virtual float attackDist => _chaseDist; 
     public virtual float maxNavDist => _maxNavDist; 
     [SerializeField] private float _chaseDist = 2f; // distance for confirmed chase (and not predicting)
     public virtual float chaseDist => _chaseDist; 

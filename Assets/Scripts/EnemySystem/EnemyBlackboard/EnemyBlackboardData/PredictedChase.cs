@@ -12,6 +12,7 @@ namespace EnemyBT.BlackboardData
     {
         private RoomFrequency roomFrequency;
         private LastKnownPosition lastKnownPosition;
+        private EnemyBlackboard eBoard;
         private GridCell[,] gridArray;
         private int gridWidth;
         private int gridHeight;
@@ -48,12 +49,13 @@ namespace EnemyBT.BlackboardData
         private const int minStayRoomCount = 1;
         private int cachedTargetSize;
 
-        public PredictedChase(GridCell[,] grid, int width, int height, RoomFrequency roomFreq, LastKnownPosition lastKnown, float checkFreq, int cachedTargetSize, GameObject sourceObj, GameObject targetObj, float roomSize = 2f)
+        public PredictedChase(GridCell[,] grid, int width, int height, EnemyBlackboard enemyBlackboard, float checkFreq, int cachedTargetSize, GameObject sourceObj, GameObject targetObj, float roomSize = 2f)
         {
             gridArray = grid;
             gridWidth = width;
             gridHeight = height;
-            roomFrequency = roomFreq;
+            eBoard = enemyBlackboard;
+            roomFrequency = eBoard.roomFrequency;
             this.cachedTargetSize = cachedTargetSize;
             cachedTargetHabits = new LinkedList<TrackedHabit>();
             for (int i = 0; i < cachedTargetSize; i++)
@@ -61,7 +63,7 @@ namespace EnemyBT.BlackboardData
                 cachedTargetHabits.AddFirst(TrackedHabit.HABIT_STAY); // fill up cache
             }
 
-            lastKnownPosition = lastKnown;
+            lastKnownPosition = eBoard.lastKnownPosition;
             checkFrequency = checkFreq;
             this.roomSize = roomSize;
             checkingActive = false;
@@ -186,7 +188,7 @@ namespace EnemyBT.BlackboardData
             Vector2Int lastKnownTargetGridPos = lastKnownPosition.lastRoomGridPosition;
             if (!lastKnownPosition.isLocationKnown)
             {
-                targetChasePosition = GridSolver.GridToPosition(lastKnownTargetGridPos, GameManager.Instance.bottomLeftCornerGridPosition, roomSize);
+                targetChasePosition = eBoard.GetPredictedRoomPosition();
 
                 return false;
             }
@@ -199,7 +201,7 @@ namespace EnemyBT.BlackboardData
                     break;
                 case(TrackedHabit.HABIT_JUKE):
                     isTargetJuking = true;
-                    predictedRoom = sourceGridPos;
+                    predictedRoom = lastKnownTargetGridPos; // if time possible, hide
                     break;
                 case(TrackedHabit.HABIT_STAY):
                     predictedRoom = lastKnownTargetGridPos;

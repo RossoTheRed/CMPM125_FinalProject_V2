@@ -8,6 +8,8 @@ public class PlayerStateMachine : StateMachine
 {
     [SerializeField] private GameObject playerCamera;
     [SerializeField] private PlayerController _playerController;
+    [SerializeField] private Rigidbody _rigidBody;
+    public Rigidbody rigidBody => _rigidBody;
     public PlayerController playerController {get { return(_playerController); }}
     [SerializeField] PlayerInputChecker _inputChecker;
     public PlayerInputChecker InputChecker {get { return(_inputChecker); }}
@@ -73,6 +75,7 @@ public class PlayerStateMachine : StateMachine
 
     protected virtual void OnDeath()
     {
+        Debug.Log("DEATH");
         if (!alive) return;
         alive = false;
     }

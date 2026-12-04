@@ -28,6 +28,10 @@ public class ChaseState : StateComponent<EnemyFSM>
     public override void FixedUpdate(float dt)
     {
         //Debug.Log("EnemyFSM: Chase State");
+        if (stateMachine.sourceRB.linearVelocity.magnitude>0.1f)
+            AudioManager.Instance.PlayTrackedEnemySFX(AudioManager.Instance.GetAudioLibrary().sfxClips["CreatureWalk"], 0.75f);
+        stateMachine.UpdateLocomotionAnimation();
+        stateMachine.navAgent.velocity = stateMachine.sourceRB.linearVelocity;
         behaviorTree.FixedTick();
     }
 

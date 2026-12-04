@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4236673336773389018}
   - component: {fileID: 3771581201180957966}
   - component: {fileID: 5673704262188536064}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HeadCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 776
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 119
@@ -81,7 +81,7 @@ GameObject:
   - component: {fileID: 8316206999984773107}
   - component: {fileID: 6417410837947510625}
   - component: {fileID: 5696167755630010154}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,6 +192,68 @@ RotationConstraint:
   m_Sources:
   - sourceTransform: {fileID: 4061549684225337017}
     weight: 1
+--- !u!1 &927273501659781768
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3696703427985307537}
+  - component: {fileID: 8582431525883096177}
+  - component: {fileID: 8822878887239909633}
+  m_Layer: 8
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3696703427985307537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927273501659781768}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 1, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1302094083582853641}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8582431525883096177
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927273501659781768}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &8822878887239909633
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927273501659781768}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 777
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2574395128209582397
 GameObject:
   m_ObjectHideFlags: 0
@@ -201,7 +263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7929275145482402021}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +299,7 @@ GameObject:
   - component: {fileID: 3066482921278308926}
   - component: {fileID: 1739629765966284332}
   - component: {fileID: 8783275338403254802}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -392,7 +454,7 @@ GameObject:
   - component: {fileID: 5726461961665493770}
   - component: {fileID: 6489255754824474747}
   - component: {fileID: 3916639701076827428}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Big Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -482,7 +544,7 @@ GameObject:
   - component: {fileID: 4848197332061139632}
   - component: {fileID: 241574115028414245}
   - component: {fileID: 3527997201894823903}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -514,7 +576,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 776
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 119
@@ -550,7 +612,7 @@ GameObject:
   - component: {fileID: 8755047228664779061}
   - component: {fileID: 8049015038375248883}
   - component: {fileID: 5922808567496078537}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Map Marker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -693,7 +755,7 @@ GameObject:
   - component: {fileID: 6069013388610035607}
   - component: {fileID: 4936603203079818228}
   - component: {fileID: 3785488320591368081}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -718,6 +780,7 @@ Transform:
   - {fileID: 4061549684225337017}
   - {fileID: 4848197332061139632}
   - {fileID: 4236673336773389018}
+  - {fileID: 3696703427985307537}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5754887342498619095
@@ -794,6 +857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   playerCamera: {fileID: 2772626125266653001}
   _playerController: {fileID: 4936603203079818228}
+  _rigidBody: {fileID: 122897170606644262}
   _inputChecker: {fileID: 7756986043620147166}
   _staminaController: {fileID: 6069013388610035607}
   _maxHealth: 10

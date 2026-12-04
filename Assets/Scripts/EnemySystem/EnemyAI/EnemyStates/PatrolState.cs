@@ -24,6 +24,9 @@ public class PatrolState : StateComponent<EnemyFSM>
     public override void FixedUpdate(float dt)
     {
         //Debug.Log("EnemyFSM: Patrol State");
+        if (stateMachine.sourceRB.linearVelocity.magnitude>0.1f)
+            AudioManager.Instance.PlayTrackedEnemySFX(AudioManager.Instance.GetAudioLibrary().sfxClips["CreatureWalk"], 0.75f);
+        stateMachine.UpdateLocomotionAnimation();
         behaviorTree.FixedTick();
     }
 
