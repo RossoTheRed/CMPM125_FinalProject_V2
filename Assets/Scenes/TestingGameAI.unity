@@ -514,85 +514,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1 &247475567
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 247475569}
-  - component: {fileID: 247475568}
-  m_Layer: 0
-  m_Name: ModelPlacementManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &247475568
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 247475567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f559d9b9ad91354cb18a9b10ff6dbe1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModelPlacementManager
-  straightNorthSouth: {fileID: 7854739640178218049, guid: d384053243b9c6342985e0f3cf99cab0, type: 3}
-  straightEastWest: {fileID: 7854739640178218049, guid: a899deb31b2bc61478333b9d5f8f303c, type: 3}
-  elbowNorthEast: {fileID: 6211256646211456242, guid: b32036241d59f824eb6d9db0bbb1937b, type: 3}
-  elbowEastSouth: {fileID: 6211256646211456242, guid: 0260ad7c579000445abdfb3d673c99b6, type: 3}
-  elbowSouthWest: {fileID: 6211256646211456242, guid: f8d42f89ccff9114b9111840fbcdebdd, type: 3}
-  elbowWestNorth: {fileID: 6211256646211456242, guid: 60f2dccf75999254eaeb600ba71b89b2, type: 3}
-  tMissingNorth: {fileID: 6308706089152576120, guid: 9d910530f5f1bbd4eb8d55c702b1ec6d, type: 3}
-  tMissingEast: {fileID: 6308706089152576120, guid: d0ccde757fedb27449edd8a5adefeaf2, type: 3}
-  tMissingSouth: {fileID: 6308706089152576120, guid: eb9b54bb05a911f44b114390e458ccb9, type: 3}
-  tMissingWest: {fileID: 6308706089152576120, guid: 1e53059630ac3b34f9153354bef95bce, type: 3}
-  crossPrefab: {fileID: 5856289094716229052, guid: 4f60fe949cdfa1742b8eeb88cd7e5f2a, type: 3}
-  roomMiddle: {fileID: 5024946115584628446, guid: e469fe28ecf5fb946ae0b4e1967e1c10, type: 3}
-  sideNorth: {fileID: 5849147547803390849, guid: c88390d1c8938624aae79153e383fc7f, type: 3}
-  sideEast: {fileID: 5849147547803390849, guid: 0696f96093a164441b0e8d19220a5298, type: 3}
-  sideSouth: {fileID: 5849147547803390849, guid: 072960b1b81305b439e4333f0cb6945a, type: 3}
-  sideWest: {fileID: 5849147547803390849, guid: 298decfc491602441b1e5bf82b6256e5, type: 3}
-  cornerNorthEast: {fileID: 3669666692984968344, guid: 87f66c72553e46f419db1176444c1a81, type: 3}
-  cornerNorthWest: {fileID: 3669666692984968344, guid: 10576726acd6613459f842cb14eb118a, type: 3}
-  cornerSouthEast: {fileID: 3669666692984968344, guid: 98c327f4ec5002e47bd7a6d187903336, type: 3}
-  cornerSouthWest: {fileID: 3669666692984968344, guid: 5059d33aa9c9d0548a05ba9622f20546, type: 3}
-  entranceNorth: {fileID: 6348160788215640929, guid: 42c07f90956bb4c479e1e59e47f00362, type: 3}
-  entranceEast: {fileID: 6348160788215640929, guid: 7833ed2466dcfa24bba865c0822d8737, type: 3}
-  entranceSouth: {fileID: 6348160788215640929, guid: f49e1ca7b4def164e82129b30a39f0f0, type: 3}
-  entranceWest: {fileID: 6348160788215640929, guid: 253e0cb81ea6ad245b2de5b0eeaffda9, type: 3}
-  roomEntranceSideNorth: {fileID: 0}
-  roomEntranceSideEast: {fileID: 0}
-  roomEntranceSideSouth: {fileID: 0}
-  roomEntranceSideWest: {fileID: 0}
-  roomEntranceSideNorthInverse: {fileID: 0}
-  roomEntranceSideEastInverse: {fileID: 0}
-  roomEntranceSideSouthInverse: {fileID: 0}
-  roomEntranceSideWestInverse: {fileID: 0}
-  unsupportedRoom: {fileID: 0}
-  gridSpacing: 2
-  generatedModelsParent: {fileID: 556094006}
---- !u!4 &247475569
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 247475567}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &256301271
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,7 +557,7 @@ MonoBehaviour:
   roomSpacing: 1
   maxExtraConnections: 20
   minConnectionLength: 3
-  modelPlacementManager: {fileID: 247475568}
+  modelPlacementManager: {fileID: 1802862428}
   layoutSeed: 0
 --- !u!4 &256301273
 Transform:
@@ -1092,11 +1013,11 @@ Transform:
   m_GameObject: {fileID: 899818895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.1, z: -20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1047606144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &899818897
 AudioSource:
@@ -1412,9 +1333,17 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 7b133012a9089d845b9b3396374453ca, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2646990247113025164, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 899818896}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+--- !u!4 &1047606144 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2646990247113025164, guid: 42dfa7df87615284095f190557b3f777, type: 3}
+  m_PrefabInstance: {fileID: 1047606143}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1101476733
 GameObject:
   m_ObjectHideFlags: 0
@@ -2052,6 +1981,89 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
+--- !u!1 &1802862427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1802862429}
+  - component: {fileID: 1802862428}
+  m_Layer: 0
+  m_Name: ModelPlacementManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1802862428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802862427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f559d9b9ad91354cb18a9b10ff6dbe1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModelPlacementManager
+  straightNorthSouth: {fileID: 7854739640178218049, guid: d384053243b9c6342985e0f3cf99cab0, type: 3}
+  straightEastWest: {fileID: 7854739640178218049, guid: a899deb31b2bc61478333b9d5f8f303c, type: 3}
+  elbowNorthEast: {fileID: 6211256646211456242, guid: b32036241d59f824eb6d9db0bbb1937b, type: 3}
+  elbowEastSouth: {fileID: 6211256646211456242, guid: 0260ad7c579000445abdfb3d673c99b6, type: 3}
+  elbowSouthWest: {fileID: 6211256646211456242, guid: f8d42f89ccff9114b9111840fbcdebdd, type: 3}
+  elbowWestNorth: {fileID: 6211256646211456242, guid: 60f2dccf75999254eaeb600ba71b89b2, type: 3}
+  tMissingNorth: {fileID: 6308706089152576120, guid: 9d910530f5f1bbd4eb8d55c702b1ec6d, type: 3}
+  tMissingEast: {fileID: 6308706089152576120, guid: d0ccde757fedb27449edd8a5adefeaf2, type: 3}
+  tMissingSouth: {fileID: 6308706089152576120, guid: eb9b54bb05a911f44b114390e458ccb9, type: 3}
+  tMissingWest: {fileID: 6308706089152576120, guid: 1e53059630ac3b34f9153354bef95bce, type: 3}
+  crossPrefab: {fileID: 5856289094716229052, guid: 4f60fe949cdfa1742b8eeb88cd7e5f2a, type: 3}
+  startNorth: {fileID: 0}
+  startEast: {fileID: 0}
+  startSouth: {fileID: 0}
+  startWest: {fileID: 0}
+  roomMiddle: {fileID: 5024946115584628446, guid: e469fe28ecf5fb946ae0b4e1967e1c10, type: 3}
+  sideNorth: {fileID: 5849147547803390849, guid: c88390d1c8938624aae79153e383fc7f, type: 3}
+  sideEast: {fileID: 5849147547803390849, guid: 0696f96093a164441b0e8d19220a5298, type: 3}
+  sideSouth: {fileID: 5849147547803390849, guid: 072960b1b81305b439e4333f0cb6945a, type: 3}
+  sideWest: {fileID: 5849147547803390849, guid: 298decfc491602441b1e5bf82b6256e5, type: 3}
+  cornerNorthEast: {fileID: 3669666692984968344, guid: 87f66c72553e46f419db1176444c1a81, type: 3}
+  cornerNorthWest: {fileID: 3669666692984968344, guid: 10576726acd6613459f842cb14eb118a, type: 3}
+  cornerSouthEast: {fileID: 3669666692984968344, guid: 98c327f4ec5002e47bd7a6d187903336, type: 3}
+  cornerSouthWest: {fileID: 3669666692984968344, guid: 5059d33aa9c9d0548a05ba9622f20546, type: 3}
+  entranceNorth: {fileID: 6348160788215640929, guid: 42c07f90956bb4c479e1e59e47f00362, type: 3}
+  entranceEast: {fileID: 6348160788215640929, guid: 7833ed2466dcfa24bba865c0822d8737, type: 3}
+  entranceSouth: {fileID: 6348160788215640929, guid: f49e1ca7b4def164e82129b30a39f0f0, type: 3}
+  entranceWest: {fileID: 6348160788215640929, guid: 253e0cb81ea6ad245b2de5b0eeaffda9, type: 3}
+  roomEntranceSideNorth: {fileID: 5915613073521489259, guid: 16d19a669b5052d40bae6c54a769a61e, type: 3}
+  roomEntranceSideEast: {fileID: 8204393706765694672, guid: be6db6af2976f834a94c477cb8897099, type: 3}
+  roomEntranceSideSouth: {fileID: 7290546084602546443, guid: 3f680f31926114344bd3d923006642c8, type: 3}
+  roomEntranceSideWest: {fileID: 2126648477129574350, guid: 0eedc02321e88ac47812af34b73234a3, type: 3}
+  roomEntranceSideNorthInverse: {fileID: 5533600600089985704, guid: a7e77d2b79cd1d447aca42597958688b, type: 3}
+  roomEntranceSideEastInverse: {fileID: 1618347882723337300, guid: ab303f324fdb20c4688dfce65aa112fd, type: 3}
+  roomEntranceSideSouthInverse: {fileID: 850534628054995771, guid: 8078608ae4a5f48449b462f8e43fc109, type: 3}
+  roomEntranceSideWestInverse: {fileID: 2502612487667634995, guid: 020522054612a1a4885eb2d6760cbf2e, type: 3}
+  unsupportedRoom: {fileID: 2801110975202100486, guid: 6722dd0b48ceaff438bf815f80687767, type: 3}
+  gridSpacing: 2
+  generatedModelsParent: {fileID: 556094006}
+--- !u!4 &1802862429
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802862427}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2022351879
 GameObject:
   m_ObjectHideFlags: 0
@@ -2194,12 +2206,11 @@ SceneRoots:
   - {fileID: 1403806494}
   - {fileID: 950381933}
   - {fileID: 256301273}
-  - {fileID: 247475569}
+  - {fileID: 1802862429}
   - {fileID: 730983854}
   - {fileID: 526450518}
   - {fileID: 556094006}
   - {fileID: 1802302438}
   - {fileID: 1047606143}
-  - {fileID: 899818896}
   - {fileID: 607931518}
   - {fileID: 727492530}

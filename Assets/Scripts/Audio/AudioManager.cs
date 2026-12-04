@@ -178,7 +178,6 @@ public class AudioManager : MonoBehaviour
         sfxTrackedEnemySource.clip = clip;
         sfxTrackedEnemySource.loop = false;
         sfxTrackedEnemySource.volume = volume;
-        Debug.Log("playing feet");
         sfxTrackedEnemySource.Play();
 
         // basically just check if its still playing

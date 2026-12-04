@@ -2,7 +2,7 @@ using UnityEngine;
 using EnemyBT.BlackboardData;
 using UnityEngine.AI;
 using Unity.AI.Navigation;
-using System;
+using NavigationSolver;
 
 
 public class EnemyBlackboard : MonoBehaviour
@@ -58,10 +58,7 @@ public class EnemyBlackboard : MonoBehaviour
         lastKnownPosition = new LastKnownPosition(roomTraversalTime, roomTravelReset);
         //_isLocationKnown = () => lastKnownPosition != null && lastKnownPosition.isLocationKnown;
 
-        if (EventBus.Instance != null)
-        {
-            EventBus.Instance.Register(Initialize, EventBus.EventName.ProceduralDone);
-        }
+        EventBus.Instance.Register(Initialize, EventBus.EventName.ProceduralDone);
     }
 
     private void OnDisable()
@@ -99,6 +96,24 @@ public class EnemyBlackboard : MonoBehaviour
         // Handle predict chase cache setup (don't initialize/start please)
         predictedChase = new PredictedChase(gridData.gridArray, gridWidth, gridHeight, this, predChaseCheckTime, predChaseCacheSize, enemyFSM.gameObject, enemyFSM.target, roomSpacing);
         
+        // Set the enemy randomly somewhere
+        //Vector3 newPos = GridSolver.GridToPosition(new Vector2Int(Random.Range(0, gridWidth), Random.Range(0, gridHeight)), GameManager.Instance.bottomLeftCornerGridPosition, GetRoomSize());
+        //newPos.y+=1f;
+        //enemyFSM.gameObject.transform.position = newPos;
+        Vector3 newPos = Vector3.zero;
+        newPos = GridSolver.GridToPosition(layoutGenerator.importantRooms[0].position, GameManager.Instance.bottomLeftCornerGridPosition, GetRoomSize());
+        enemyFSM.gameObject.transform.position = newPos;
+        enemyFSM.gameObject.transform.SetPositionAndRotation(newPos, enemyFSM.gameObject.transform.rotation);
+
+        navMeshSurface.BuildNavMesh();
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            //enemyFSM.navAgent.enabled = true;
+            enemyFSM.navAgent.Warp(hit.position);
+            enemyFSM.navAgent.SetDestination(newPos);
+            enemyFSM.navAgent.enabled = true;
+        }
+
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
     }
 
