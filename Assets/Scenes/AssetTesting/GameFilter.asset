@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.LiftGammaGain
-  active: 0
+  active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: -0.0207901}
+    m_Value: {x: 0.9554662, y: 1, z: 0.9643635, w: 0.22638585}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 0.94075406, y: 1, z: 0.98269415, w: -0.11780987}
+    m_Value: {x: 0.9761578, y: 1, z: 0.9955792, w: -0.81967217}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 0.89850664, y: 0.90159833, z: 1, w: 0.6930008}
+    m_Value: {x: 0.9335919, y: 1, z: 0.9417206, w: 0.6930008}
 --- !u!114 &-2605515015358946001
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -177,13 +177,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70afe9e12c7a7ed47911bb608a23a8ff, type: 3}
   m_Name: SplitToning
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.SplitToning
-  active: 0
+  active: 1
   shadows:
     m_OverrideState: 1
     m_Value: {r: 0.925, g: 1, b: 0.9269737, a: 1}
   highlights:
     m_OverrideState: 1
-    m_Value: {r: 0.177567, g: 0.2889629, b: 0.471, a: 1}
+    m_Value: {r: 0.23899364, g: 0.23899364, b: 0.23899364, a: 1}
   balance:
     m_OverrideState: 1
     m_Value: 0
