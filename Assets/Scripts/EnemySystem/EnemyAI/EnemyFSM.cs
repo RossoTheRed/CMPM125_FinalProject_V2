@@ -224,6 +224,7 @@ public class EnemyFSM : StateMachine
         Debug.Log($"Agent Update Pos: {navAgent.updatePosition} | Start Vel: {sourceRB.linearVelocity}");
         Vector3 newPos = Vector3.zero;
         // Checks if we should get a new target position
+        navAgent.nextPosition = sourceRB.position;
         if (!hasSetDestination)
         {
             if (GeneralActions.FindValidPosition(enemyBlackboard, newTargetPos, out newPos, out NavMeshPath navPath))
@@ -287,6 +288,14 @@ public class EnemyFSM : StateMachine
         }
         Debug.Log("Set Nav Target Pos: Moving");
         navAgent.nextPosition = sourceRB.position;
+
+        // THis will make sure the nav agent is uptodate with the enemy position dont think we need to remake nav mesh
+        /*if (NavMesh.SamplePosition(sourceRB.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            navAgent.Warp(hit.position);
+            //navAgent.enabled = true;
+        }*/
+        //navAgent.Warp(sourceRB.position);
         Debug.Log($"Desired: {desiredVelocity} | Current Vel: {sourceRB.linearVelocity} | Kinematic: {sourceRB.isKinematic} | Constraints: {sourceRB.constraints}");
         // This could be potential for bug, since right now its succcess
         return Status.BH_SUCCESS; 

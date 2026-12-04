@@ -31,6 +31,7 @@ public class ChaseState : StateComponent<EnemyFSM>
         if (stateMachine.sourceRB.linearVelocity.magnitude>0.1f)
             AudioManager.Instance.PlayTrackedEnemySFX(AudioManager.Instance.GetAudioLibrary().sfxClips["CreatureWalk"], 0.75f);
         stateMachine.UpdateLocomotionAnimation();
+        stateMachine.navAgent.velocity = stateMachine.sourceRB.linearVelocity;
         behaviorTree.FixedTick();
     }
 

@@ -102,16 +102,26 @@ public class EnemyBlackboard : MonoBehaviour
         //enemyFSM.gameObject.transform.position = newPos;
         Vector3 newPos = Vector3.zero;
         newPos = GridSolver.GridToPosition(layoutGenerator.importantRooms[0].position, GameManager.Instance.bottomLeftCornerGridPosition, GetRoomSize());
-        enemyFSM.gameObject.transform.position = newPos;
-        enemyFSM.gameObject.transform.SetPositionAndRotation(newPos, enemyFSM.gameObject.transform.rotation);
-
+        
+        int countTries = 10;
+        while (countTries >0) {
         navMeshSurface.BuildNavMesh();
-        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(newPos, out NavMeshHit hit, 3f, NavMesh.AllAreas))
         {
             //enemyFSM.navAgent.enabled = true;
             enemyFSM.navAgent.Warp(hit.position);
             enemyFSM.navAgent.SetDestination(newPos);
             enemyFSM.navAgent.enabled = true;
+            enemyFSM.gameObject.transform.position = hit.position;
+            enemyFSM.gameObject.transform.SetPositionAndRotation(hit.position, enemyFSM.gameObject.transform.rotation);
+        }
+        else
+        {
+            enemyFSM.gameObject.transform.position = newPos;
+            enemyFSM.gameObject.transform.SetPositionAndRotation(newPos, enemyFSM.gameObject.transform.rotation);
+        }
+        countTries-=1;
+        if (enemyFSM.navAgent.isOnNavMesh) countTries = 0;
         }
 
         EventBus.Instance.Deregister(Initialize, EventBus.EventName.ProceduralDone);
