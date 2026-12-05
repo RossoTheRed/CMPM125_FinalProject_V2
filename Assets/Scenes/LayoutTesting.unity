@@ -174,7 +174,7 @@ MonoBehaviour:
   monsterLocation: {fileID: 825482466}
   playerLocation: {fileID: 2067481331}
   postProcessVolume: {fileID: 1971301215}
-  lensDistortionTarget: -0.6
+  lensDistortionTarget: -0.65
   lensDistortionSpeed: 1.5
   lensDistortionDistance: 7
 --- !u!4 &90956688
@@ -3164,6 +3164,7 @@ MonoBehaviour:
   fadeImage: {fileID: 808111254}
   fadeDuration: 1
   playerStamina: {fileID: 2067481333}
+  enemyBlackboard: {fileID: 1099791201}
   winState: 0
 --- !u!4 &1957764357
 Transform:

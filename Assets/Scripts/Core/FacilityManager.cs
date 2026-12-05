@@ -50,6 +50,7 @@ public class FacilityManager : MonoBehaviour
     [SerializeField] private float fadeDuration = 1f;
     private bool isSleeping = false;
     [SerializeField] private StaminaController playerStamina;
+    [SerializeField] private EnemyBlackboard enemyBlackboard;
 
     [Header("")]
     [Range(-1, 1)]
@@ -270,9 +271,10 @@ public class FacilityManager : MonoBehaviour
         CheckWinState();
 
         HUDManager.Instance.UpdateMapInfo();
-        //NEED TO DO, MOVE THE MONSTER
-        //NEED TO DO, UPDATE THE ENERGY SO THE PLAYER CAN WIN
 
+        enemyBlackboard.SetRandomEnemyPosition();
+        
+        //NEED TO DO, UPDATE THE ENERGY SO THE PLAYER CAN WIN
 
         yield return new WaitForSecondsRealtime(1f);
         yield return StartCoroutine(Fade(1f, 0f));
