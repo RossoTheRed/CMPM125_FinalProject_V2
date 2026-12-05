@@ -285,10 +285,19 @@ public class StaminaController : MonoBehaviour
             Regen_Stop();
         }
     }
+
     public void Sleep()
     {
         DegradeMaximum_Stop();
         RestoreMaximum(baseMaxStamina);
+        DegradeMaximum_Start();
+    }
+
+    public void ResetStamina()
+    {
+        DegradeMaximum_Stop();
+        RestoreMaximum(baseMaxStamina);
+        Replenish(currMaxStamina);
         DegradeMaximum_Start();
     }
 }

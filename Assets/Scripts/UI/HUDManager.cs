@@ -42,6 +42,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private GameObject interactPrompt;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private Slider interactProgress;
+
     enum CrosshairState
     {
         Idle,
@@ -56,7 +57,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private Volume postProcessVolume;
     private LensDistortion lensDistortion;
 
-    private static float lensDistortionIntensity = -0.25f;
+    private static float lensDistortionIntensity = -0.025f;
     [SerializeField] private float lensDistortionTarget;
     [SerializeField] private float lensDistortionSpeed = 2f;
     [SerializeField] private float lensDistortionDistance;
@@ -87,13 +88,21 @@ public class HUDManager : MonoBehaviour
 
     void Start()
     {
-        if (postProcessVolume.profile.TryGet(out lensDistortion))
+        if (postProcessVolume != null && postProcessVolume.profile != null)
         {
-            lensDistortion.intensity.overrideState = true;
+            if (postProcessVolume.profile.TryGet(out lensDistortion))
+            {
+                lensDistortion.intensity.overrideState = true;
+                currentDistortion = lensDistortion.intensity.value;
+            }
+            else
+            {
+                Debug.LogWarning("Lens Distortion override not found on Volume Profile.");
+            }
         }
         else
         {
-            Debug.LogWarning("Lens Distortion override not found on Volume Profile.");
+            Debug.LogWarning("Post Process Volume or Profile is missing.");
         }
 
         playerInteraction = playerManager.GetComponent<PlayerInteraction>();
@@ -102,6 +111,7 @@ public class HUDManager : MonoBehaviour
 
         InitializeMeters();
         CrosshairIdleState();
+        UpdateMapInfo();
     }
 
     void Update()
