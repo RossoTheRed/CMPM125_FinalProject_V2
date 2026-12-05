@@ -30,6 +30,18 @@ public class PowerGenerator : MonoBehaviour
         manager.DestroyGenerator(this);
     }
 
+    public void EnableGen()
+    {
+        isFunctional = true;
+        mapMarker.enabled = false;
+    }
+
+    public void DisableGen()
+    {
+        isFunctional = false;
+        mapMarker.enabled = true;
+    }
+
     public float Generate()
     {
         return(strength);

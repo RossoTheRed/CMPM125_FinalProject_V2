@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using UnityEngine;
+
 [System.Serializable]
 public class GameSaveData
 {
@@ -14,8 +17,11 @@ public class GameSaveData
     public string seed;
 
     // Facility Data
-    public float day;
+    public int day;
     public float currentPowerLevel;
+    public List<Transform> powerGeneratorTransforms; // positions 
+    public List<bool> powerGeneratorFunctional;// active or not
+    public int daysOfPositivePower;
     // public float scrapMetal;
 
     // Robot Data

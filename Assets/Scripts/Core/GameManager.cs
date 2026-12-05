@@ -151,6 +151,8 @@ public class GameManager
             hp = player.GetComponent<PlayerStateMachine>().hp.hp,
             currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
             currentPowerLevel = currentFacilityManager.GetPower(),
+            powerGeneratorTransforms = currentFacilityManager.GetGeneratorTransforms(),
+            powerGeneratorFunctional = currentFacilityManager.GetGeneratorStatuses(),
             day = currentFacilityManager.GetDay(),
             seed = currentSeed,
             playtime = Instance.pastPlaytime + (int) Time.timeSinceLevelLoad,
@@ -197,9 +199,8 @@ public class GameManager
         };
         PlayerController.QueueLoadFromSave(playerData);
 
-        // facilityController = GetFacility();
-        // facilityController.SetPowerLevel(data.currentPowerLevel); // For when this or an equivalent exists
-        // facilityController.SetDay(data.day); // For when this or an equivalent exists
+        currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
+        currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
 
         Instance.pastPlaytime = data.playtime;
 
