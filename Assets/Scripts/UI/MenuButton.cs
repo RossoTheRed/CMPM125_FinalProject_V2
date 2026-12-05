@@ -39,5 +39,10 @@ public class MenuButton : MonoBehaviour
     {
         UIManager.Instance.StartNextDay();
     }
+
+    public void Unpause()
+    {
+        UIManager.Instance.Pause();
+    }
 }
 
