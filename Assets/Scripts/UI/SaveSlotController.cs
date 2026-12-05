@@ -37,7 +37,7 @@ public class SaveSlotController : MonoBehaviour
             GameSaveData saveData = SaveSystem.LoadData(slotNumber);
             // label.text = $"Day {saveData.day}";
             System.TimeSpan playtime = System.TimeSpan.FromSeconds(saveData.playtime);
-            description.text = $"Date: {saveData.date}\nPlaytime: {playtime.ToString(@"h\:mm\:ss")}";
+            description.text = $"Day: {saveData.day}\nDate: {saveData.date}\nPlaytime: {playtime.ToString(@"h\:mm\:ss")}";
             ToggleButtons(true);
         }
     }
