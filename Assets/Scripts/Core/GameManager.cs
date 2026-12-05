@@ -200,14 +200,29 @@ public class GameManager
         };
         PlayerController.QueueLoadFromSave(playerData);
 
-        currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
-        currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
+        if (currentFacilityManager != null) 
+        {
+            currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
+            currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
+        }
+        else
+        {
+            EventBus.Instance.Register(SaveEnergyGen, EventBus.EventName.SafeToSave);
+        }
 
         Instance.pastPlaytime = data.playtime;
 
         Debug.Log($"Loaded {fileName}");
         Instance.loadedSlot = slotNum;
         //UIManager.Instance.SpecialPause();
+    }
+
+    private void SaveEnergyGen()
+    {
+        GameSaveData data = SaveSystem.LoadData(loadedSlot);
+        currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
+        currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
+        EventBus.Instance.Deregister(SaveEnergyGen, EventBus.EventName.SafeToSave);
     }
 
     public void PauseGame(bool mode)

@@ -25,7 +25,7 @@ public class MenuButton : MonoBehaviour
 
     public void Sleep()
     {
-        FacilityManager.Instance.PassDay();
+        GameManager.Instance.currentFacilityManager.PassDay();
         GameObject.FindGameObjectWithTag("Player").GetComponent<StaminaController>().Sleep();
     }
 

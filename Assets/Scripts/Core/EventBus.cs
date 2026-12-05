@@ -22,6 +22,7 @@ public class EventBus
         GamePause,
         GameOver,
         ProceduralDone,
+        SafeToSave,
         PlayerRoomChange,
     }
 
@@ -50,6 +51,9 @@ public class EventBus
         //Debug.Log($"Firing ProceduralDone. Listeners attached: {listenerCount}");
         OnProceduralDone?.Invoke();
     }
+    // DoSafeToSave when generation is finished and we can save
+    public event Action OnSafeToSave;
+    public void DoSafeToSave() => OnSafeToSave?.Invoke();
     // DoPlayerRoomChange when player has moved a valid distance (for data collection purposes)
     public event Action OnPlayerRoomChange;
     public void DoPlayerRoomChange() => OnPlayerRoomChange?.Invoke();
@@ -68,7 +72,8 @@ public class EventBus
             case EventName.GamePause: OnGamePause += wrapper; break;
             case EventName.GameOver: OnGameOver += wrapper; break;
             case EventName.ProceduralDone: OnProceduralDone += wrapper; break;
-            case EventName.PlayerRoomChange: OnProceduralDone += wrapper; break;
+            case EventName.PlayerRoomChange: OnPlayerRoomChange += wrapper; break;
+            case EventName.SafeToSave: OnSafeToSave += wrapper; break;
             default: throw new Exception("Failed Register: Given eventName does not exist as a register - " + eventName);
         }
         
@@ -87,7 +92,8 @@ public class EventBus
                 case EventName.GamePause: OnGamePause -= (Action)wrapper; break;
                 case EventName.GameOver: OnGameOver -= (Action)wrapper; break;
                 case EventName.ProceduralDone: OnProceduralDone -= (Action)wrapper; break;
-                case EventName.PlayerRoomChange: OnProceduralDone -= (Action)wrapper; break;
+                case EventName.PlayerRoomChange: OnPlayerRoomChange -= (Action)wrapper; break;
+                case EventName.SafeToSave: OnSafeToSave -= (Action)wrapper; break;
                 default: throw new Exception("Failed Deregister: Given eventName does not exist as a Deregister - " + eventName);
             }
             _activeEventListeners.Remove(listener);

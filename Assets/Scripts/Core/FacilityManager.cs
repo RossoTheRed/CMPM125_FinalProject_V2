@@ -9,9 +9,9 @@ using System.Collections;
 
 public class FacilityManager : MonoBehaviour
 {
-    private static FacilityManager _instance;
+    //private static FacilityManager _instance;
 
-    public static FacilityManager Instance { get { return _instance; } }
+    //public static FacilityManager Instance { get { return _instance; } }
     private System.Random facilityRandom;
 
 
@@ -58,19 +58,19 @@ public class FacilityManager : MonoBehaviour
 
     private void Awake()
     {
-        if (_instance != null && _instance != this)
+        /*if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
         }
         else
         {
             _instance = this;
-        }
+        }*/
         GameManager.Instance.currentFacilityManager = this;
     }
     public void OnDisable()
     {
-        GameManager.Instance.currentLayoutGenerator = null;
+        GameManager.Instance.currentFacilityManager = null;
     }
 
     private void Start()
@@ -92,6 +92,8 @@ public class FacilityManager : MonoBehaviour
 
         currentPower = initialPower;
         GenerateGenerators();
+
+        EventBus.Instance.DoSafeToSave();
     }
 
     //Helpers to change energy for facility
@@ -106,8 +108,11 @@ public class FacilityManager : MonoBehaviour
         foreach (GameObject room in rooms)
         {
             GameObject generator = GameObject.Instantiate(generatorPrefab, room.transform);
+            PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
+            powGen.SetManager(this);
             // generator.transform.Rotate(new Vector3(0, rotations[Random.Range(0,4)], 0));
             generators.Add(generator);
+            RegisterGenerator(powGen);
 
         }
 
@@ -116,7 +121,7 @@ public class FacilityManager : MonoBehaviour
             int index = (int)RandomRange(generators.Count());
             GameObject sacrifice = generators[index];
             generators.RemoveAt(index);
-            UnregisterGenerator(sacrifice.GetComponent<PowerGenerator>());
+            UnregisterGenerator(sacrifice.GetComponentInChildren<PowerGenerator>());
             GameObject.Destroy(sacrifice);
         }
     }
@@ -134,7 +139,8 @@ public class FacilityManager : MonoBehaviour
         for (int i = 0; i < genPos.Count; i++)
         {
             GameObject generator = GameObject.Instantiate(generatorPrefab, genPos[i]);
-            PowerGenerator powGen = generator.GetComponent<PowerGenerator>();
+            PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
+            powGen.SetManager(this);
             allGenerators.Add(powGen);
 
             if (genStatus[i])

@@ -10,10 +10,9 @@ public class PowerGenerator : MonoBehaviour
     [Range(1f, 100f)]
     [SerializeField] float strength;
 
-    void Start()
+    public void SetManager(FacilityManager manager)
     {
-        manager = FacilityManager.Instance;
-        manager.RegisterGenerator(this);
+        this.manager = manager;
     }
 
     public void Repair()
