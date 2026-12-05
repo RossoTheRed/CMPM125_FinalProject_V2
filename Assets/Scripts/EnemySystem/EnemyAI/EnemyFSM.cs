@@ -349,7 +349,7 @@ public class EnemyFSM : StateMachine
         if (_animator == null || !_animator.isActiveAndEnabled) return;
         // Fixed slower stride (e.g. 0.7f), or scale with velocity around 0.7f:
         float ratio = Mathf.Clamp(speed / Mathf.Max(0.3f, maxSpeed), 0.5f, 1.0f) * walkAnimScale;
-        _animator.SetFloat(WalkSpeedHash, _isWalking ? maxSpeed : 1f);
+        _animator.SetFloat(WalkSpeedHash, _isWalking ? ratio : 0f);
     }
 
     public void TriggerAttackAnimation()

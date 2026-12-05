@@ -7,16 +7,16 @@ AvatarMask:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LowerMonster
-  m_Mask: 01000000000000000000000001000000010000000000000000000000000000000000000001000000010000000000000000000000u
+  m_Mask: 01000000010000000100000001000000010000000000000000000000000000000000000001000000010000000000000000000000u
   m_Elements:
   - m_Path: 
     m_Weight: 1
   - m_Path: body
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: Monster_Armature
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: Monster_Armature/Origin
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: Monster_Armature/Origin/backFoot.L
     m_Weight: 1
   - m_Path: Monster_Armature/Origin/backFoot.L/backFoot.L_end
@@ -26,19 +26,19 @@ AvatarMask:
   - m_Path: Monster_Armature/Origin/backFoot.R/backFoot.R_end
     m_Weight: 1
   - m_Path: Monster_Armature/Origin/body
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: Monster_Armature/Origin/body/arm1.L
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/arm1.L/arm2.L
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/arm1.L/arm2.L/arm2.L_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/arm1.R
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/arm1.R/arm2.R
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/arm1.R/arm2.R/arm2.R_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/body/backLeg1.L
     m_Weight: 1
   - m_Path: Monster_Armature/Origin/body/backLeg1.L/backLeg2.L
@@ -156,19 +156,19 @@ AvatarMask:
   - m_Path: Monster_Armature/Origin/claw.L
     m_Weight: 0
   - m_Path: Monster_Armature/Origin/claw.L/claw.L_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/claw.R
     m_Weight: 0
   - m_Path: Monster_Armature/Origin/claw.R/claw.R_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/elbowPoll.L
     m_Weight: 0
   - m_Path: Monster_Armature/Origin/elbowPoll.L/elbowPoll.L_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/elbowPoll.R
     m_Weight: 0
   - m_Path: Monster_Armature/Origin/elbowPoll.R/elbowPoll.R_end
-    m_Weight: 1
+    m_Weight: 0
   - m_Path: Monster_Armature/Origin/frontFoot.L
     m_Weight: 1
   - m_Path: Monster_Armature/Origin/frontFoot.L/frontFoot.L_end

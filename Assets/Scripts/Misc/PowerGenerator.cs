@@ -10,10 +10,9 @@ public class PowerGenerator : MonoBehaviour
     [Range(1f, 100f)]
     [SerializeField] float strength;
 
-    void Start()
+    public void SetManager(FacilityManager manager)
     {
-        manager = FacilityManager.Instance;
-        manager.RegisterGenerator(this);
+        this.manager = manager;
     }
 
     public void Repair()
@@ -28,6 +27,18 @@ public class PowerGenerator : MonoBehaviour
         isFunctional = false;
         mapMarker.enabled = true;
         manager.DestroyGenerator(this);
+    }
+
+    public void EnableGen()
+    {
+        isFunctional = true;
+        mapMarker.enabled = false;
+    }
+
+    public void DisableGen()
+    {
+        isFunctional = false;
+        mapMarker.enabled = true;
     }
 
     public float Generate()

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Playables;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -10,9 +9,10 @@ using System.Collections;
 
 public class FacilityManager : MonoBehaviour
 {
-    private static FacilityManager _instance;
+    //private static FacilityManager _instance;
 
-    public static FacilityManager Instance { get { return _instance; } }
+    //public static FacilityManager Instance { get { return _instance; } }
+    private System.Random facilityRandom;
 
 
     [Header("Facility Power", order = 1)]
@@ -58,25 +58,42 @@ public class FacilityManager : MonoBehaviour
 
     private void Awake()
     {
-        if (_instance != null && _instance != this)
+        /*if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
         }
         else
         {
             _instance = this;
-        }
+        }*/
         GameManager.Instance.currentFacilityManager = this;
     }
     public void OnDisable()
     {
-        GameManager.Instance.currentLayoutGenerator = null;
+        GameManager.Instance.currentFacilityManager = null;
     }
 
     private void Start()
     {
+        string currSeed = null;
+        if (GameManager.Instance.loadedSlot != SaveSystem.SaveSlotNumber.Auto && SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed != null)
+        {
+            currSeed = SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed; 
+        }
+        else if (GameManager.Instance.currentSeed != null)
+        {
+            currSeed = GameManager.Instance.currentSeed;
+        }
+        else
+        {
+            currSeed = GameManager.GenerateRandomString();
+        }
+        facilityRandom = new System.Random(GameManager.StringToRandomInt(currSeed));
+
         currentPower = initialPower;
         GenerateGenerators();
+
+        EventBus.Instance.DoSafeToSave();
     }
 
     //Helpers to change energy for facility
@@ -84,25 +101,66 @@ public class FacilityManager : MonoBehaviour
     public void GenerateGenerators()
     {
         GameObject[] rooms = GameObject.FindGameObjectsWithTag("RoomMiddle");
+
         List<GameObject> generators = new List<GameObject>(rooms.Length);
         // int[] rotations = {0, 90, 180, 270};
 
         foreach (GameObject room in rooms)
         {
             GameObject generator = GameObject.Instantiate(generatorPrefab, room.transform);
+            PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
+            powGen.SetManager(this);
             // generator.transform.Rotate(new Vector3(0, rotations[Random.Range(0,4)], 0));
             generators.Add(generator);
+            RegisterGenerator(powGen);
 
         }
 
         while (generators.Count() > maxGenerators)
         {
-            int index = Random.Range(0, generators.Count());
+            int index = (int)RandomRange(generators.Count());
             GameObject sacrifice = generators[index];
             generators.RemoveAt(index);
-            UnregisterGenerator(sacrifice.GetComponent<PowerGenerator>());
+            UnregisterGenerator(sacrifice.GetComponentInChildren<PowerGenerator>());
             GameObject.Destroy(sacrifice);
         }
+    }
+
+    public void GenerateSavedGenerators(List<Transform> genPos, List<bool> genStatus)
+    {
+        // int[] rotations = {0, 90, 180, 270};
+        foreach (PowerGenerator gen in allGenerators)
+        {
+            gen.Destroy();
+        }
+        functionalGenerators.Clear();
+        brokenGenerators.Clear();
+        allGenerators.Clear();
+        for (int i = 0; i < genPos.Count; i++)
+        {
+            GameObject generator = GameObject.Instantiate(generatorPrefab, genPos[i]);
+            PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
+            powGen.SetManager(this);
+            allGenerators.Add(powGen);
+
+            if (genStatus[i])
+            {
+                powGen.EnableGen();
+                functionalGenerators.Add(powGen);
+            }
+            else
+            {
+                powGen.DisableGen();
+                brokenGenerators.Add(powGen);
+            }
+        }
+    }
+
+    public void SetSavedManagerData(int day, int daysOfPos, float powerLevel)
+    {
+        currentDay = day;
+        daysOfPositivePower = daysOfPos;
+        currentPower = powerLevel;
     }
 
     public bool AddFacilityPower(float amount)
@@ -330,8 +388,33 @@ public class FacilityManager : MonoBehaviour
         return(currentDay);
     }
 
+    public List<Transform> GetGeneratorTransforms()
+    {
+        List<Transform> genTransforms = new List<Transform>();
+        foreach (PowerGenerator gen in allGenerators)
+        {
+            genTransforms.Add(gen.transform);
+        }
+        return genTransforms;
+    }
+    public List<bool> GetGeneratorStatuses()
+    {
+        List<bool> genPositions = new List<bool>();
+        foreach (PowerGenerator gen in allGenerators)
+        {
+            genPositions.Add(gen.IsFunctional());
+        }
+        return genPositions;
+    }
+
     public string GetStableDay()
     {
         return($"{daysOfPositivePower}/{winningDay}");
+    }
+
+    private double RandomRange(int max, int min = 0) // min inclusive, max exclusive
+    {
+        double result = facilityRandom.NextDouble() * (max - min) + min;
+        return result;
     }
 }

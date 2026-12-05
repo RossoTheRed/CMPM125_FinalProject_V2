@@ -9,7 +9,7 @@ public class FacilityConsole : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        manager = FacilityManager.Instance;
+        manager = GameManager.Instance.currentFacilityManager;
         ui = UIManager.Instance;
         hud = HUDManager.Instance;
     }

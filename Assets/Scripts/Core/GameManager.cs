@@ -152,6 +152,8 @@ public class GameManager
             hp = player.GetComponent<PlayerStateMachine>().hp.hp,
             currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
             currentPowerLevel = currentFacilityManager.GetPower(),
+            powerGeneratorTransforms = currentFacilityManager.GetGeneratorTransforms(),
+            powerGeneratorFunctional = currentFacilityManager.GetGeneratorStatuses(),
             day = currentFacilityManager.GetDay(),
             seed = currentSeed,
             playtime = Instance.pastPlaytime + (int) Time.timeSinceLevelLoad,
@@ -198,15 +200,29 @@ public class GameManager
         };
         PlayerController.QueueLoadFromSave(playerData);
 
-        // facilityController = GetFacility();
-        // facilityController.SetPowerLevel(data.currentPowerLevel); // For when this or an equivalent exists
-        // facilityController.SetDay(data.day); // For when this or an equivalent exists
+        if (currentFacilityManager != null) 
+        {
+            currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
+            currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
+        }
+        else
+        {
+            EventBus.Instance.Register(SaveEnergyGen, EventBus.EventName.SafeToSave);
+        }
 
         Instance.pastPlaytime = data.playtime;
 
         Debug.Log($"Loaded {fileName}");
         Instance.loadedSlot = slotNum;
         //UIManager.Instance.SpecialPause();
+    }
+
+    private void SaveEnergyGen()
+    {
+        GameSaveData data = SaveSystem.LoadData(loadedSlot);
+        currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
+        currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
+        EventBus.Instance.Deregister(SaveEnergyGen, EventBus.EventName.SafeToSave);
     }
 
     public void PauseGame(bool mode)
