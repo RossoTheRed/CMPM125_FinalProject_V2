@@ -78,6 +78,7 @@ public class PlayerStateMachine : StateMachine
         Debug.Log("DEATH");
         if (!alive) return;
         alive = false;
+        GameManager.Instance.LoseGame(GameManager.LoseType.PlayerDeath);
     }
 
     public void SetMoveSpeed(float newSpeed)

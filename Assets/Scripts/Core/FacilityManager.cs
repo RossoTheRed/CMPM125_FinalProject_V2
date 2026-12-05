@@ -64,7 +64,6 @@ public class FacilityManager : MonoBehaviour
         else
         {
             _instance = this;
-            DontDestroyOnLoad(this);
         }
         GameManager.Instance.currentFacilityManager = this;
     }
@@ -114,7 +113,7 @@ public class FacilityManager : MonoBehaviour
 
     public bool RemoveFacilityPower(float amount)
     {
-        if (HasPower(amount) == false) { return(false); }
+        // if (HasPower(amount) == false) { return(false); }
         currentPower = Mathf.Clamp(currentPower - amount, 0, maxPower);
         return(true);
     }
@@ -163,6 +162,17 @@ public class FacilityManager : MonoBehaviour
         } else
         {
             return(false);
+        }
+    }
+
+    void CheckState() 
+    {
+        if (CheckWinState() == true) 
+        {
+            GameManager.Instance.WinGame();
+        } else if (CheckLoseState() == true)
+        {
+            GameManager.Instance.LoseGame(GameManager.LoseType.PowerLoss);
         }
     }
 
@@ -243,6 +253,14 @@ public class FacilityManager : MonoBehaviour
         }
     }
 
+    public void DoDailyPowerCycle() 
+    {
+        RemoveFacilityPower(dailyPowerLoss);
+
+        CalculateDailyPower();
+        AddFacilityPower(dailyPowerGain);
+    }
+
 
     public void PassDay()
     {
@@ -258,20 +276,17 @@ public class FacilityManager : MonoBehaviour
 
         yield return StartCoroutine(Fade(0f, 1f));
 
-        RemoveFacilityPower(dailyPowerLoss);
-        CalculateDailyPower();
-        AddFacilityPower(dailyPowerGain);
+        DoDailyPowerCycle();
         playerStamina.ResetStamina();
 
         currentDay++;
         if (dailyPowerGain > powerThreshold) daysOfPositivePower++;
         else if (daysOfPositivePower > 0) daysOfPositivePower = 0;
 
-        CheckWinState();
+        CheckState();
 
         HUDManager.Instance.UpdateMapInfo();
         //NEED TO DO, MOVE THE MONSTER
-        //NEED TO DO, UPDATE THE ENERGY SO THE PLAYER CAN WIN
 
 
         yield return new WaitForSecondsRealtime(1f);

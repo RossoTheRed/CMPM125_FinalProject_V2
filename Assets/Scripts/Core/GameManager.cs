@@ -223,6 +223,37 @@ public class GameManager
         // Time.timeScale = (mode == true) ? 0 : 1;
     }
 
+    public void WinGame()
+    {
+        ChangeGameState(GameState.GAMEOVER);
+        ChangeMouseMode(CursorLockMode.None);
+        SaveGame(loadedSlot);
+        SceneManager.LoadScene("WinScene");
+    }
+
+    public enum LoseType
+    {
+        PowerLoss,
+        PlayerDeath,
+    }
+
+    public void LoseGame(LoseType type)
+    {
+        ChangeGameState(GameState.GAMEOVER);
+        ChangeMouseMode(CursorLockMode.None);
+
+        switch(type)
+        {
+            case (LoseType.PowerLoss):
+                SceneManager.LoadScene("PowerLossScene");
+                break;
+
+            case (LoseType.PlayerDeath):
+                SceneManager.LoadScene("DeathScene");
+                break;
+        }
+    }
+
     public static void QuitApp()
     {
         Debug.Log("Quiting the game!");

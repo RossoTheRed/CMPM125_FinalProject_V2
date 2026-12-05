@@ -79,9 +79,7 @@ public class HUDManager : MonoBehaviour
         else
         {
             _instance = this;
-            DontDestroyOnLoad(this);
         }
-        // Dont destroy is not on the outside incase you destroy the gameobject
 
         _instance = this;
     }
