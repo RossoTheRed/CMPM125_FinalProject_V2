@@ -92,7 +92,7 @@ public class GameManager
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
         Instance.loadedSlot = selectedSlot;
-        UIManager.Instance.SpecialPause();
+        //UIManager.Instance.SpecialPause();
         quickSave = selectedSlot;
         EventBus.Instance.Register(QuickSaveGame, EventBus.EventName.ProceduralDone);
     }
@@ -205,7 +205,7 @@ public class GameManager
 
         Debug.Log($"Loaded {fileName}");
         Instance.loadedSlot = slotNum;
-        UIManager.Instance.SpecialPause();
+        //UIManager.Instance.SpecialPause();
     }
 
     public void PauseGame(bool mode)
