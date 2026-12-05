@@ -107,6 +107,7 @@ public class GameManager
     public void QuitGame()
     {
         //SaveGame(loadedSlot); // Auto save (probably should not save when leaving - chris)
+        PauseGame(false);
         ChangeGameState(GameState.MAINMENU);
         ChangeScene(MAIN_MENU_SCENE);
         ChangeMouseMode(CursorLockMode.None);

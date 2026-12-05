@@ -24,6 +24,12 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private Slider facilityEnergyGainSlider;
     [SerializeField] private TMP_Text currentPowerText;
     [SerializeField] private TMP_Text powerGainText;
+    // Really lazy solution, but we don't have the luxury of time :(
+    [SerializeField] private Slider mapFacilityEnergySlider;
+    [SerializeField] private Slider mapFacilityEnergyLossSlider;
+    [SerializeField] private Slider mapFacilityEnergyGainSlider;
+    [SerializeField] private TMP_Text mapCurrentPowerText;
+    [SerializeField] private TMP_Text mapPowerGainText;
 
     [SerializeField] private TMP_Text dayLabel;
     [SerializeField] private TMP_Text stableDayLabel;
@@ -271,6 +277,17 @@ public class HUDManager : MonoBehaviour
 
         dayLabel.text = $"Day: {facilityManager.GetDay()}";
         stableDayLabel.text = $"Days of stable power: {facilityManager.GetStableDay()}";
+
+        mapFacilityEnergySlider.maxValue = FacilityManager.maxPower;
+        mapFacilityEnergyGainSlider.maxValue = FacilityManager.maxPower;
+        mapFacilityEnergyLossSlider.maxValue = FacilityManager.maxPower;
+
+        mapFacilityEnergySlider.value = facilityManager.GetPower();
+        mapFacilityEnergyGainSlider.value = facilityManager.GetPowerGain();
+        mapFacilityEnergyLossSlider.value = facilityManager.GetPowerLoss();
+
+        mapCurrentPowerText.text = $"Facility Power: {facilityManager.GetPower()}%";
+        mapPowerGainText.text = $"Power Generation: {facilityManager.GetPowerGain() - facilityManager.GetPowerLoss()}%";
 
         repairLabel1.text = $"{facilityManager.functionalGenerators.Count} generators online | {facilityManager.brokenGenerators.Count} require attention";
         repairLabel2.text = $"{facilityManager.functionalGenerators.Count}/{facilityManager.allGenerators.Count} generators online";

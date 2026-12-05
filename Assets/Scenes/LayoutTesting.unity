@@ -150,11 +150,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HUDManager
   facilityManager: {fileID: 1957764356}
   playerManager: {fileID: 2067481330}
-  facilityEnergySlider: {fileID: 530849994}
-  facilityEnergyLossSlider: {fileID: 530849993}
-  facilityEnergyGainSlider: {fileID: 530849992}
-  currentPowerText: {fileID: 530849991}
-  powerGainText: {fileID: 530849990}
+  facilityEnergySlider: {fileID: 764659522}
+  facilityEnergyLossSlider: {fileID: 764659521}
+  facilityEnergyGainSlider: {fileID: 764659520}
+  currentPowerText: {fileID: 764659519}
+  powerGainText: {fileID: 764659518}
+  mapFacilityEnergySlider: {fileID: 530849994}
+  mapFacilityEnergyLossSlider: {fileID: 530849992}
+  mapFacilityEnergyGainSlider: {fileID: 530849992}
+  mapCurrentPowerText: {fileID: 530849991}
+  mapPowerGainText: {fileID: 530849990}
   dayLabel: {fileID: 2001206882}
   stableDayLabel: {fileID: 214863147}
   repairLabel1: {fileID: 474547161}
@@ -536,11 +541,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6482622580989102954, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6482622580989102954, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7225847908821875720, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_fontColor.b
@@ -556,15 +561,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7456884695378187375, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7456884695378187375, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 0.27
       objectReference: {fileID: 0}
     - target: {fileID: 7483160638639097967, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7516439939771028876, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
       propertyPath: m_Pivot.x
@@ -700,17 +705,6 @@ MonoBehaviour:
 --- !u!114 &530849992 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4322793745207148563, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
-  m_PrefabInstance: {fileID: 530849985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
---- !u!114 &530849993 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4276183142111304723, guid: e147542ec3583d347a4e03aa9a68b78e, type: 3}
   m_PrefabInstance: {fileID: 530849985}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -1333,6 +1327,61 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6961216978947860411, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
   m_PrefabInstance: {fileID: 764659515}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &764659518 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7799705627430926991, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
+  m_PrefabInstance: {fileID: 764659515}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &764659519 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2691131142319868550, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
+  m_PrefabInstance: {fileID: 764659515}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &764659520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7687864406625795310, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
+  m_PrefabInstance: {fileID: 764659515}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &764659521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3900255296181541651, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
+  m_PrefabInstance: {fileID: 764659515}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &764659522 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8299403475162209333, guid: 01a5f9ebfd1592e4ead9e1ed93ac6a2d, type: 3}
+  m_PrefabInstance: {fileID: 764659515}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &808111252
 GameObject:
   m_ObjectHideFlags: 0
@@ -3148,7 +3197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60956deff6b2d4543a04aaf8ef3f6d07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FacilityManager
-  currentPower: 0
+  currentPower: 43
   initialPower: 43
   dailyPowerGain: 0
   dailyPowerLoss: 25
