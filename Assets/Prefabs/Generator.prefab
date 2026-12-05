@@ -186,6 +186,8 @@ MonoBehaviour:
   infiniteUses: 0
   totalUses: 1
   remainingUses: 1
+  useStaminaCost: 0
+  chargeStaminaCost: 0.25
   holdDuration: 10
   onInteract:
     m_PersistentCalls:

@@ -5,6 +5,7 @@ using System.Collections;
 
 public class InteractableObject : MonoBehaviour
 {
+    StaminaController stamina;
     public enum InteractionMode
     {
         Pulse,
@@ -24,6 +25,10 @@ public class InteractableObject : MonoBehaviour
     [SerializeField] int remainingUses;
     bool used = false;
     bool charging = false;
+    [Range(0,100)]
+    [SerializeField] float useStaminaCost = 0f;
+    [Range(0, 100)]
+    [SerializeField] float chargeStaminaCost = 0f;
 
 
     [SerializeField] float holdDuration;
@@ -55,6 +60,8 @@ public class InteractableObject : MonoBehaviour
         }
 
         Reset();
+
+        stamina = GameObject.FindGameObjectWithTag("Player").GetComponent<StaminaController>();
     }
 
     public void Interact()
@@ -64,10 +71,15 @@ public class InteractableObject : MonoBehaviour
             switch(interactionMode)
             {
                 case(InteractionMode.Hold):
-                    if (charging == false) { StartCoroutine("ChargeInteraction"); }
+                    if (charging == false) 
+                    { 
+                        StartCoroutine("ChargeInteraction"); 
+                        stamina.Drain_Start(chargeStaminaCost, 0.1f);
+                    }
                     break;
 
                 case(InteractionMode.Pulse):
+                    if (useStaminaCost > 0 && stamina.HaveStamina(useStaminaCost) == false) break;
                     Use();
                     break;
 
@@ -103,6 +115,10 @@ public class InteractableObject : MonoBehaviour
     {
         holdProgress = 0;
         if (remainingUses > 0) { used = false; }
+        if (chargeStaminaCost > 0 && stamina != null)
+        {
+            stamina.Drain_Stop();
+        }
     }
 
     IEnumerator ChargeInteraction()
@@ -115,6 +131,9 @@ public class InteractableObject : MonoBehaviour
         if (holdProgress >= holdDuration)
         {
             Use();
+        } else if (chargeStaminaCost > 0 && stamina.HaveStamina(chargeStaminaCost) == false)
+        {
+            ResetHold();
         }
 
         charging = false;
@@ -122,6 +141,7 @@ public class InteractableObject : MonoBehaviour
 
     void Use()
     {
+        stamina.Expend(useStaminaCost);
         if (infiniteUses == false) { remainingUses -= 1; }
         ResetHold();
         used = true;

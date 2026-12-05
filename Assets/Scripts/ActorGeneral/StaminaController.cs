@@ -296,6 +296,28 @@ public class StaminaController : MonoBehaviour
         }
     }
 
+    enum LerpMode
+    {
+        Add = 1,
+        Subtract = -1,
+    }
+
+    class LerpData
+    {
+        public float value;
+        public LerpMode mode;
+    }
+
+    IEnumerator LerpMaximum(LerpData data)
+    {
+        float amount = CurrentStamina()/data.value;
+        while (CurrentMaxStamina() != data.value)
+        {
+            currMaxStamina += amount * (int) data.mode;
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
     public void Sleep()
     {
         DegradeMaximum_Stop();
