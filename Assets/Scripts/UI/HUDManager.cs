@@ -24,6 +24,12 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private Slider facilityEnergyGainSlider;
     [SerializeField] private TMP_Text currentPowerText;
     [SerializeField] private TMP_Text powerGainText;
+    // Really lazy solution, but we don't have the luxury of time :(
+    [SerializeField] private Slider mapFacilityEnergySlider;
+    [SerializeField] private Slider mapFacilityEnergyLossSlider;
+    [SerializeField] private Slider mapFacilityEnergyGainSlider;
+    [SerializeField] private TMP_Text mapCurrentPowerText;
+    [SerializeField] private TMP_Text mapPowerGainText;
 
     [SerializeField] private TMP_Text dayLabel;
     [SerializeField] private TMP_Text stableDayLabel;
@@ -42,6 +48,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private GameObject interactPrompt;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private Slider interactProgress;
+
     enum CrosshairState
     {
         Idle,
@@ -56,7 +63,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private Volume postProcessVolume;
     private LensDistortion lensDistortion;
 
-    private static float lensDistortionIntensity = -0.25f;
+    private static float lensDistortionIntensity = -0.025f;
     [SerializeField] private float lensDistortionTarget;
     [SerializeField] private float lensDistortionSpeed = 2f;
     [SerializeField] private float lensDistortionDistance;
@@ -78,22 +85,28 @@ public class HUDManager : MonoBehaviour
         else
         {
             _instance = this;
-            DontDestroyOnLoad(this);
         }
-        // Dont destroy is not on the outside incase you destroy the gameobject
 
         _instance = this;
     }
 
     void Start()
     {
-        if (postProcessVolume.profile.TryGet(out lensDistortion))
+        if (postProcessVolume != null && postProcessVolume.profile != null)
         {
-            lensDistortion.intensity.overrideState = true;
+            if (postProcessVolume.profile.TryGet(out lensDistortion))
+            {
+                lensDistortion.intensity.overrideState = true;
+                currentDistortion = lensDistortion.intensity.value;
+            }
+            else
+            {
+                Debug.LogWarning("Lens Distortion override not found on Volume Profile.");
+            }
         }
         else
         {
-            Debug.LogWarning("Lens Distortion override not found on Volume Profile.");
+            Debug.LogWarning("Post Process Volume or Profile is missing.");
         }
 
         playerInteraction = playerManager.GetComponent<PlayerInteraction>();
@@ -102,6 +115,7 @@ public class HUDManager : MonoBehaviour
 
         InitializeMeters();
         CrosshairIdleState();
+        UpdateMapInfo();
     }
 
     void Update()
@@ -263,6 +277,17 @@ public class HUDManager : MonoBehaviour
 
         dayLabel.text = $"Day: {facilityManager.GetDay()}";
         stableDayLabel.text = $"Days of stable power: {facilityManager.GetStableDay()}";
+
+        mapFacilityEnergySlider.maxValue = FacilityManager.maxPower;
+        mapFacilityEnergyGainSlider.maxValue = FacilityManager.maxPower;
+        mapFacilityEnergyLossSlider.maxValue = FacilityManager.maxPower;
+
+        mapFacilityEnergySlider.value = facilityManager.GetPower();
+        mapFacilityEnergyGainSlider.value = facilityManager.GetPowerGain();
+        mapFacilityEnergyLossSlider.value = facilityManager.GetPowerLoss();
+
+        mapCurrentPowerText.text = $"Facility Power: {facilityManager.GetPower()}%";
+        mapPowerGainText.text = $"Power Generation: {facilityManager.GetPowerGain() - facilityManager.GetPowerLoss()}%";
 
         repairLabel1.text = $"{facilityManager.functionalGenerators.Count} generators online | {facilityManager.brokenGenerators.Count} require attention";
         repairLabel2.text = $"{facilityManager.functionalGenerators.Count}/{facilityManager.allGenerators.Count} generators online";

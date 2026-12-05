@@ -4,10 +4,7 @@ using UnityEngine;
 // This exists so the buttons can get the current instance of the managers, since they might get destroyed
 public class MenuButton : MonoBehaviour
 {
-    void Start()
-    {
-
-    }
+    private bool isSleeping = false;
 
     public void ChangeMenu(string menuKey)
     {
@@ -41,6 +38,11 @@ public class MenuButton : MonoBehaviour
     public void StartNextDay()
     {
         UIManager.Instance.StartNextDay();
+    }
+
+    public void Unpause()
+    {
+        UIManager.Instance.Pause();
     }
 }
 

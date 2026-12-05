@@ -2,8 +2,10 @@ using UnityEngine;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 using Random = UnityEngine.Random;
+using System.Collections;
 
 public class FacilityManager : MonoBehaviour
 {
@@ -44,6 +46,11 @@ public class FacilityManager : MonoBehaviour
     [SerializeField] int daysOfPositivePower = 0;
     [Min(2)]
     public int winningDay = 5;
+    [SerializeField] private Image fadeImage;
+    [SerializeField] private float fadeDuration = 1f;
+    private bool isSleeping = false;
+    [SerializeField] private StaminaController playerStamina;
+    [SerializeField] private EnemyBlackboard enemyBlackboard;
 
     [Header("")]
     [Range(-1, 1)]
@@ -58,7 +65,6 @@ public class FacilityManager : MonoBehaviour
         else
         {
             _instance = this;
-            DontDestroyOnLoad(this);
         }
         GameManager.Instance.currentFacilityManager = this;
     }
@@ -160,7 +166,7 @@ public class FacilityManager : MonoBehaviour
 
     public bool RemoveFacilityPower(float amount)
     {
-        if (HasPower(amount) == false) { return(false); }
+        // if (HasPower(amount) == false) { return(false); }
         currentPower = Mathf.Clamp(currentPower - amount, 0, maxPower);
         return(true);
     }
@@ -209,6 +215,17 @@ public class FacilityManager : MonoBehaviour
         } else
         {
             return(false);
+        }
+    }
+
+    void CheckState() 
+    {
+        if (CheckWinState() == true) 
+        {
+            GameManager.Instance.WinGame();
+        } else if (CheckLoseState() == true)
+        {
+            GameManager.Instance.LoseGame(GameManager.LoseType.PowerLoss);
         }
     }
 
@@ -289,19 +306,76 @@ public class FacilityManager : MonoBehaviour
         }
     }
 
-
-    public void PassDay()
-    {  
+    public void DoDailyPowerCycle() 
+    {
         RemoveFacilityPower(dailyPowerLoss);
+
         CalculateDailyPower();
         AddFacilityPower(dailyPowerGain);
+    }
+
+
+    public void PassDay()
+    {
+        if (!isSleeping)
+        {
+            StartCoroutine(SleepRoutine());
+        }
+    }
+
+    private IEnumerator SleepRoutine()
+    {
+        isSleeping = true;
+
+        yield return StartCoroutine(Fade(0f, 1f));
+
+        DoDailyPowerCycle();
+        playerStamina.ResetStamina();
 
         currentDay++;
-        if (dailyPowerGain > powerThreshold) daysOfPositivePower++; 
+        if (dailyPowerGain > powerThreshold) daysOfPositivePower++;
         else if (daysOfPositivePower > 0) daysOfPositivePower = 0;
 
-        CheckWinState();
+        CheckState();
+
+        HUDManager.Instance.UpdateMapInfo();
+
+        enemyBlackboard.SetRandomEnemyPosition();
+        
+        //NEED TO DO, UPDATE THE ENERGY SO THE PLAYER CAN WIN
+
+        yield return new WaitForSecondsRealtime(1f);
+        yield return StartCoroutine(Fade(1f, 0f));
+        isSleeping = false;
     }
+
+    private IEnumerator Fade(float startAlpha, float endAlpha)
+    {
+        float elapsed = 0f;
+
+        Color color = fadeImage.color;
+        color.a = startAlpha;
+        fadeImage.color = color;
+
+        fadeImage.raycastTarget = true;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            color.a = Mathf.Lerp(startAlpha, endAlpha, elapsed / fadeDuration);
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        color.a = endAlpha;
+        fadeImage.color = color;
+
+        fadeImage.raycastTarget = endAlpha > 0f;
+    }
+
+
 
     public int GetDay()
     {
