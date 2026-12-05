@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 using PSM = PlayerStateMachine;
@@ -30,6 +31,11 @@ public class IdleState : StateComponent<PlayerStateMachine>
     // This is called every frame you stay in this state
     public override void Update(float dt)
     {
+        Vector3 horizVel = new Vector3(stateMachine.GetPlayerSpeed().x, 0f, stateMachine.GetPlayerSpeed().z);
+        float speed = horizVel.magnitude;
+        //Debug.Log(speed);
+        if (speed>0.1f || inputChecker.moveKeys.IsPressed())
+            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 0.8f, 0.4f);
         if (inputChecker.sprintKey.WasPressedThisFrame())
         {
             stateMachine.TransitionState(PSM.StateId.Sprint);
@@ -42,7 +48,6 @@ public class IdleState : StateComponent<PlayerStateMachine>
     // This is called every physics update you stay in this state
     public override void FixedUpdate(float dt)
     {
-        if (stateMachine.rigidBody.linearVelocity.magnitude>0.1f)
-            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 1.75f);
+        
     }
 }

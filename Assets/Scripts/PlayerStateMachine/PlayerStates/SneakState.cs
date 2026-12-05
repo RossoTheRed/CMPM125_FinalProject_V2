@@ -27,6 +27,11 @@ public class SneakState : StateComponent<PlayerStateMachine>
 
     public override void Update(float dt)
     {
+        Vector3 horizVel = new Vector3(stateMachine.GetPlayerSpeed().x, 0f, stateMachine.GetPlayerSpeed().z);
+        float speed = horizVel.magnitude;
+        //Debug.Log(speed);
+        if (speed>0.1f || inputChecker.moveKeys.IsPressed())
+            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 0.6f, 0.5f);
         exitCond1 = (inputChecker.crouchKey.IsPressed() == false && stateMachine.playerController.isCramped == false);
         exitCond2 = stateMachine.playerController.isGrounded == false; // Temporarily disregard because crouching currently puts the play in the air
 
@@ -37,7 +42,6 @@ public class SneakState : StateComponent<PlayerStateMachine>
     }
     public override void FixedUpdate(float dt)
     {
-        if (stateMachine.rigidBody.linearVelocity.magnitude>0.1f)
-            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 1.5f);
+        
     }
 }

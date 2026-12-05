@@ -105,4 +105,9 @@ public class PlayerStateMachine : StateMachine
             SetMoveSpeed((float) data.moveSpeed);
         }
     }
+
+    public Vector3 GetPlayerSpeed()
+    {
+        return playerController.GetCharacterSpeedIfGrounded();
+    }
 }

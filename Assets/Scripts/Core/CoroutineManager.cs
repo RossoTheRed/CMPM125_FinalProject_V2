@@ -12,7 +12,7 @@ public class CoroutineManager : MonoBehaviour
         if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
-            Debug.LogWarning("Multiple CoroutineManager scripts. Bad!");
+            //Debug.LogWarning("Multiple CoroutineManager scripts. Bad!");
         }
         else
         {

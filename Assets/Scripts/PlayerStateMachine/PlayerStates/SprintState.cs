@@ -28,6 +28,13 @@ public class SprintState : StateComponent<PlayerStateMachine>
     }
     public override void Update(float dt)
     {
+        Vector3 horizVel = new Vector3(stateMachine.GetPlayerSpeed().x, 0f, stateMachine.GetPlayerSpeed().z);
+        float speed = horizVel.magnitude;
+        //Debug.Log(speed);
+        if (speed>0.1f || inputChecker.moveKeys.IsPressed()) {
+            
+            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 1f, 0.3f);
+        }
         if (inputChecker.sprintKey.IsPressed() == false || staminaController.HaveStamina(stamDrainAmount) == false)
         {
             stateMachine.TransitionState(PSM.StateId.Idle);
@@ -43,7 +50,6 @@ public class SprintState : StateComponent<PlayerStateMachine>
     }
     public override void FixedUpdate(float dt)
     {
-        if (stateMachine.rigidBody.linearVelocity.magnitude>0.1f)
-            AudioManager.Instance.PlayTrackedPlayerSFX(AudioManager.Instance.GetAudioLibrary().sfxClips["MetalFootstep"], 2f);
+        
     }
 }

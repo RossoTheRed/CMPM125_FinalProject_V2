@@ -186,10 +186,10 @@ public class EnemyFSM : StateMachine
             //QueryTriggerInteraction.Ignore
         );
 
-        Debug.Log($"[HitCheck] origin={hitOrigin?.name}, mask={enemyBlackboard?.enemyDirectorFSM?.targetMask.value}, hits={hitCount}");
+        //Debug.Log($"[HitCheck] origin={hitOrigin?.name}, mask={enemyBlackboard?.enemyDirectorFSM?.targetMask.value}, hits={hitCount}");
         for (int i = 0; i < hitCount; i++)
         {
-            Debug.Log($"[HitCheck] hit #{i}: {_hitBuffer[i].name} (root={_hitBuffer[i].transform.root.name})");
+            //Debug.Log($"[HitCheck] hit #{i}: {_hitBuffer[i].name} (root={_hitBuffer[i].transform.root.name})");
         }
 
         // can ignore this for now
@@ -221,7 +221,7 @@ public class EnemyFSM : StateMachine
 
     public Status SetNavTargetPosition(Vector3 newTargetPos)
     {
-        Debug.Log($"Agent Update Pos: {navAgent.updatePosition} | Start Vel: {sourceRB.linearVelocity}");
+        //Debug.Log($"Agent Update Pos: {navAgent.updatePosition} | Start Vel: {sourceRB.linearVelocity}");
         Vector3 newPos = Vector3.zero;
         // Checks if we should get a new target position
         navAgent.nextPosition = sourceRB.position;
@@ -259,7 +259,7 @@ public class EnemyFSM : StateMachine
         // check if we are there yet, incase we want to remove current target position
         if (!navAgent.pathPending && navAgent.remainingDistance <= navAgent.stoppingDistance)
         {
-            Debug.Log("Set Nav Target Pos: Reached");
+            //Debug.Log("Set Nav Target Pos: Reached");
             DisableNavAgent();
             return Status.BH_SUCCESS;
         }
@@ -273,20 +273,20 @@ public class EnemyFSM : StateMachine
             // might move this to acceleration - chris
             Vector3 targetVelocity = desiredVelocity;
             Vector3 velocityDiff = targetVelocity - sourceRB.linearVelocity;
-            Debug.Log($"Linear Velocity Change: {velocityDiff.normalized * maxAccel}");  
-            Debug.Log(sourceRB);   
-            Debug.Log($"maxAccel: {maxAccel} | fixedDeltaTime: {Time.fixedDeltaTime} | step: {maxAccel * Time.fixedDeltaTime}");
+            //Debug.Log($"Linear Velocity Change: {velocityDiff.normalized * maxAccel}");  
+            //Debug.Log(sourceRB);   
+            //Debug.Log($"maxAccel: {maxAccel} | fixedDeltaTime: {Time.fixedDeltaTime} | step: {maxAccel * Time.fixedDeltaTime}");
             sourceRB.AddForce(velocityDiff.normalized * maxAccel, ForceMode.Force);
         }
         else
         {
-            Debug.Log("Set Nav Target Pos: No Direction");
+            //Debug.Log("Set Nav Target Pos: No Direction");
             Vector3 targetVelocity = Vector3.zero;
             Vector3 velocityDiff = targetVelocity - sourceRB.linearVelocity;   
             sourceRB.AddForce(velocityDiff.normalized * maxAccel, ForceMode.Force);
             //sourceRB.linearVelocity = Vector3.MoveTowards(sourceRB.linearVelocity, Vector3.zero, maxAccel * Time.fixedDeltaTime);
         }
-        Debug.Log("Set Nav Target Pos: Moving");
+        //Debug.Log("Set Nav Target Pos: Moving");
         navAgent.nextPosition = sourceRB.position;
 
         // THis will make sure the nav agent is uptodate with the enemy position dont think we need to remake nav mesh
@@ -296,7 +296,7 @@ public class EnemyFSM : StateMachine
             //navAgent.enabled = true;
         }*/
         //navAgent.Warp(sourceRB.position);
-        Debug.Log($"Desired: {desiredVelocity} | Current Vel: {sourceRB.linearVelocity} | Kinematic: {sourceRB.isKinematic} | Constraints: {sourceRB.constraints}");
+        //Debug.Log($"Desired: {desiredVelocity} | Current Vel: {sourceRB.linearVelocity} | Kinematic: {sourceRB.isKinematic} | Constraints: {sourceRB.constraints}");
         // This could be potential for bug, since right now its succcess
         return Status.BH_SUCCESS; 
         
@@ -325,7 +325,7 @@ public class EnemyFSM : StateMachine
         Vector3 horizontalVel = new Vector3(sourceRB.linearVelocity.x, 0f, sourceRB.linearVelocity.z);
         float speed = horizontalVel.magnitude;
         UpdateWalkAnimation(speed);
-        Debug.Log(speed);
+        //Debug.Log(speed);
 
         bool nextWalking = _isWalking;
         if (!_isWalking && speed >= WalkStartSpeed)
