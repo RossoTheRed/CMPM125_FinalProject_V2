@@ -2147,10 +2147,12 @@ MonoBehaviour:
   allGenerators: []
   functionalGenerators: []
   brokenGenerators: []
+  generatorPrefab: {fileID: 0}
+  maxGenerators: 6
   currentDay: 1
   daysOfPositivePower: 0
   winningDay: 5
-  win: 0
+  winState: 0
 --- !u!4 &1024664648
 Transform:
   m_ObjectHideFlags: 0
@@ -2766,9 +2768,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HUDManager
   facilityManager: {fileID: 1024664647}
   playerManager: {fileID: 0}
+  facilityEnergySlider: {fileID: 1901155162}
+  facilityEnergyLossSlider: {fileID: 0}
+  facilityEnergyGainSlider: {fileID: 0}
+  currentPowerText: {fileID: 0}
+  powerGainText: {fileID: 0}
+  dayLabel: {fileID: 0}
+  stableDayLabel: {fileID: 0}
+  repairLabel1: {fileID: 0}
+  repairLabel2: {fileID: 0}
+  missionLabel: {fileID: 0}
   playerCurrentEnergySlider: {fileID: 0}
   playerMaxEnergySlider: {fileID: 0}
-  facilityEnergySlider: {fileID: 1901155162}
   crosshair: {fileID: 0}
   interactPrompt: {fileID: 0}
   promptText: {fileID: 0}
@@ -3690,7 +3701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.8155825
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalRotation.x
@@ -3698,7 +3709,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.57864076
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalRotation.z
@@ -3710,12 +3721,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 70.71
       objectReference: {fileID: 0}
     - target: {fileID: 1302094083582853641, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4688577855832515867, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
+      propertyPath: m_TargetTexture
+      value: 
+      objectReference: {fileID: 8400000, guid: 3221ab6c985855c41be318972db8eda7, type: 2}
     - target: {fileID: 8580907051680871371, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_Name
       value: Player
