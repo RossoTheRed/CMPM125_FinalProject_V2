@@ -139,7 +139,10 @@ public class GameManager
         return (int)total;
     }
 
-
+    /// <summary>
+    /// Saves the game on the given slot. If no slot is provided, it defaults to the current slot.
+    /// </summary>
+    /// <param name="slotNum"></param>
     public void SaveGame(SaveSystem.SaveSlotNumber slotNum)
     {
         Debug.Log($"Saving the game to slot {slotNum}");
@@ -161,6 +164,11 @@ public class GameManager
         };
 
         SaveSystem.SaveData(data, $"SaveData_{slotNum}");
+    }
+
+    public void SaveGame()
+    {
+        SaveGame(loadedSlot);
     }
 
     public void NewSaveFile(SaveSystem.SaveSlotNumber slotNum)

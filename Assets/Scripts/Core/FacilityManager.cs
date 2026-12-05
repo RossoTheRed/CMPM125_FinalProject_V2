@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 using Random = UnityEngine.Random;
 using System.Collections;
+using Unity.Mathematics;
 
 public class FacilityManager : MonoBehaviour
 {
@@ -126,7 +127,7 @@ public class FacilityManager : MonoBehaviour
         }
     }
 
-    public void GenerateSavedGenerators(List<Transform> genPos, List<bool> genStatus)
+    public void GenerateSavedGenerators(List<float[]> genPos, List<bool> genStatus)
     {
         // int[] rotations = {0, 90, 180, 270};
         foreach (PowerGenerator gen in allGenerators)
@@ -138,7 +139,9 @@ public class FacilityManager : MonoBehaviour
         allGenerators.Clear();
         for (int i = 0; i < genPos.Count; i++)
         {
-            GameObject generator = GameObject.Instantiate(generatorPrefab, genPos[i]);
+            GameObject generator = GameObject.Instantiate(generatorPrefab);
+            Vector3 genPosVector = new Vector3(genPos[i][0], genPos[i][1], genPos[i][2]);
+            generator.transform.position = genPosVector;
             PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
             powGen.SetManager(this);
             allGenerators.Add(powGen);
@@ -347,8 +350,8 @@ public class FacilityManager : MonoBehaviour
         HUDManager.Instance.UpdateMapInfo();
 
         enemyBlackboard.SetRandomEnemyPosition();
-        
-        //NEED TO DO, UPDATE THE ENERGY SO THE PLAYER CAN WIN
+
+        GameManager.Instance.SaveGame();
 
         yield return new WaitForSecondsRealtime(1f);
         yield return StartCoroutine(Fade(1f, 0f));
@@ -388,12 +391,12 @@ public class FacilityManager : MonoBehaviour
         return(currentDay);
     }
 
-    public List<Transform> GetGeneratorTransforms()
+    public List<float[]> GetGeneratorTransforms()
     {
-        List<Transform> genTransforms = new List<Transform>();
+        List<float[]> genTransforms = new List<float[]>();
         foreach (PowerGenerator gen in allGenerators)
         {
-            genTransforms.Add(gen.transform);
+            genTransforms.Add(SaveSystem.GetSerializeableVector(gen.transform.position));
         }
         return genTransforms;
     }

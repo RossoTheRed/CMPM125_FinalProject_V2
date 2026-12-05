@@ -19,7 +19,7 @@ public class GameSaveData
     // Facility Data
     public int day;
     public float currentPowerLevel;
-    public List<Transform> powerGeneratorTransforms; // positions 
+    public List<float[]> powerGeneratorTransforms; // positions 
     public List<bool> powerGeneratorFunctional;// active or not
     public int daysOfPositivePower;
     // public float scrapMetal;
