@@ -4,6 +4,7 @@ using System.Linq;
 using System;
 using UnityEngine;
 using Unity.VisualScripting;
+using NUnit.Framework;
 
 public class ProceduralAmbientManager : MonoBehaviour
 {    
@@ -33,6 +34,7 @@ public class ProceduralAmbientManager : MonoBehaviour
     private float nextAmbientTime;
     private float randomResetSec = 0f;
     private float totalWeight = 0.0f;
+    private bool hasBeenEnabled = false;
     // Audio Storage
     private List<AmbientEvent> ambientEvents;
     private void Awake()
@@ -46,9 +48,21 @@ public class ProceduralAmbientManager : MonoBehaviour
     {
         AudioLibrary audioLibrary = AudioManager.Instance.GetAudioLibrary();
         //audioLibrary.shortProceduralClips.Count;
-        GameManager.Instance.currentSeed = GameManager.StringToRandomInt(GameManager.GenerateRandomString());
-
-        audioRandom = new System.Random(GameManager.Instance.currentSeed);
+        
+        string currSeed = null;
+        if (GameManager.Instance.loadedSlot != SaveSystem.SaveSlotNumber.Auto && SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed != null)
+        {
+            currSeed = SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed; 
+        }
+        else if (GameManager.Instance.currentSeed != null)
+        {
+            currSeed = GameManager.Instance.currentSeed;
+        }
+        else
+        {
+            currSeed = GameManager.GenerateRandomString();
+        }
+        audioRandom = new System.Random(GameManager.StringToRandomInt(currSeed));
         Debug.Log($"Game Seed: {GameManager.Instance.currentSeed}");
 
 
@@ -60,6 +74,7 @@ public class ProceduralAmbientManager : MonoBehaviour
         ambientEvents.AddRange(audioLibrary.shortProceduralClips);
         ambientEvents.AddRange(audioLibrary.longProceduralClips);
         ambientEvents.ForEach(ambientEvent => {totalWeight += ambientEvent.GetChance();});
+        hasBeenEnabled = true;
 
         Debug.Log("ProceduralAmbientManager initialized");
     }
@@ -125,6 +140,41 @@ public class ProceduralAmbientManager : MonoBehaviour
         activeFade = null;
         isFadeRunning = false;
     }
+    public void OnEnable()
+    {
+        if (hasBeenEnabled == true) return;
+        if (AudioManager.Instance == null) return;
+        AudioLibrary audioLibrary = AudioManager.Instance.GetAudioLibrary();
+        //audioLibrary.shortProceduralClips.Count;
+        
+        string currSeed = null;
+        if (GameManager.Instance.loadedSlot != SaveSystem.SaveSlotNumber.Auto && SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed != null)
+        {
+            currSeed = SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed; 
+        }
+        else if (GameManager.Instance.currentSeed != null)
+        {
+            currSeed = GameManager.Instance.currentSeed;
+        }
+        else
+        {
+            currSeed = GameManager.GenerateRandomString();
+        }
+        audioRandom = new System.Random(GameManager.StringToRandomInt(currSeed));
+        Debug.Log($"Game Seed: {GameManager.Instance.currentSeed}");
+
+
+        // Setup main ambiance
+        AudioManager.Instance.PlayAmbience(audioLibrary.ambienceClips[ambienceClipName], ambienceVolume);
+        
+        int newCount = audioLibrary.shortProceduralClips.Count + audioLibrary.longProceduralClips.Count;
+        ambientEvents = new List<AmbientEvent>(newCount);
+        ambientEvents.AddRange(audioLibrary.shortProceduralClips);
+        ambientEvents.AddRange(audioLibrary.longProceduralClips);
+        ambientEvents.ForEach(ambientEvent => {totalWeight += ambientEvent.GetChance();});
+        hasBeenEnabled = false;
+        Debug.Log("ProceduralAmbientManager restarted");
+    }
     public void OnDisable()
     {
         //Debug.Log("Stop Audio Loop");
@@ -135,6 +185,8 @@ public class ProceduralAmbientManager : MonoBehaviour
 
         StopLoop();
         StopFade();
+
+        hasBeenEnabled = false;
     }
 
     // Audioloop

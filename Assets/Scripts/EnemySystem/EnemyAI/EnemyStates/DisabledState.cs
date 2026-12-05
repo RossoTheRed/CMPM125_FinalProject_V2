@@ -1,39 +1,34 @@
+using EnemyBT.Tree;
 
 namespace EnemyStates {
 
 public class DisabledState : StateComponent<EnemyFSM>
 {
-    private Behavior behaviorTreeRoot = null;
-    public DisabledState(Behavior root, EnemyFSM machine) : base(machine)
+    private EnemyBaseBT behaviorTree;
+    public DisabledState(EnemyBaseBT bt, EnemyFSM machine) : base(machine)
     {
-        Initialize(root);
+        //behaviorTree = bt;
+        //behaviorTree.OnInitialize();
     }
 
-    // Initialize 
-    // Will start up the enemy behavior tree if one exists
-    public void Initialize(Behavior root)
-    {
-        behaviorTreeRoot = root;
-        if (behaviorTreeRoot != null) behaviorTreeRoot.OnInitialize();
-
-    }
     public override void Enter(StateComponent previousState)
     {
-        if (behaviorTreeRoot != null) behaviorTreeRoot.OnInitialize();
+        //behaviorTree.OnInitialize();
     }
     public override void Exit(StateComponent nextState) {}
     public override void Update(float dt)
     {
-        if (behaviorTreeRoot != null && !behaviorTreeRoot.IsTerminated())
-        {
-            behaviorTreeRoot.Tick();
-        }
+        //behaviorTree.Tick();
     }
     public override void FixedUpdate(float dt)
     {
-        if (behaviorTreeRoot != null) behaviorTreeRoot.FixedTick();
+        if (GameManager.Instance.state != GameManager.GameState.PAUSE) ChangeState(EnemyFSM.StateId.Patrol);
+        //Debug.Log("EnemyFSM: Patrol State");
+        if (stateMachine.sourceRB.linearVelocity.magnitude>0.1f)
+            AudioManager.Instance.PlayTrackedEnemySFX(AudioManager.Instance.GetAudioLibrary().sfxClips["CreatureWalk"], 0.75f);
+        stateMachine.UpdateLocomotionAnimation();
+        //behaviorTree.FixedTick();
     }
-
 
 }
 

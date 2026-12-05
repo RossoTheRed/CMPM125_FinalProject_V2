@@ -23,6 +23,7 @@ public class PatrolState : StateComponent<EnemyFSM>
     }
     public override void FixedUpdate(float dt)
     {
+        if (GameManager.Instance.state == GameManager.GameState.PAUSE) ChangeState(EnemyFSM.StateId.Disabled);
         //Debug.Log("EnemyFSM: Patrol State");
         if (stateMachine.sourceRB.linearVelocity.magnitude>0.1f)
             AudioManager.Instance.PlayTrackedEnemySFX(AudioManager.Instance.GetAudioLibrary().sfxClips["CreatureWalk"], 0.75f);

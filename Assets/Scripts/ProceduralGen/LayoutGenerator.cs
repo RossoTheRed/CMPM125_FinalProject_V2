@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -46,18 +47,66 @@ public class LayoutGenerator : MonoBehaviour
         Vector2Int.left
     };
 
+    private System.Random layoutRandom; 
+
     [SerializeField] private int layoutSeed = 0;
+
+    public void Awake()
+    {
+        GameManager.Instance.currentLayoutGenerator = this;
+    }
+    public void OnDisable()
+    {
+        GameManager.Instance.currentLayoutGenerator = null;
+    }
 
     private void Start()
     {
-        GenerateLayout(layoutSeed); //CHANGE LATER. FOR TESTING PURPOSES, IN FUTURE THIS CALL WILL HAPPEN WHEN GENERATION IS NEEDED, NOT ON SCENE START
+        //string currentSeed = GameManager.GenerateRandomString();
+        if (GameManager.Instance.loadedSlot != SaveSystem.SaveSlotNumber.Auto && SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed != null)
+        {
+            GenerateLayout(SaveSystem.LoadData(GameManager.Instance.loadedSlot).seed); //CHANGE LATER. FOR TESTING PURPOSES, IN FUTURE THIS CALL WILL HAPPEN WHEN GENERATION IS NEEDED, NOT ON SCENE START
+        }
+        else if (GameManager.Instance.currentSeed != null)
+        {
+            GenerateLayout(GameManager.Instance.currentSeed);
+        }
+        else 
+        {
+            Debug.Log("Did not generate off save");
+            GenerateLayout(); //CHANGE LATER. FOR TESTING PURPOSES, IN FUTURE THIS CALL WILL HAPPEN WHEN GENERATION IS NEEDED, NOT ON SCENE START
+        }
     }
 
-    private void GenerateLayout(int seed)
+    private double RandomRange(int max, int min = 0) // min inclusive, max exclusive
     {
-        if (seed != 0) //If there is a seed, generate the layout based off of it
+        double result = layoutRandom.NextDouble() * (max - min) + min;
+        return result;
+    }
+
+    private void GenerateLayout(string seed = null)
+    {
+
+
+        if (seed == null) // if there is no seed, generate a seed for game manager and continue
         {
-            Random.InitState(seed);
+            string currentSeed = GameManager.GenerateRandomString();
+            seed = currentSeed;
+            GameManager.Instance.currentSeed = currentSeed;
+            int randomSeed = GameManager.StringToRandomInt(currentSeed);
+
+            layoutRandom = new System.Random(randomSeed);
+            layoutSeed = randomSeed;
+        }
+        else // there exists a seed already, so use that seed
+        {
+            string currentSeed = seed;
+            seed = currentSeed;
+            GameManager.Instance.currentSeed = currentSeed;
+            int randomSeed = GameManager.StringToRandomInt(currentSeed);
+
+            layoutRandom = new System.Random(randomSeed);
+            layoutSeed = randomSeed;
         }
         
         CreateGrid();
@@ -219,7 +268,8 @@ public class LayoutGenerator : MonoBehaviour
             }
 
             // Randomly select a room design.
-            RoomData selectedRoom = availableRooms[Random.Range(0, availableRooms.Count)];
+            int randomInt = (int)RandomRange(availableRooms.Count);
+            RoomData selectedRoom = availableRooms[randomInt];
 
             if (selectedRoom == null)
             {
@@ -233,7 +283,8 @@ public class LayoutGenerator : MonoBehaviour
             }
 
             // Randomly select a position where the room's entire design fits inside the main grid.
-            Vector2Int randomPosition = new Vector2Int(Random.Range(0, gridWidth - selectedRoom.width + 1), Random.Range(0, gridHeight - selectedRoom.height + 1));
+            randomInt = (int)RandomRange(availableRooms.Count);
+            Vector2Int randomPosition = new Vector2Int((int)RandomRange(gridWidth - selectedRoom.width + 1), (int)RandomRange(gridHeight - selectedRoom.height + 1));
 
             // Attempt placement.
             if (TryPlaceRoom(selectedRoom, randomPosition))
@@ -484,8 +535,8 @@ public class LayoutGenerator : MonoBehaviour
             if (hallwayNetworks.Count < 2) break;
 
             // Pick two different networks at random.
-            int firstIndex = Random.Range(0, hallwayNetworks.Count);
-            int secondIndex = Random.Range(0, hallwayNetworks.Count - 1);
+            int firstIndex = (int)RandomRange(hallwayNetworks.Count);
+            int secondIndex = (int)RandomRange(hallwayNetworks.Count-1);
 
             if (secondIndex >= firstIndex) secondIndex++;
 

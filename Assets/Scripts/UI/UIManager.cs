@@ -44,7 +44,7 @@ public class UIManager : MonoBehaviour
 
     void Update()
     {
-        if (pauseButton.WasPressedThisFrame())
+        if (pauseButton.WasPressedThisFrame() && currentMenu != "Map" && currentMenu != "Console")
         {
             Pause();
         }
@@ -92,6 +92,11 @@ public class UIManager : MonoBehaviour
         DisableMenu(currentMenu);
         EnableMenu(to);
         currentMenu = to;
+    }
+
+    public void StartNextDay()
+    {
+        // reloads the menu somewhat
     }
 
     public void Pause()

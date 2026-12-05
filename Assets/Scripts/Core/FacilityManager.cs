@@ -60,6 +60,11 @@ public class FacilityManager : MonoBehaviour
             _instance = this;
             DontDestroyOnLoad(this);
         }
+        GameManager.Instance.currentFacilityManager = this;
+    }
+    public void OnDisable()
+    {
+        GameManager.Instance.currentLayoutGenerator = null;
     }
 
     private void Start()

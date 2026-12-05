@@ -66,7 +66,7 @@ public class GameManager
     }
 
     public GameState state;
-    public int currentSeed;
+    public string currentSeed;
 
     // Note switch this initialization to be based on saved data
     //public OptionsData gameOptionsData = SaveSystem.GetOptions();
@@ -75,7 +75,11 @@ public class GameManager
 
 
     // place for any managers
+    public LayoutGenerator currentLayoutGenerator; 
+    public FacilityManager currentFacilityManager;
 
+    // Quick save, only for new game
+    public SaveSystem.SaveSlotNumber quickSave;
 
     public GameManager()
     {
@@ -84,18 +88,35 @@ public class GameManager
     public void NewGame(SaveSystem.SaveSlotNumber selectedSlot)
     {
         Debug.Log("Starting new game...");
+        currentSeed = GenerateRandomString();
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         NewSaveFile(selectedSlot);
         Instance.loadedSlot = selectedSlot;
         UIManager.Instance.SpecialPause();
+        quickSave = selectedSlot;
+        EventBus.Instance.Register(QuickSaveGame, EventBus.EventName.ProceduralDone);
+    }
+    public void QuickSaveGame()
+    {
+        SaveGame(quickSave);
+        Debug.Log("quick save");
+        quickSave = SaveSystem.SaveSlotNumber.Auto;
+        EventBus.Instance.Deregister(QuickSaveGame, EventBus.EventName.ProceduralDone);
     }
 
     public void QuitGame()
     {
-        SaveGame(loadedSlot); // Auto save
+        //SaveGame(loadedSlot); // Auto save (probably should not save when leaving - chris)
         ChangeGameState(GameState.MAINMENU);
         ChangeScene(MAIN_MENU_SCENE);
         ChangeMouseMode(CursorLockMode.None);
+    }
+
+    public void StartNextDay()
+    {
+        SaveGame(loadedSlot); // Auto save (probably should not save when leaving - chris)
+        GameSaveData data = SaveSystem.LoadData(loadedSlot);
+        data.day+=1;
     }
 
     public static string GenerateRandomString()
@@ -127,9 +148,11 @@ public class GameManager
         GameSaveData data = new GameSaveData {
             position = SaveSystem.GetSerializeableVector(player.transform.position),
             rotation = SaveSystem.GetSerializeableVector(player.transform.localEulerAngles),
+            hp = player.GetComponent<PlayerStateMachine>().hp.hp,
             currentMaxStamina = player.GetComponent<StaminaController>().CurrentMaxStamina(),
-            // currentPowerLevel = facilityController.CurrentPowerLevel(),
-            // day = facilityController.CurrentDay(),
+            currentPowerLevel = currentFacilityManager.GetPower(),
+            day = currentFacilityManager.GetDay(),
+            seed = currentSeed,
             playtime = Instance.pastPlaytime + (int) Time.timeSinceLevelLoad,
             date = System.DateTime.Now.ToString("d"),
         };
@@ -165,7 +188,7 @@ public class GameManager
 
         ChangeScene(MAIN_GAMEPLAY_SCENE);
         Debug.Log($"Loading {fileName}...");
-
+        currentSeed = data.seed;
 
         PlayerController.PlayerDataParams playerData = new PlayerController.PlayerDataParams {
           position = new Vector3(data.position[0], data.position[1], data.position[2]),
