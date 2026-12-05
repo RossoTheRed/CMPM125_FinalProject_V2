@@ -106,20 +106,7 @@ public class EnemyBlackboard : MonoBehaviour
         int countTries = 10;
         while (countTries >0) {
         navMeshSurface.BuildNavMesh();
-        if (NavMesh.SamplePosition(newPos, out NavMeshHit hit, 3f, NavMesh.AllAreas))
-        {
-            //enemyFSM.navAgent.enabled = true;
-            enemyFSM.navAgent.Warp(hit.position);
-            enemyFSM.navAgent.SetDestination(newPos);
-            enemyFSM.navAgent.enabled = true;
-            enemyFSM.gameObject.transform.position = hit.position;
-            enemyFSM.gameObject.transform.SetPositionAndRotation(hit.position, enemyFSM.gameObject.transform.rotation);
-        }
-        else
-        {
-            enemyFSM.gameObject.transform.position = newPos;
-            enemyFSM.gameObject.transform.SetPositionAndRotation(newPos, enemyFSM.gameObject.transform.rotation);
-        }
+        SetRandomEnemyPosition();
         countTries-=1;
         if (enemyFSM.navAgent.isOnNavMesh) countTries = 0;
         }
@@ -217,4 +204,25 @@ public class EnemyBlackboard : MonoBehaviour
         return maxDFSRandStep;
     }
     
+
+    /// 
+    public void SetRandomEnemyPosition()
+    {
+        Vector3 newPos = Vector3.zero;
+        newPos = GridSolver.GridToPosition(layoutGenerator.importantRooms[Random.Range(0, layoutGenerator.importantRooms.Count)].position, GameManager.Instance.bottomLeftCornerGridPosition, GetRoomSize());
+        if (NavMesh.SamplePosition(newPos, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            //enemyFSM.navAgent.enabled = true;
+            enemyFSM.navAgent.Warp(hit.position);
+            enemyFSM.navAgent.SetDestination(newPos);
+            enemyFSM.navAgent.enabled = true;
+            enemyFSM.gameObject.transform.position = hit.position;
+            enemyFSM.gameObject.transform.SetPositionAndRotation(hit.position, enemyFSM.gameObject.transform.rotation);
+        }
+        else
+        {
+            enemyFSM.gameObject.transform.position = newPos;
+            enemyFSM.gameObject.transform.SetPositionAndRotation(newPos, enemyFSM.gameObject.transform.rotation);
+        }
+    }
 }

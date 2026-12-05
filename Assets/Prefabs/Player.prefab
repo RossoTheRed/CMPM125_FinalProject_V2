@@ -360,7 +360,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 63
+    m_Bits: 831
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 3221ab6c985855c41be318972db8eda7, type: 2}
   m_TargetDisplay: 0

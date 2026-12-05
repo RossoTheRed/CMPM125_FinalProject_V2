@@ -37,5 +37,10 @@ public class MenuButton : MonoBehaviour
         UIManager.Instance.SwitchMenu("HUD");
         UIManager.Instance.SpecialPause();
     }
+
+    public void StartNextDay()
+    {
+        UIManager.Instance.StartNextDay();
+    }
 }
 
