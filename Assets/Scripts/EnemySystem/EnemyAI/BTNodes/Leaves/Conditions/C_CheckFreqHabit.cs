@@ -1,5 +1,3 @@
-using System;
-using UnityEngine;
 using EnemyBT.BlackboardData;
 
 namespace EnemyBT.Conditions 

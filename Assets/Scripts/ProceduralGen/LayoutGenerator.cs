@@ -738,7 +738,7 @@ public class LayoutGenerator : MonoBehaviour
     }
 
     //Helper function in editor mode to see what the grid looks like in data, not in in-game representation
-    void OnDrawGizmos()
+    /*void OnDrawGizmos()
     {
         if (grid == null)
             return;
@@ -774,7 +774,7 @@ public class LayoutGenerator : MonoBehaviour
                 Handles.Label(labelPosition, $"({x},{y})", labelStyle);   
             }
         }
-    }
+    }*/
 }
 
 //Seperate class to help with the pathfinding
