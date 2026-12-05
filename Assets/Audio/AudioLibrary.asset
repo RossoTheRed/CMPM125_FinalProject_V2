@@ -20,7 +20,7 @@ MonoBehaviour:
   - key: CreatureStinger
     value: {fileID: 8300000, guid: b35f1c1b703d0e74588b0997e656895c, type: 3}
   - key: MetalFootstep
-    value: {fileID: 8300000, guid: 3bed438743fc3034a8dcfbedc5eedfe1, type: 3}
+    value: {fileID: 8300000, guid: cf982790b7eb6954f8425bc07a7cd260, type: 3}
   - key: CreatureWalk
     value: {fileID: 8300000, guid: 11d8b83b698d61c4eb526e3629993d00, type: 3}
   shortProceduralClips:

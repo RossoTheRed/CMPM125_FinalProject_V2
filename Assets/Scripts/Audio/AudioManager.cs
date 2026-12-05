@@ -182,15 +182,18 @@ public class AudioManager : MonoBehaviour
 
         // basically just check if its still playing
     }
-    public void PlayTrackedPlayerSFX(AudioClip clip, float volume = 1f)
+    private float _nextFootstepTime = 0;
+    public void PlayTrackedPlayerSFX(AudioClip clip, float volume = 1f, float cooldown = 0.4f)
     {
         if (clip == null || sfxTrackedPlayerSource.isPlaying) return;
+        if (Time.time < _nextFootstepTime) return;
         sfxTrackedPlayerSource.clip = clip;
         sfxTrackedPlayerSource.loop = false;
         sfxTrackedPlayerSource.volume = volume;
         sfxTrackedPlayerSource.Play();
 
         // basically just check if its still playing
+        _nextFootstepTime = Time.time + cooldown;
     }
 
     // --- Ambienct Events --- (two different version, for placement around the map, or for stereo)

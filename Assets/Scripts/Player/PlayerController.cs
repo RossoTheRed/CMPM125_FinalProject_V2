@@ -41,6 +41,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movement", order = 1)]
     [SerializeField] float moveSpeed;
+    private Vector3 currentVelocity = Vector3.zero;
 
     [Header("Crouching", order = 2)]
     float baseHeight;
@@ -102,7 +103,12 @@ public class PlayerController : MonoBehaviour
             Vector2 inputValue = inputChecker.moveKeys.ReadValue<Vector2>(); // [0] Sideways value | [1] Forward value
             charController.Move(transform.forward * moveSpeed * inputValue[1]);
             charController.Move(transform.right * moveSpeed * inputValue[0]);
+            if (isGrounded) currentVelocity = charController.velocity;
+            else currentVelocity = Vector3.zero;
+            
         }
+        currentVelocity = charController.velocity;
+        //else currentVelocity = Vector3.zero;
     }
 
     void Jump()
@@ -223,5 +229,10 @@ public class PlayerController : MonoBehaviour
     {
         // Debug.Log($"Linear Velocity: {myRB.linearVelocity}\nAngular Velocity: {myRB.angularVelocity}");
         Debug.Log($"velocity: {verticalVelocity}");
+    }
+
+    public Vector3 GetCharacterSpeedIfGrounded()
+    {
+        return currentVelocity;
     }
 }
