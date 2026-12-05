@@ -3181,6 +3181,7 @@ MonoBehaviour:
   playerStamina: {fileID: 2067481333}
   enemyBlackboard: {fileID: 1099791201}
   winState: 0
+  loadingFromSave: 0
 --- !u!4 &1957764357
 Transform:
   m_ObjectHideFlags: 0
@@ -3436,6 +3437,10 @@ PrefabInstance:
     - target: {fileID: 4688577855832515867, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_CullingMask.m_Bits
       value: 575
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069013388610035607, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
+      propertyPath: defaultDegradationInterval
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8580907051680871371, guid: 763f6af868f8bcb43b7d7fffb94123dd, type: 3}
       propertyPath: m_Name

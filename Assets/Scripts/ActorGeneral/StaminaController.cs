@@ -26,10 +26,13 @@ public class StaminaController : MonoBehaviour
     MaxState maxState = MaxState.Idle;
 
         [Tooltip("How often max stamina should degrade, in seconds")]
-    [SerializeField] float defaultDegradationInterval = 180;
+    [SerializeField] float defaultDegradationInterval = 150;
 
         [Tooltip("How much max stamina is reduced per cycle")]
     [SerializeField] float defaultDegradationAmount = 5;
+
+        [Tooltip("Chance of reducing stamina per cycle")]
+    [SerializeField] float defaultDegradationChance = 10;
 
 
     [Header("Stamina Regeneration", order= 1)]
@@ -42,7 +45,7 @@ public class StaminaController : MonoBehaviour
     StaminaState staminaState = StaminaState.Idle;
 
     [Header("", order = 1)]
-
+    [SerializeField] float staminaUsage;
     public float currMaxStamina {get; private set;}
     public float currStamina {get; private set;}
 
@@ -63,6 +66,7 @@ public class StaminaController : MonoBehaviour
     {
         currMaxStamina = Mathf.Clamp(currMaxStamina - amount, minMaxStamina, currMaxStamina - amount);
         currStamina = Mathf.Clamp(currStamina, 0, currMaxStamina);
+        staminaUsage = 0;
     }
 
     public void RestoreMaximum(float amount)
@@ -89,6 +93,7 @@ public class StaminaController : MonoBehaviour
     public void Expend(float amount)
     {
         currStamina = Mathf.Clamp(currStamina - amount, 0, currStamina - amount);
+        staminaUsage += amount;
     }
 
 
@@ -135,6 +140,11 @@ public class StaminaController : MonoBehaviour
     public bool HaveStamina(float amount)
     {
         return (CurrentStamina() >= amount);
+    }
+
+    float ChanceOfStaminaLoss()
+    {
+        return(defaultDegradationChance + staminaUsage);
     }
 
 
@@ -216,7 +226,7 @@ public class StaminaController : MonoBehaviour
         if (currMaxStamina > minMaxStamina)
         {
             yield return new WaitForSeconds(param.time);
-            ReduceMaximum(param.amount);
+            if (Random.Range(0,100) <= ChanceOfStaminaLoss()) ReduceMaximum(param.amount);
             StartCoroutine("DegradeOverTime", param);
         } else
         {
@@ -287,13 +297,6 @@ public class StaminaController : MonoBehaviour
     }
 
     public void Sleep()
-    {
-        DegradeMaximum_Stop();
-        RestoreMaximum(baseMaxStamina);
-        DegradeMaximum_Start();
-    }
-
-    public void ResetStamina()
     {
         DegradeMaximum_Stop();
         RestoreMaximum(baseMaxStamina);

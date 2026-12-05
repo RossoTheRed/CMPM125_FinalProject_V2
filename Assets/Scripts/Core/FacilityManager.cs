@@ -345,7 +345,7 @@ public class FacilityManager : MonoBehaviour
         yield return StartCoroutine(Fade(0f, 1f));
 
         DoDailyPowerCycle();
-        playerStamina.ResetStamina();
+        playerStamina.Sleep();
 
         currentDay++;
         if (dailyPowerGain > powerThreshold) daysOfPositivePower++;
