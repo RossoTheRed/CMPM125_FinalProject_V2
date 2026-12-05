@@ -56,6 +56,7 @@ public class FacilityManager : MonoBehaviour
     [Header("")]
     [Range(-1, 1)]
     public int winState = 0;
+    public bool loadingFromSave = false;
 
     private void Awake()
     {
@@ -91,8 +92,11 @@ public class FacilityManager : MonoBehaviour
         }
         facilityRandom = new System.Random(GameManager.StringToRandomInt(currSeed));
 
-        currentPower = initialPower;
-        GenerateGenerators();
+        if (loadingFromSave == false)
+        {
+            currentPower = initialPower;
+            GenerateGenerators();
+        }
 
         EventBus.Instance.DoSafeToSave();
     }
@@ -132,16 +136,18 @@ public class FacilityManager : MonoBehaviour
         // int[] rotations = {0, 90, 180, 270};
         foreach (PowerGenerator gen in allGenerators)
         {
+            UnregisterGenerator(gen.GetComponent<PowerGenerator>());
             gen.Destroy();
         }
-        functionalGenerators.Clear();
-        brokenGenerators.Clear();
-        allGenerators.Clear();
+        // functionalGenerators.Clear();
+        // brokenGenerators.Clear();
+        // allGenerators.Clear();
         for (int i = 0; i < genPos.Count; i++)
         {
             GameObject generator = GameObject.Instantiate(generatorPrefab);
             Vector3 genPosVector = new Vector3(genPos[i][0], genPos[i][1], genPos[i][2]);
             generator.transform.position = genPosVector;
+            generator.transform.eulerAngles = new Vector3(0, 90, 0);
             PowerGenerator powGen = generator.GetComponentInChildren<PowerGenerator>();
             powGen.SetManager(this);
             allGenerators.Add(powGen);

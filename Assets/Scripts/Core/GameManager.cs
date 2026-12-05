@@ -210,6 +210,7 @@ public class GameManager
 
         if (currentFacilityManager != null) 
         {
+            currentFacilityManager.loadingFromSave = true;
             currentFacilityManager.GenerateSavedGenerators(data.powerGeneratorTransforms, data.powerGeneratorFunctional);
             currentFacilityManager.SetSavedManagerData(data.day, data.daysOfPositivePower, data.currentPowerLevel);
         }
